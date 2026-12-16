@@ -185,7 +185,7 @@ html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.24 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.25 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -239,6 +239,8 @@ const ic=(n,c='')=>ICO[n]?`<svg class="ic${c?' '+c:''}" viewBox="0 0 24 24" fill
 const STI={career:'briefcase',money:'piggy-bank',family:'heart-handshake',home:'house',habit:'heart-pulse',event:'zap',retire:'hourglass',inherit:'scroll-text',retage:'calendar-clock',old:'tree-palm',aged:'armchair'};
 const SC={career:['#d7efff','#a9dcff','#1d7fc4'],money:['#dcf7e6','#a9e8c3','#1f9d55'],family:['#ffe1ec','#ffbfd5','#e0457b'],home:['#ffe9d2','#ffcf9f','#d9670a'],habit:['#eaf8d6','#cbeda0','#4f8f12'],event:['#ece6ff','#d2c6ff','#6b4fd8'],retire:['#fff2c9','#ffe08a','#b07800'],inherit:['#f6ecdb','#ead3ad','#8a5a1c'],retage:['#ffe6cf','#ffc38f','#d9670a'],old:['#fff6c7','#ffe27a','#b07800'],aged:['#efe6ff','#dccbff','#7a4fc4'],start:['#ffe9b8','#ffc46b','#e06a00'],pos:['#d7efff','#ffe1ec','#1d7fc4'],vision:['#fff6c7','#d7efff','#d9670a']};
 const OIC=[[/詐騙/,'phone-off'],[/跌倒|通報/,'siren'],[/拋棄/,'ban'],[/繼承|財產|共同持有/,'scroll-text'],[/出租/,'key'],[/照顧|看護|照服員|長照|陪/,'hand-heart'],[/安養|機構|老人住宅/,'building-2'],[/住院|醫|休養|偏方|保健|生病/,'stethoscope'],[/菸酒/,'wine'],[/熬夜|咖啡/,'coffee'],[/運動|健檢/,'dumbbell'],[/追劇|電動|在家/,'tv'],[/社團|球隊|讀書會|志工|社區|朋友|手足|互助|搭伴/,'users'],[/興趣|嗜好/,'palette'],[/旅|出國/,'plane'],[/換車/,'car'],[/生小孩|孩子/,'baby'],[/結婚|同居|伴侶|配偶/,'heart'],[/單身|獨居|自己/,'user'],[/買房|小坪數|自住/,'house'],[/租|社會住宅/,'key-round'],[/搬|老家/,'truck'],[/創業|副業|接案|顧問/,'rocket'],[/借/,'hand-coins'],[/還清/,'receipt'],[/月光|一次享受/,'wallet'],[/重壓|理專|基金|ETF|配息|投資/,'trending-up'],[/保險|保障|預備金/,'shield-check'],[/儲蓄險|定存|存|勞退|勞保|退休金/,'piggy-bank'],[/退休/,'tree-palm'],[/進修|轉職|公職|跑道|教育/,'graduation-cap'],[/跳槽|高薪/,'flame'],[/外派/,'globe'],[/正職|工作|兼職|短期/,'briefcase'],[/先顧眼前|還沒想/,'eye']];
+/* 沒有插圖的選項：圖示底色和線條色跟路口情境區塊同色系 */
+const oiS=k=>SC[k]?` style="background:${SC[k][0]};color:${SC[k][2]}"`:'';
 const optIcon=(t,k)=>{for(const [r,n] of OIC)if(r.test(t))return n;return STI[k]||'signpost'};
 /* 插圖（img/，小圖在 img/sm/）：情境區和選項卡片用插圖，小的介面圖示繼續用 Lucide */
 const SIMG={career:'stage-career',money:'stage-finance',family:'stage-family',home:'stage-housing',habit:'stage-leisure',retire:'stage-retire-prep',inherit:'stage-inheritance',retage:'stat-time',old:'ending-retired-life',aged:'stage-elder',start:'ui-start',pos:'stat-resilience',vision:'ui-vision'};
@@ -768,7 +770,7 @@ function stage(){
  else{cur={t:st.t,o:st.o.filter(o=>!o.show||o.show(S))};intro=`<p>${typeof st.q=='function'?st.q(S):st.q}</p>`+(st.k=='money'?'<div class="ctx">主計總處 113 年國富統計：全國家庭的淨資產裡，房地產約占 3 成，保險和退休準備約 2 成 2，股票、基金等有價證券約 2 成，存款約 2 成 5。</div>':st.k=='home'?'<div class="ctx">主計總處 113 年調查，擁有自有住宅的家庭約占 84.4%。買房、租屋或住家裡各有代價，重點是住的花費不要壓垮存錢和退休準備。</div>':'')+(st.k=='family'?`<div class="ctx"><b>${Math.round(S.age)} 歲的考量</b>　${famHint(S)}</div>${S.mar?'':'<div class="two"><div class="pro"><b>結婚是對未來的投資</b>先投入錢、時間，有時還要調整工作；回報是兩份收入一起扛風險、老後有人照應，孩子也可能是支援。</div><div class="con"><b>這筆投資的風險</b>離婚時財產要分、伴侶可能生病需要你照顧、孩子不一定在身邊。單身不做這筆投資，就要用存款、朋友圈和照顧安排來替代。</div></div>'}`:'')+pastHint(S,st.k)+visHint(S,st.k)}
  if(SIL){const q=SILQ[idx]||{},k=cur.o.findIndex(o=>o.t==q.t);return pick(k>=0?k:Math.min(q.i||0,cur.o.length-1))}
  let bub='',rest=intro;{const m1=rest.match(/^<p>([\s\S]*?)<\/p>/);if(m1){bub=m1[1];rest=rest.slice(m1[0].length)}else{const m2=rest.match(/<p>([^<]*)<\/p>$/);if(m2){bub=m2[1];rest=rest.slice(0,-m2[0].length)}}}
- app.innerHTML=scene(st.k,st.k=='event'?'zap':STI[st.k]||'signpost',phase(S.age),bub,cur.t,'',st.k=='event'?(EIMG[EVK]||''):undefined)+hud()+(rest.trim()?`<div class="card">${rest}</div>`:'')+`<p class="sec">${ic('signpost')}你會怎麼選？</p><div class="og">${cur.o.map((o,i)=>{const x=o.x&&o.x(S);return `<button class="opt" data-i="${i}"><span class="oh">${(m=>m?`<span class="oi pic">${pic(m,'oi',1)}</span>`:`<span class="oi">${ic(optIcon(o.t,st.k))}</span>`)(optImg(o.t))}<b>${o.t}</b></span><span class="od">${o.d}</span>${x?`<span class="xs">・${x}</span>`:''}</button>`}).join('')}</div>${diary()}`;
+ app.innerHTML=scene(st.k,st.k=='event'?'zap':STI[st.k]||'signpost',phase(S.age),bub,cur.t,'',st.k=='event'?(EIMG[EVK]||''):undefined)+hud()+(rest.trim()?`<div class="card">${rest}</div>`:'')+`<p class="sec">${ic('signpost')}你會怎麼選？</p><div class="og">${cur.o.map((o,i)=>{const x=o.x&&o.x(S);return `<button class="opt" data-i="${i}"><span class="oh">${(m=>m?`<span class="oi pic">${pic(m,'oi',1)}</span>`:`<span class="oi"${oiS(st.k)}>${ic(optIcon(o.t,st.k))}</span>`)(optImg(o.t))}<b>${o.t}</b></span><span class="od">${o.d}</span>${x?`<span class="xs">・${x}</span>`:''}</button>`}).join('')}</div>${diary()}`;
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
  window.scrollTo(0,0);
  preloadNext();
@@ -802,7 +804,7 @@ function pick(i){
  S.hist.push({stage:cur.t,t:o.t,lv:o.lv,p:o.p,r:o.r,tip:o.tip,age:Math.round(S.age-Y),opts:cur.o.map(x=>x.t),olv:cur.o.map(x=>x.lv)});S.picks.push({t:o.t,i});
  if(SIL){idx++;return stage()}
  const d=(v,n,u='')=>{const x=Math.round(v);return x?`<span class="${x>0?'up':'dn'}">${n} ${x>0?'+':''}${u?fmt(v):x}</span>`:''};
- app.innerHTML=hud()+`<div class="card"><div class="ph">${(m=>m?`<span class="oi pic">${pic(m,'oi')}</span>`:`<span class="oi">${ic(optIcon(o.t,list[idx].k))}</span>`)(optImg(o.t))}<div><p class="mut" style="margin:0">${cur.t}・你選了</p><h2 style="margin:0">${o.t}</h2></div></div>
+ app.innerHTML=hud()+`<div class="card"><div class="ph">${(m=>m?`<span class="oi pic">${pic(m,'oi')}</span>`:`<span class="oi"${oiS(list[idx].k)}>${ic(optIcon(o.t,list[idx].k))}</span>`)(optImg(o.t))}<div><p class="mut" style="margin:0">${cur.t}・你選了</p><h2 style="margin:0">${o.t}</h2></div></div>
  <span class="tag lv${o.lv}">${LV[o.lv]}</span>
  ${S.note?`<p><b>${S.note}</b></p>`:''}
  ${xc?`<div class="ctx"><b>你的情況</b>　${xc}</div>`:''}
