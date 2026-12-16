@@ -83,7 +83,7 @@ function finText(S, c) {
     `離目標還差約 ${fmt(gap)}，活得比預期久或醫療費用變多時會吃緊：維持定期定額，退休後每年提領控制在 4% 左右。`,
     '錢夠的時候，最大的風險是一次賠大錢或被詐騙：大額投資或借錢給別人之前先等一天再決定，資產也要分散。'
   ]);
-  return { pro, con, why: `最後資產 ${fmt(S.cash)}，退休目標約 ${fmt(c.need)}${S.rent && !S.home2 ? '（含終身房租）' : ''}。` };
+  return { pro, con, why: `最後資產 ${fmt(S.cash)}，扣掉勞保勞退後，個人資產目標約 ${fmt(c.need)}${S.rent && !S.home2 ? '（含終身房租）' : ''}。` };
 }
 
 function healthText(S) {

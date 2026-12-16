@@ -185,7 +185,7 @@ html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.33 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.34 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -204,6 +204,10 @@ const LVC=['var(--ok)','var(--mid)','var(--bad)'];
 const LIFE=[77.93,84.75]; /* 內政部 114 年簡易生命表：男、女平均壽命 */
 /* 壽命校準：平均餘命 80.23 歲、健康餘命 72.45 歲、不健康期間約 7.78 年（80.23 − 72.45）。結局年齡取 80 歲；照顧期（高齡生活）從健康餘命 72 歲開始，到結局剛好約 8 年。 */
 const LE={life:80.23,healthy:72.45},END=Math.round(LE.life),CARE_AT=Math.round(LE.healthy),LE_UNH=+(LE.life-LE.healthy).toFixed(2);
+/* 退休金地板：勞保老年年金平均月領約 19,312 元（65 歲起）、新制勞退平均月領約 6,332 元（60 歲起），合計約 2.56 萬。退休後的生活費先用它補，剩下的缺口才由個人資產支應。這是領取者的平均，不是你的實際金額。 */
+const PEN={lab:1.9312,rp:.6332},penMo=PEN.lab+PEN.rp;
+const penTotal=(ret,hz)=>Math.round(12*(PEN.lab*Math.max(0,hz-Math.max(ret,65))+PEN.rp*Math.max(0,hz-Math.max(ret,60))));
+const gapNeed=(gross,ret,hz)=>Math.max(30,Math.round(gross-penTotal(ret,hz))); /* 至少留 30 萬，免得目標變 0 後分數除以 0 */
 const HZ=s=>Math.round(LIFE[s.sex?1:0])+5; /* 退休金準備到平均壽命再多 5 年，因為約一半的人活得比平均久 */
 const PAY=[[25,'未滿 25 歲',45.8],[30,'25 到 29 歲',55.3],[40,'30 到 39 歲',62.5],[50,'40 到 49 歲',66.0],[65,'50 到 64 歲',61.6],[999,'65 歲以上',46.3]]; /* 主計總處 114 年全時受僱員工年薪中位數（萬） */
 /* 孩子養到大學畢業約 500 萬，兩人依男女年薪中位數（114 年：男 65.6、女 55.3 萬）比例分攤；願景、理財卡、家庭路口、結局差額都用這一組 */
@@ -247,6 +251,9 @@ const SRC=[
  {ic:'house',org:'行政院主計總處',t:'113 年家庭收支調查報告',d:'報告未標示公布日',k:'113 年擁有自有住宅的家庭占 84.4%；每戶可支配所得平均 116.5 萬元，平均每戶 2.78 人。',use:'「住在哪裡」路口的背景數字。',u:'https://ws.dgbas.gov.tw/001/Upload/466/ebook/ebook_341889/pdf/full.pdf'}];
 function srcHTML(){return `${scene('start','book-open',['sparkles','資料來源'],'遊戲裡的統計數字都來自政府公開資料','','','ui-sources')}
  ${SRC.map(x=>`<div class="card"><div class="ph"><span class="oi">${ic(x.ic)}</span><div><p class="mut" style="margin:0">${x.org}・${/^20\d\d 年 \d/.test(x.d)?'公布於 ':''}${x.d}</p><h2 style="margin:0;font-size:19px">${x.t}</h2></div></div><p>${x.k}</p><p class="mut" style="margin:0 0 8px"><b>用在：</b>${x.use}</p><a class="lnk" style="margin:0;padding:6px 0;display:inline-block" href="${x.u}" target="_blank" rel="noopener">${ic('book-open')} 看原始資料</a></div>`).join('')}
+ <div class="card"><div class="ph"><span class="oi">${ic('piggy-bank')}</span><div><p class="mut" style="margin:0">遊戲的假設</p><h2 style="margin:0;font-size:19px">退休金地板怎麼設定</h2></div></div>
+  <p>勞保老年年金平均月領約 19,312 元（65 歲起全額）、新制勞退平均月領約 6,332 元（60 歲起），合計約 ${penMo.toFixed(2)} 萬。退休後的生活費先用它補，剩下的缺口才由個人資產提領，所以結局和願景的「退休目標」，是扣掉勞保勞退後要自己準備的錢。</p>
+  <p class="mut" style="margin:0">這是領取者的平均，不是你的實際金額：每個人的投保薪資、年資和提領方式不同，領到的會差很多。提早退休的人，60 歲或 65 歲以前這兩筆還領不到，中間的年份由存款支應。</p></div>
  <div class="card"><div class="ph"><span class="oi">${ic('hourglass')}</span><div><p class="mut" style="margin:0">衛生福利部・遊戲的假設</p><h2 style="margin:0;font-size:19px">壽命與健康餘命怎麼設定</h2></div></div>
   <p>平均餘命約 ${LE.life} 歲、健康餘命 ${LE.healthy} 歲，中間的不健康期間約 ${LE_UNH} 年。遊戲的結局年齡取 ${END} 歲，「高齡生活」（開始需要照顧）從健康餘命 ${CARE_AT} 歲起算，到結局約 ${END-CARE_AT} 年。</p>
   <p class="mut" style="margin:0">這組數字和上面簡易生命表的平均壽命 81.27 歲來自不同統計，所以略有差異；退休金要準備到幾歲，仍用簡易生命表分男女計算。全國潛在獨居老人約 70 萬人，用在獨居風險的提醒。</p></div>
@@ -420,7 +427,7 @@ function riskMap(S,now){
  const a0=Math.round(now?S.age:S.age0),ret=S.ret||65;
  const rent=now?S.live===0:(S.rent&&!S.home2),single=!S.mar,unst=S.unst||S.jobT==2;
  let finLow;
- if(now){const y=Math.max(0,65-a0),proj=Math.max(0,S.cash)*Math.pow(1.03,y)+S.inc*12*.1*y*1.2,need=S.inc*12*.7*20*(rent?1.3:1);finLow=proj<need*.8}
+ if(now){const y=Math.max(0,65-a0),proj=Math.max(0,S.cash)*Math.pow(1.03,y)+S.inc*12*.1*y*1.2,need=gapNeed(S.inc*12*.7*20*(rent?1.3:1),65,85);finLow=proj<need*.8}
  else finLow=S._fin<65;
  const ins=S.ins||0,ef=S.ef||0,care=S._care==null?(15+((S.mar?2:0)+(S.kid?2:0)+(S.sib?1:0))*10):S._care;
  const B=[
@@ -885,7 +892,7 @@ const visTxt=(V,id)=>{const q=VQ.find(x=>x.id==id);return q.num?fmt(+V[id]):q.o[
 /* 用現在的條件估：要存多少比例才做得到 */
 function visNeed(S,V,ret){
  const a=S.age0,lf=[.45,.7,.95][V.life!=null&&V.life!==''?+V.life:1],yr=Math.max(5,HZ(S)-ret);
- let need=S.inc0*12*lf*yr*(+V.home===0?1.3:1)+(+V.home===3?12*1.5*yr:0)+(+V.fam===2&&!S.kid?kidCost(S):0);
+ let need=gapNeed(S.inc0*12*lf*yr*(+V.home===0?1.3:1),ret,HZ(S))+(+V.home===3?12*1.5*yr:0)+(+V.fam===2&&!S.kid?kidCost(S):0);
  if(+V.cash>0)need=Math.max(+V.cash,+V.fam===2&&!S.kid?+V.cash+kidCost(S):+V.cash);
  const y=Math.max(1,ret-a),A=(Math.pow(1.03,y)-1)/.03*(1+.015*y/2);
  const sr=(need-S.cash*Math.pow(1.03,y))/(S.inc0*12*A);
@@ -901,7 +908,7 @@ function visCheck(S,V){
   if(lv){let r2=0;for(let r=ret+1;r<=70;r++)if(visNeed(S,V,r).sr<=.2){r2=r;break}
    const V2={...V,life:0},s2=visNeed(S,V2,ret).sr;
    fix=[r2?`延到 ${r2} 歲退休`:'',(V.life===''||+V.life>0)&&s2<=.25?'退休後生活簡單一點':'','提高收入或先還清高利率負債'].filter(Boolean).join('、')+'，就比較做得到。'}
-  it.push({k:'money',t:'退休的錢',v:`${ret} 歲退休，${V.life!=null&&V.life!==''?visTxt(V,'life'):'生活和現在差不多'}`,lv,why:`退休時大約要 ${fmt(n.need)}${+V.home===0?'（含終身房租）':''}${+V.fam===2&&!S.kid?'（含養育孩子）':''}，照你現在的收入，每個月要存下約 ${Math.min(pc,99)}% 的收入${pc>99?'以上':''}。一般建議是 15% 到 20%。${ret<60?'60 歲前退休，勞退和勞保年金都還不能領，中間要靠存款撐。':''}`,fix});
+  it.push({k:'money',t:'退休的錢',v:`${ret} 歲退休，${V.life!=null&&V.life!==''?visTxt(V,'life'):'生活和現在差不多'}`,lv,why:`勞保勞退（約 ${penMo.toFixed(2)} 萬／月）先補生活費後，個人資產大約要 ${fmt(n.need)}${+V.home===0?'（含終身房租）':''}${+V.fam===2&&!S.kid?'（含養育孩子）':''}，照你現在的收入，每個月要存下約 ${Math.min(pc,99)}% 的收入${pc>99?'以上':''}。一般建議是 15% 到 20%。${ret<60?'60 歲前退休，勞退和勞保年金都還不能領，中間要靠存款撐。':''}`,fix});
   S.visNeed=n.need;S.visSr=n.sr;
  }
  if(V.home!=null&&V.home!==''){const h=+V.home;let lv=0,why='',fix='';
@@ -954,7 +961,7 @@ function visHint(S,k){
  const V=S.vis;if(!V)return '';const x=[];
  if(k=='family'&&V.fam!==''&&+V.fam!==3)x.push(`你的願景是「${visTxt(V,'fam')}」。`);
  if(k=='retage'&&V.ret!=='')x.push(`你的願景是 ${VQ[0].v[+V.ret]>=68?'做到做不動為止':VQ[0].v[+V.ret]+' 歲退休'}。`);
- if((k=='money'||k=='retire')&&S.visNeed)x.push(`要達成願景，退休時大約要 ${fmt(S.visNeed)}，存錢比例約需 ${Math.min(99,Math.round(S.visSr*100))}%。`);
+ if((k=='money'||k=='retire')&&S.visNeed)x.push(`要達成願景，勞保勞退補完生活費後，個人資產大約要 ${fmt(S.visNeed)}，存錢比例約需 ${Math.min(99,Math.round(S.visSr*100))}%。`);
  if(k=='home'&&V.home!=='')x.push(`你的願景是老後「${visTxt(V,'home')}」。`);
  if(k=='habit'&&+V.life===2&&V.life!=='')x.push('你希望退休後常出國，現在的休閒花費越高，退休時越難做到。');
  if(k=='habit'&&+V.pri===1&&V.pri!=='')x.push('你最重視健康長壽，這一關的選擇影響最大。');
@@ -1038,7 +1045,7 @@ function wiUI(){
 
 function result(){
  if(S.hp&&!S._hv){S._hv=homeNet(S);S.cash+=S._hv}
- const rentAll=S.rent&&!S.home2,need=S.visNeed||S.inc0*12*.7*(HZ(S)-S.ret)*(rentAll?1.3:1);
+ const rentAll=S.rent&&!S.home2,need=S.visNeed||gapNeed(S.inc0*12*.7*(HZ(S)-S.ret)*(rentAll?1.3:1),S.ret,HZ(S));
  const fin=cl(S.cash/need*80);
  const hi=S.hist.filter(h=>h.lv==2),lo=S.hist.filter(h=>h.lv==0);
  const sup=(S.mar?2:0)+(S.kid?2:0)+(S.sib?1:0)+(S.fr?2:0);
@@ -1105,7 +1112,7 @@ function result(){
  const TB=[['sparkles','建議',P1],['target','願景',P2],['git-compare','試試看',P3],['map-pin','回顧',P4]].filter(t=>t[2].trim());
  app.innerHTML=`<div class="card"><p class="mut">${Math.round(S.age)} 歲回顧・從 ${S.age0} 歲出發・${S.ret} 歲退休</p>
  <div class="grade"><div class="g">${G[0]}</div><div><p class="mut" style="margin:0">人生規劃分數</p><div class="big">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2></div>${pic('stat-score').replace('<img ','<img class="gimg" ').replace(/width="120" height="120"/,'width="84" height="84"')}</div>${scoreNote?`<p class="mut" style="margin:8px 2px 0">${scoreNote}</p>`:''}
- <p class="mut" style="margin:10px 0 0">最後資產 ${fmt(S.cash)}${S._hv?`（含房屋淨值約 ${fmt(S._hv)}，房價扣掉剩餘房貸）`:''}，退休目標約 ${fmt(need)}${S.visNeed?'（和你在願景定的目標是同一個數字）':`（月收入 7 成 × ${HZ(S)-S.ret} 年，準備到 ${HZ(S)} 歲${rentAll?'，加上房租':S.home2?'，住繼承房不計房租':''}）`}。</p>
+ <p class="mut" style="margin:10px 0 0">最後資產 ${fmt(S.cash)}${S._hv?`（含房屋淨值約 ${fmt(S._hv)}，房價扣掉剩餘房貸）`:''}，退休後的生活費先用勞保老年年金（平均月領約 19,312 元，65 歲起）加新制勞退（平均月領約 6,332 元，60 歲起），合計約 ${penMo.toFixed(2)} 萬當地板，不夠的缺口才靠個人資產：目標約 ${fmt(need)}${S.visNeed?'（和你在願景定的目標是同一個數字）':`（月收入 7 成 × ${HZ(S)-S.ret} 年，準備到 ${HZ(S)} 歲，扣掉勞保勞退${rentAll?'，加上房租':S.home2?'，住繼承房不計房租':''}）`}。</p>
  ${rrEnd}
  </div>
  <div class="tabs" role="tablist" style="--n:${TB.length}">${TB.map((t,i)=>`<button class="tab${i?'':' on'}" role="tab" aria-selected="${!i}" data-t="${i}">${ic(t[0])}${t[1]}</button>`).join('')}</div>
