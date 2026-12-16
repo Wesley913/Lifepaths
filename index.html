@@ -185,7 +185,7 @@ html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.48 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.49 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -611,6 +611,16 @@ const EVENTS={
   {t:'試偏方和保健品',d:'聽親友推薦',p:'心理上覺得有在做些什麼。',r:'來路不明的療法可能延誤治療，又花不少錢。',tip:'任何補充品先問過主治醫師。',lv:2,fx:{m:-15,h:-6}},
   {t:'出院後補齊保險缺口',d:'把下一次的風險補起來',p:'這次經驗讓你知道哪裡不夠，補齊後下次比較安心。',r:'生過病之後投保，可能被加費或把這項病列為除外，保費也比較高。',tip:'誠實告知病史，優先補實支實付和意外險。',lv:0,fx:{m:-5,h:3},f:s=>{s.ins=Math.max(s.ins||0,2)}}
  ]},
+ widow:{t:'配偶過世',pre:s=>{const gain=Math.round(Math.max(0,s.cash)*.12),sh=KIDC-kidCost(s),ex=s.kidY>0?Math.round(sh*s.kidY/20):0;
+  return {x:'配偶突然過世，你一個人面對生活。'+(s.sex?'':'民間有句諷刺的老話：「中年三大喜：升官、發財、死老婆」，把喪偶當成好事；帳面上錢可能變多，但下面的得失才是全貌。'),abs:gain-ex,j:-15,w:1,gain,ex,sh}},
+  why:s=>{const gain=Math.round(Math.max(0,s.cash)*.12),sh=KIDC-kidCost(s),ex=s.kidY>0?Math.round(sh*s.kidY/20):0;
+   return '多的是：配偶名下的財產、保險和勞保給付由你承受，這裡簡化成你目前資產的 12%（約 '+fmt(gain)+'，粗估，不是精算）。少的是：陪伴、日常分工和支援，幸福會明顯下降。'
+   +(s.kidY>0?'有孩子要養：原本配偶分攤的養育費約 '+fmt(sh)+'，剩餘年數折算後約 '+fmt(ex)+' 改由你一個人付。'+(s.sex?'女性的收入中位數比男性低，同樣一筆養育費壓力比較重，也常同時扛起家務和照顧。':'男性的收入中位數較高，錢通常撐得住，但一個人兼顧工作和孩子很吃力。'):'')+'錢補得了費用，補不了陪伴。'},
+  o:[
+  {t:'找親友和社群支持，慢慢走出來',d:'不一個人扛',p:'有人陪著談和幫忙分擔日常，心情恢復得比較快。',r:'要主動開口，也要花時間維持關係。',tip:'把喪親後的行政手續（保險、勞保、繼承）列清單，請親友分工幫忙。',lv:0,fx:{j:8,h:2},f:s=>{s.fr=1}},
+  {t:'尋求諮商或喪親支持團體',d:'把情緒交給專業',p:'有人帶著走過哀傷，降低長期憂鬱的風險。',r:'需要花錢和時間，也要克服開口求助的心理關卡。',tip:'可以先問社區心理衛生中心或醫院社工，有些服務是免費或低收費。',lv:0,fx:{j:10,m:-3}},
+  {t:'用工作把自己填滿',d:'不去想',p:'收入和進度穩住，忙碌暫時讓人不去面對。',r:'情緒沒有處理，累積下去容易出問題，身體也會被拖累。',tip:'再忙也要留時間睡覺、吃飯和找人說話。',lv:2,fx:{m:8,h:-8,j:-4}}
+ ]},
  parent:{t:'父母需要長期照顧',pre:s=>({x:'父母其中一位行動不便，需要長期照顧。',m:(s.care?-10:-25)*(s.sib?.6:1.4)}),
   why:s=>(s.care?'你之前就開始照顧，已經熟悉可以用的資源。':'事情來得突然，要一邊工作一邊處理。')+(s.sib?'費用和時間可以和手足分攤。':'你是獨生，照顧責任集中在你身上。')+'衛福部調查，需要協助的長輩約 6 成 4 主要靠家人照顧。',
   o:[
@@ -815,13 +825,13 @@ function stage(){
  S.age=st.at;Y=st.y;
  let intro='',opts;
  if(st.k=='event'){
-  const w=[['layoff',1+(S.unst||0)],['sick',1+(S.h<50?1:0)+(S.h<30?1:0)+(S.chr?1:0)+(S.bmiC==3?1:0)+(S.ill==2?1:0)],['parent',1+(S.care?1:0)+(S.sib?0:1)]];
+  const w=[['layoff',1+(S.unst||0)],['sick',1+(S.h<50?1:0)+(S.h<30?1:0)+(S.chr?1:0)+(S.bmiC==3?1:0)+(S.ill==2?1:0)],['parent',1+(S.care?1:0)+(S.sib?0:1)],['widow',S.mar?.05:0]];
   let r=rnd()*w.reduce((a,b)=>a+b[1],0),key='layoff';
   for(const [k,v] of w){if((r-=v)<0){key=k;break}}
   const ev=EVENTS[key],pre=ev.pre(S);EVK=key;
-  const m=(pre.m||0)*S.inc/4;S.cash+=m;S.h=cl(S.h+(pre.h||0));
+  const m=pre.abs!=null?pre.abs:(pre.m||0)*S.inc/4;S.cash+=m;S.h=cl(S.h+(pre.h||0));S.j=cl(S.j+(pre.j||0));if(pre.w){S.mar=0;S.wid=1}
   cur={t:ev.t,o:ev.o};
-  intro=`<div class="tip" style="margin:8px 0"><b>${ev.t}</b><br>${pre.x}${ev.why(S)}<div class="dl"><span class="dn">資產 ${fmt(m)}</span>${pre.h?`<span class="dn">健康 ${pre.h}</span>`:''}</div></div><p>你會怎麼應對？</p>`;
+  intro=`<div class="tip" style="margin:8px 0"><b>${ev.t}</b><br>${pre.x}${ev.why(S)}<div class="dl"><span class="${m>0?'up':'dn'}">資產 ${m>0?'+':''}${fmt(m)}</span>${pre.h?`<span class="dn">健康 ${pre.h}</span>`:''}${pre.j?`<span class="dn">幸福 ${pre.j}</span>`:''}</div></div><p>你會怎麼應對？</p>`;
  }else if(st.k=='aged'){
   const a=agedOpts(S),e=a.e;if(e.w){S.mar=0;S.wid=1}S.cash+=e.m||0;S.h=cl(S.h+(e.h||0));S.j=cl(S.j+(e.j||0));
   cur={t:st.t,o:a.o};
