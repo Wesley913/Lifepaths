@@ -185,7 +185,7 @@ html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.28 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.29 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -670,9 +670,16 @@ function start(){
   <details style="margin-top:10px"><summary><b>過去經歷（可以跳過）</b></summary><p class="mut" style="margin:4px 0 0">學歷、感情、負債和借出去的錢，都會影響現在的處境和之後的選擇。負債會從上面的資產扣除；借出去的錢不算在資產裡。</p><div class="more">${pastHTML()}</div></details>
   <p class="mut" id="saved" style="margin-top:10px"></p>
   <p class="mut" style="margin-top:6px">你輸入的資料只在這個頁面計算，不會送出；會記在這台裝置的瀏覽器裡，下次不用重填。</p>
+  <p class="tip" id="verr" role="alert" hidden style="margin-top:10px;background:#ffe3df;color:#8a1f14"></p>
   <button class="btn" id="go">看看我現在的狀態</button>
  </div>`;
  $('#go').onclick=()=>{
+  /* 年齡和月收入超出範圍時要明講，不偷偷改成別的數字 */
+  {const ag=parseFloat($('#age').value),ic0=parseFloat($('#inc').value),er=[];
+   if(!(ag>=18&&ag<=65))er.push(['#age','年齡請填 18 到 65 歲：遊戲從 18 歲起模擬，65 歲以後多半已退休，不在這個遊戲的範圍。']);
+   if(!(ic0>=.5))er.push(['#inc','月收入請填 0.5 萬以上。目前沒有固定收入的話，填平均每月能運用的錢。']);
+   const ve=$('#verr');ve.hidden=!er.length;ve.textContent=er.map(x=>x[1]).join('');
+   if(er.length){$(er[0][0]).focus();ve.scrollIntoView&&ve.scrollIntoView({block:'center'});return}}
   const m={};FIELDS.concat(RR?RR.EXTRA_FIELDS.map(f=>'#rr-'+f.id):[],PAST_F).forEach(k=>{const e=$(k);m[k]=e?e.value:''});
   try{localStorage.setItem(LS_START,JSON.stringify(m))}catch(e){}
   newGame(m,Math.floor(Math.random()*2**31));
@@ -986,7 +993,7 @@ function visEnd(S,fin,care){
 function whatIf(k,t){
  const keep={S,list,idx,Y,cur,rnd};let out=null;
  const q=keep.S.picks.map(p=>({...p}));q[k]={t,i:q[k].i};
- try{newGame(keep.S.map,keep.S.seed);seedRng(keep.S.seed);idx=0;SIL=1;SILQ=q;SILR=null;stage();out=SILR}catch(e){out=null}
+ try{newGame(keep.S.map,keep.S.seed);S.visNeed=keep.S.visNeed;seedRng(keep.S.seed);idx=0;SIL=1;SILQ=q;SILR=null;stage();out=SILR}catch(e){out=null}
  SIL=0;SILQ=null;S=keep.S;list=keep.list;idx=keep.idx;Y=keep.Y;cur=keep.cur;rnd=keep.rnd;
  return out;
 }
@@ -1014,7 +1021,7 @@ function wiUI(){
 
 function result(){
  if(S.hp&&!S._hv){S._hv=homeNet(S);S.cash+=S._hv}
- const rentAll=S.rent&&!S.home2,need=S.inc0*12*.7*(HZ(S)-S.ret)*(rentAll?1.3:1);
+ const rentAll=S.rent&&!S.home2,need=S.visNeed||S.inc0*12*.7*(HZ(S)-S.ret)*(rentAll?1.3:1);
  const fin=cl(S.cash/need*80);
  const hi=S.hist.filter(h=>h.lv==2),lo=S.hist.filter(h=>h.lv==0);
  const sup=(S.mar?2:0)+(S.kid?2:0)+(S.sib?1:0)+(S.fr?2:0);
@@ -1067,7 +1074,7 @@ function result(){
  S.cb=S.cb||0;
  let rrEnd='',planEnd='';
  try{if(RR&&S.rr0&&r1){rrEnd=`<div class="dl"><span>抗風險：出發時 ${S.rr0.score}（${S.rr0.lv.t}）</span><span class="${r1.score>=S.rr0.score?'up':'dn'}">最後 ${r1.score}（${r1.lv.t}）</span></div>`}}catch(e){}
- try{if(AN){const t=AN.topPlan(S.prof,3);if(t.length)planEnd=`<div class="card"><h2>出發時最該先做的三件事</h2><ol class="plan3">${t.map(x=>`<li><b>${x.t}</b>：${x.d}</li>`).join('')}</ol><p class="mut">這三件來自你起點的「當前建議方向」，現實中可以從這裡開始。</p></div>`}}catch(e){}
+ try{if(AN){const t=AN.topPlan({...S.prof,mar:S.mar?1:0,kid:S.kid?1:0},3);if(t.length)planEnd=`<div class="card"><h2>最該先做的三件事</h2><ol class="plan3">${t.map(x=>`<li><b>${x.t}</b>：${x.d}</li>`).join('')}</ol><p class="mut">這三件依你現在的婚姻和子女狀況，加上起點的其他條件整理，現實中可以從這裡開始。</p></div>`}}catch(e){}
  const P1=`<div class="card"><h2>做得好的地方</h2>${good.length?`<ul>${good.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="mut">這一輪沒有特別突出的強項。</p>'}
  ${lo.length?`<p class="mut">穩健的選擇：${lo.map(h=>h.t).join('、')}</p>`:''}</div>
  <div class="card"><h2>要注意的地方與建議</h2>${bad.length?`<ul>${bad.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="mut">沒有明顯缺口，維持現在的方向就好。</p>'}
@@ -1081,7 +1088,7 @@ function result(){
  const TB=[['sparkles','建議',P1],['target','願景',P2],['git-compare','試試看',P3],['map-pin','回顧',P4]].filter(t=>t[2].trim());
  app.innerHTML=`<div class="card"><p class="mut">${Math.round(S.age)} 歲回顧・從 ${S.age0} 歲出發・${S.ret} 歲退休</p>
  <div class="grade"><div class="g">${G[0]}</div><div><p class="mut" style="margin:0">人生規劃分數</p><div class="big">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2></div>${pic('stat-score').replace('<img ','<img class="gimg" ').replace(/width="120" height="120"/,'width="84" height="84"')}</div>${scoreNote?`<p class="mut" style="margin:8px 2px 0">${scoreNote}</p>`:''}
- <p class="mut" style="margin:10px 0 0">最後資產 ${fmt(S.cash)}${S._hv?`（含房屋淨值約 ${fmt(S._hv)}，房價扣掉剩餘房貸）`:''}，退休目標約 ${fmt(need)}（月收入 7 成 × ${HZ(S)-S.ret} 年，準備到 ${HZ(S)} 歲${rentAll?'，加上房租':S.home2?'，住繼承房不計房租':''}）。分數由財務、健康、幸福、老後照顧和抗風險能力加權，再扣掉高風險選擇。</p>
+ <p class="mut" style="margin:10px 0 0">最後資產 ${fmt(S.cash)}${S._hv?`（含房屋淨值約 ${fmt(S._hv)}，房價扣掉剩餘房貸）`:''}，退休目標約 ${fmt(need)}${S.visNeed?'（和你在願景定的目標是同一個數字）':`（月收入 7 成 × ${HZ(S)-S.ret} 年，準備到 ${HZ(S)} 歲${rentAll?'，加上房租':S.home2?'，住繼承房不計房租':''}）`}。</p>
  ${rrEnd}
  </div>
  <div class="tabs" role="tablist" style="--n:${TB.length}">${TB.map((t,i)=>`<button class="tab${i?'':' on'}" role="tab" aria-selected="${!i}" data-t="${i}">${ic(t[0])}${t[1]}</button>`).join('')}</div>
