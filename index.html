@@ -185,7 +185,7 @@ html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.31 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.32 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -210,9 +210,9 @@ const KIDC=500,kidCost=s=>Math.round(KIDC*(s.sex?55.3:65.6)/(65.6+55.3));
 const HP={big:1000,small:600},DEBT_FLOOR=-200,homeNet=s=>s.hp?Math.round(s.hp-s.hp*.8*(s.mY||0)/30):0;
 /* 總分：六項加權平均（%），再扣高風險選擇的分數（每個 3 分，最多 9 分）。權重和扣分上限只在這裡改，結局頁的說明會跟著變 */
 const SW={fin:25,health:20,joy:15,care:15,res:15,home:10},SWN={fin:'財務',health:'健康',joy:'幸福',care:'老後照顧',res:'抗風險',home:'居住安全'},HI_PEN=3,HI_CAP=9;
-/* 長照粗算（衛福部）：一生平均需要長照 7.3 年（男 6.4、女 8.2）；外籍看護自付每月 2.8–3 萬、住機構扣補助後每月 1.5–2.5 萬，各取中間值。
+/* 長照粗算（衛福部）：一生平均需要長照 7.3 年（男 6.4、女 8.2）；外籍看護自付每月 2.8–3 萬、住機構扣補助後每月 1.5–2.5 萬，看護取中間值，機構取上限 2.5 萬（需求增加、人力不足，預算抓高一點）。
    照護成本每年比一般物價多漲 1.5%（需求人數增加、照護人力減少），距離照顧 y 年乘 1.015^y（20 年約 1.35、40 年約 1.81）。金額單位萬，不另算一般物價上漲。 */
-const LTC={avg:7.3,yrs:[6.4,8.2],helper:2.9,inst:2,up:.015};window.LTC=LTC;
+const LTC={avg:7.3,yrs:[6.4,8.2],helper:2.9,inst:2.5,up:.015};window.LTC=LTC;
 const careMul=y=>Math.pow(1+LTC.up,Math.max(0,y)),careAhead=s=>Math.max(0,s.age-s.age0),careYrs=s=>LTC.yrs[s.sex?1:0];
 const careCost=(mo,yrs,ahead)=>Math.round(mo*12*yrs*careMul(ahead));
 /* 父母的照顧費用和手足分攤；自己的照顧費用自己出 */
@@ -246,7 +246,7 @@ const SRC=[
 function srcHTML(){return `${scene('start','book-open',['sparkles','資料來源'],'遊戲裡的統計數字都來自政府公開資料','','','ui-sources')}
  ${SRC.map(x=>`<div class="card"><div class="ph"><span class="oi">${ic(x.ic)}</span><div><p class="mut" style="margin:0">${x.org}・${/^20\d\d 年 \d/.test(x.d)?'公布於 ':''}${x.d}</p><h2 style="margin:0;font-size:19px">${x.t}</h2></div></div><p>${x.k}</p><p class="mut" style="margin:0 0 8px"><b>用在：</b>${x.use}</p><a class="lnk" style="margin:0;padding:6px 0;display:inline-block" href="${x.u}" target="_blank" rel="noopener">${ic('book-open')} 看原始資料</a></div>`).join('')}
  <div class="card"><div class="ph"><span class="oi">${ic('hand-heart')}</span><div><p class="mut" style="margin:0">衛生福利部・遊戲的假設</p><h2 style="margin:0;font-size:19px">長照費用怎麼粗算</h2></div></div>
-  <p>衛福部資料：一生平均需要長照約 ${LTC.avg} 年（男 ${LTC.yrs[0]} 年、女 ${LTC.yrs[1]} 年）；外籍看護每月自付約 2.8 到 3 萬，住機構扣掉補助後每月約 1.5 到 2.5 萬。遊戲各取中間值（看護 ${LTC.helper} 萬、機構 ${LTC.inst} 萬）。</p>
+  <p>衛福部資料：一生平均需要長照約 ${LTC.avg} 年（男 ${LTC.yrs[0]} 年、女 ${LTC.yrs[1]} 年）；外籍看護每月自付約 2.8 到 3 萬，住機構扣掉補助後每月約 1.5 到 2.5 萬。遊戲的看護取中間值 ${LTC.helper} 萬；機構取上限 ${LTC.inst} 萬，因為長照需求會增加、照護人力不足，機構預算抓高一點。</p>
   <p><b>上調假設（作者自訂，不是官方數字）：</b>需要照顧的人變多、照護人力變少，照護成本每年比一般物價多漲 ${LTC.up*100}%，距離照顧的年數越遠倍率越高：20 年後約 ${careMul(20).toFixed(2)} 倍、40 年後約 ${careMul(40).toFixed(2)} 倍。父母的照顧費用依手足人數分攤；自己的照顧費用自己出。</p>
   <p class="mut" style="margin:0">其他金額不另算一般物價上漲，所以這裡的「多漲」是比物價多出來的部分。</p></div>
  <div class="card"><p class="mut" style="margin:0">勞退請領年齡和 BMI 標準，依勞動部和國健署公開的規定簡化。遊戲是簡化的模擬，數字只供參考。</p></div>
