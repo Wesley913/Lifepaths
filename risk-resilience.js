@@ -151,7 +151,7 @@ function stress(S, D) {
   const sick = [80, 45, 30, 10][ins] * S.inc / 4 * (S.chr ? 1.3 : 1) + exp * 2;
   T.push({ n: '重病住院', ...judge(sick, st => `醫療自費加上兩個月休養，約需 ${fmt(sick)}${ins === 3 ? '（保險已理賠大部分）' : ''}，` + ['撐得住。', '會吃掉大半預備金。', '要借錢或賣掉投資。'][st]) });
   if (S.age < 70) {
-    const p = 25 * (S.sib ? .6 : 1.4) * S.inc / 4 + exp;
+    const L = root.LTC || { helper: 2.9, up: .015 }, p = L.helper * 12 * (S.sib ? .5 : 1) * Math.pow(1 + L.up, Math.max(0, S.age - (S.age0 || S.age))) + exp; // 父母請外籍看護第一年的自付費用，和手足分攤，加照護通膨
     const r = judge(p, st => `前期安排和看護費用約需 ${fmt(p)}${S.sib ? '（和手足分攤後）' : '（獨生要自己扛）'}，` + ['撐得住。', '會很吃緊。', '錢不夠，可能要減少工作。'][st]);
     if (!S.sib && !S.mar && r.st === 0) { r.st = 1; r.x += '但時間和體力只有你一個人。'; }
     T.push({ n: '父母需要長期照顧', ...r });

@@ -185,7 +185,7 @@ html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.30 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.31 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -210,6 +210,14 @@ const KIDC=500,kidCost=s=>Math.round(KIDC*(s.sex?55.3:65.6)/(65.6+55.3));
 const HP={big:1000,small:600},DEBT_FLOOR=-200,homeNet=s=>s.hp?Math.round(s.hp-s.hp*.8*(s.mY||0)/30):0;
 /* 總分：六項加權平均（%），再扣高風險選擇的分數（每個 3 分，最多 9 分）。權重和扣分上限只在這裡改，結局頁的說明會跟著變 */
 const SW={fin:25,health:20,joy:15,care:15,res:15,home:10},SWN={fin:'財務',health:'健康',joy:'幸福',care:'老後照顧',res:'抗風險',home:'居住安全'},HI_PEN=3,HI_CAP=9;
+/* 長照粗算（衛福部）：一生平均需要長照 7.3 年（男 6.4、女 8.2）；外籍看護自付每月 2.8–3 萬、住機構扣補助後每月 1.5–2.5 萬，各取中間值。
+   照護成本每年比一般物價多漲 1.5%（需求人數增加、照護人力減少），距離照顧 y 年乘 1.015^y（20 年約 1.35、40 年約 1.81）。金額單位萬，不另算一般物價上漲。 */
+const LTC={avg:7.3,yrs:[6.4,8.2],helper:2.9,inst:2,up:.015};window.LTC=LTC;
+const careMul=y=>Math.pow(1+LTC.up,Math.max(0,y)),careAhead=s=>Math.max(0,s.age-s.age0),careYrs=s=>LTC.yrs[s.sex?1:0];
+const careCost=(mo,yrs,ahead)=>Math.round(mo*12*yrs*careMul(ahead));
+/* 父母的照顧費用和手足分攤；自己的照顧費用自己出 */
+const parCare=(s,mo)=>Math.round(careCost(mo,LTC.avg,careAhead(s))/(1+(s.sib||0)));
+const careNote=(mo,yrs,s,share)=>`照顧約 ${yrs} 年，加上照護成本每年多漲 1.5%（約 ×${careMul(careAhead(s)).toFixed(2)}），${share?'和手足分攤後':''}你要出約 ${fmt(share?parCare(s,mo):careCost(mo,yrs,careAhead(s)))}。`;
 const PAYS=[[25,'未滿 25 歲',37.7,37.6],[30,'25 到 29 歲',51.0,49.1],[40,'30 到 39 歲',59.2,51.9],[50,'40 到 49 歲',66.3,52.7],[65,'50 到 64 歲',60.7,50.0],[999,'65 歲以上',45.3,38.8]]; /* 勞動部 113 年性別勞動統計表 2-4（主計總處 112 年全體受僱員工年薪中位數，男、女，萬） */
 /* 國發會 2026 年人口推估：每 1 位 65 歲以上老人，有幾位 15 到 64 歲的人共同扶養 */
 const ELD=[[2026,3.2],[2035,2.2],[2045,1.6],[2055,1.2],[2065,0.9],[2075,0.8]];
@@ -237,6 +245,10 @@ const SRC=[
  {ic:'house',org:'行政院主計總處',t:'113 年家庭收支調查報告',d:'報告未標示公布日',k:'113 年擁有自有住宅的家庭占 84.4%；每戶可支配所得平均 116.5 萬元，平均每戶 2.78 人。',use:'「住在哪裡」路口的背景數字。',u:'https://ws.dgbas.gov.tw/001/Upload/466/ebook/ebook_341889/pdf/full.pdf'}];
 function srcHTML(){return `${scene('start','book-open',['sparkles','資料來源'],'遊戲裡的統計數字都來自政府公開資料','','','ui-sources')}
  ${SRC.map(x=>`<div class="card"><div class="ph"><span class="oi">${ic(x.ic)}</span><div><p class="mut" style="margin:0">${x.org}・${/^20\d\d 年 \d/.test(x.d)?'公布於 ':''}${x.d}</p><h2 style="margin:0;font-size:19px">${x.t}</h2></div></div><p>${x.k}</p><p class="mut" style="margin:0 0 8px"><b>用在：</b>${x.use}</p><a class="lnk" style="margin:0;padding:6px 0;display:inline-block" href="${x.u}" target="_blank" rel="noopener">${ic('book-open')} 看原始資料</a></div>`).join('')}
+ <div class="card"><div class="ph"><span class="oi">${ic('hand-heart')}</span><div><p class="mut" style="margin:0">衛生福利部・遊戲的假設</p><h2 style="margin:0;font-size:19px">長照費用怎麼粗算</h2></div></div>
+  <p>衛福部資料：一生平均需要長照約 ${LTC.avg} 年（男 ${LTC.yrs[0]} 年、女 ${LTC.yrs[1]} 年）；外籍看護每月自付約 2.8 到 3 萬，住機構扣掉補助後每月約 1.5 到 2.5 萬。遊戲各取中間值（看護 ${LTC.helper} 萬、機構 ${LTC.inst} 萬）。</p>
+  <p><b>上調假設（作者自訂，不是官方數字）：</b>需要照顧的人變多、照護人力變少，照護成本每年比一般物價多漲 ${LTC.up*100}%，距離照顧的年數越遠倍率越高：20 年後約 ${careMul(20).toFixed(2)} 倍、40 年後約 ${careMul(40).toFixed(2)} 倍。父母的照顧費用依手足人數分攤；自己的照顧費用自己出。</p>
+  <p class="mut" style="margin:0">其他金額不另算一般物價上漲，所以這裡的「多漲」是比物價多出來的部分。</p></div>
  <div class="card"><p class="mut" style="margin:0">勞退請領年齡和 BMI 標準，依勞動部和國健署公開的規定簡化。遊戲是簡化的模擬，數字只供參考。</p></div>
  <div class="acts" style="grid-template-columns:1fr"><button class="act pri" id="src-back">${ic('rotate-ccw')}回到遊戲</button></div>`}
 
@@ -570,8 +582,8 @@ const EVENTS={
   o:[
   {t:'申請長照 3.0，和家人分工',d:'用好公共資源',x:s=>'長照 3.0 計畫：113 年長照使用者平均每人一年的給付約 9.5 萬元，超過額度要自付。',p:'有專業服務分擔，自己還能繼續工作。',r:'申請和協調需要時間，服務時段不一定完全符合需求。',tip:'撥 1966 長照專線，安排照管專員到府評估。',lv:0,fx:{m:-10,j:4}},
   {t:'自己辭職全心照顧',d:'親力親為',x:s=>s.sib?'有手足可以輪流，不一定要由你一個人辭職。':'',p:'能完全陪伴家人，照顧品質自己掌握。',r:'照顧離職後很難回到職場，自己的收入和退休金都會中斷。',tip:'盡量不要離職，先試試留職停薪或彈性工時。',lv:2,fx:{m:-50,h:-10,j:-4},f:s=>{s.inc*=.6}},
-  {t:'請外籍看護',d:'請專人照顧',x:s=>'勞動部調查：112 年 6 月家庭外籍看護工平均每月總薪資 22,638 元。',p:'有人全天照顧，家人負擔減輕很多。',r:'每月固定一筆支出，申請資格和等待時間要先了解。',tip:'先確認巴氏量表評估結果是否符合申請資格。',lv:1,fx:{m:-35,j:2}},
-  {t:'送到長照機構',d:'交給專業機構照顧',x:s=>'115 年起，中重度失能的機構住民每月補助 15,000 元（每年最高 18 萬元），其餘要自付。',p:'有專業人員 24 小時照顧，家人可以維持工作和生活。',r:'每月費用不低，父母可能不習慣，也要花時間挑選和探視。',tip:'先參觀幾家，確認評鑑結果和合約內容，和手足講好費用怎麼分攤。',lv:1,fx:{m:-25,j:-2}}
+  {t:'請外籍看護',d:'請專人照顧',x:s=>'衛福部資料：外籍看護每月自付約 2.8 到 3 萬。'+careNote(LTC.helper,LTC.avg,s,1),p:'有人全天照顧，家人負擔減輕很多。',r:'每月固定一筆支出，申請資格和等待時間要先了解。',tip:'先確認巴氏量表評估結果是否符合申請資格。',lv:1,fx:{j:2},f:s=>{s.cash-=parCare(s,LTC.helper)}},
+  {t:'送到長照機構',d:'交給專業機構照顧',x:s=>'115 年起，中重度失能的機構住民每月補助 15,000 元（每年最高 18 萬元），扣掉補助後每月自付約 1.5 到 2.5 萬。'+careNote(LTC.inst,LTC.avg,s,1),p:'有專業人員 24 小時照顧，家人可以維持工作和生活。',r:'每月費用不低，父母可能不習慣，也要花時間挑選和探視。',tip:'先參觀幾家，確認評鑑結果和合約內容，和手足講好費用怎麼分攤。',lv:1,fx:{j:-2},f:s=>{s.cash-=parCare(s,LTC.inst)}}
  ]}
 };
 
@@ -614,7 +626,7 @@ function agedOpts(s){
  const e=E[Math.floor(rnd()*E.length)],alone=!s.fr&&!s.sib&&!s.mar;
  return {e,o:[
   {t:'裝緊急通報，加入社區關懷',d:'有事時有人知道',p:'跌倒或突發狀況時能很快求救，社區關懷據點也會定期探訪。',r:'只能通報和關心，日常起居還是要靠自己。',tip:'可以問里長或社會局，了解獨居長者關懷與緊急救援服務。',lv:0,fx:{m:-3,h:5},f:x=>{x.cb=15}},
-  {t:'搬進老人住宅或安養機構',d:'有人照應的住處',x:s=>'115 年起，中重度失能的機構住民每月補助 15,000 元（每年最高 18 萬元），其餘要自付。',p:'三餐、醫療和生活協助都比較方便，也有同齡的朋友。',r:'費用高，好的機構要排隊，也要離開熟悉的家。',tip:'先參觀、試住，確認收費、醫療支援和退住規定。',lv:1,fx:{m:-60,j:3,h:3},f:x=>{x.cb=25;x.rent=0}},
+  {t:'搬進老人住宅或安養機構',d:'有人照應的住處',x:s=>'115 年起，中重度失能的機構住民每月補助 15,000 元（每年最高 18 萬元），扣掉補助後每月自付約 1.5 到 2.5 萬。'+careNote(LTC.inst,careYrs(s),s,0),p:'三餐、醫療和生活協助都比較方便，也有同齡的朋友。',r:'費用高，好的機構要排隊，也要離開熟悉的家。',tip:'先參觀、試住，確認收費、醫療支援和退住規定。',lv:1,fx:{j:3,h:3},f:x=>{x.cb=25;x.rent=0;x.cash-=careCost(LTC.inst,careYrs(x),careAhead(x))}},
   {t:'和朋友或手足搭伴互助',d:'共居或住附近互相照應',x:x=>alone?'你沒有經營朋友圈也沒有手足，臨時要找人搭伴並不容易。':'',p:'有伴不孤單，花費比住機構低。',r:'大家同時變老，照顧能力有限；生活習慣和費用分攤要先講好。',tip:'把互助的約定寫下來，包括緊急聯絡、醫療陪伴和費用分擔。',lv:1,fx:{j:8},f:x=>{x.cb=alone?6:20}},
   {t:'請居家照服員（長照服務）',d:'留在家，專人協助',p:'可以住在熟悉的家，有專業人員協助洗澡、備餐等日常照顧。',r:'長照補助有額度上限，超出要自費，也不是 24 小時都有人。',tip:'撥 1966 長照專線申請評估，看能使用多少補助額度。',lv:0,fx:{m:-20,h:5},f:x=>{x.cb=18}},
   {t:'撐著自己來',d:'不想麻煩別人',p:'不用花錢，也不必依賴別人。',r:'體力和判斷力會慢慢下降，小意外可能變成大問題。',tip:'至少讓一位信任的人知道你的狀況和緊急聯絡方式。',lv:2,fx:{h:-8,j:-6},f:x=>{x.cb=0}}
