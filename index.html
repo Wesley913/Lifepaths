@@ -185,7 +185,7 @@ html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.46 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.47 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -654,7 +654,7 @@ function agedOpts(s){
   if(rentAll)E.push({t:'高齡租屋被拒',x:'房東不續約。很多房東不願意租給高齡獨居的人，你找了好幾個月才找到新住處。',m:-15,j:-10});
  }else{E=[
   {t:'配偶需要長期照顧',x:'配偶生病需要長期照顧，責任主要落在你身上，你自己的體力也在下降。',h:-10,j:-6,m:-30},
-  {t:'配偶先離開',x:'配偶先走了，你開始一個人生活。結婚不代表老後一定有伴。',j:-15,w:1}];
+  {t:'配偶先離開',x:'配偶先走了，你開始一個人生活。少的是：日常陪伴、生病時的照顧幫手，老後的支援網絡也少了一塊。多的是：配偶名下的財產、保險和勞保給付會由你承受，生活費也少了一個人的份。這筆錢在遊戲裡簡化成你目前資產的 12%，是粗估，不是精算；錢補得了照顧的費用，補不了陪伴。',j:-15,w:1,m:Math.round(Math.max(0,s.cash)*.12)}];
   if(s.kid)E.push({t:'孩子在外地',x:'孩子在外地或國外工作，平常很難回來照顧你。',j:-6});
  }
  const e=E[Math.floor(rnd()*E.length)],alone=!s.fr&&!s.sib&&!s.mar;
@@ -825,7 +825,7 @@ function stage(){
  }else if(st.k=='aged'){
   const a=agedOpts(S),e=a.e;if(e.w){S.mar=0;S.wid=1}S.cash+=e.m||0;S.h=cl(S.h+(e.h||0));S.j=cl(S.j+(e.j||0));
   cur={t:st.t,o:a.o};
-  intro=`<div class="tip" style="margin:8px 0"><b>${e.t}</b><br>${e.x}<div class="dl">${e.m?`<span class="dn">資產 ${fmt(e.m)}</span>`:''}${e.h?`<span class="dn">健康 ${e.h}</span>`:''}${e.j?`<span class="dn">幸福 ${e.j}</span>`:''}</div></div><div class="ctx">${eldLine(S,END)}</div><p>接下來的日子，你打算怎麼安排？</p>`;
+  intro=`<div class="tip" style="margin:8px 0"><b>${e.t}</b><br>${e.x}<div class="dl">${e.m?`<span class="${e.m>0?'up':'dn'}">資產 ${e.m>0?'+':''}${fmt(e.m)}</span>`:''}${e.h?`<span class="dn">健康 ${e.h}</span>`:''}${e.j?`<span class="dn">幸福 ${e.j}</span>`:''}</div></div><div class="ctx">${eldLine(S,END)}</div><p>接下來的日子，你打算怎麼安排？</p>`;
  }else if(st.k=='retage'){const ro=retOpts(S);cur={t:st.t,o:ro.o};intro=`<p>${ro.q}</p><div class="ctx">勞保局統計，114 年底領勞保老年年金的人，平均從 61.51 歲開始請領（男性 61.69 歲、女性 61.35 歲）。115 年起要 65 歲才能全額請領，比過去的平均晚了 3 年多。</div>`+visHint(S,'retage')}
  else if(st.k=='inherit'){const io=inhOpts(S);cur={t:st.t,o:io.o};intro=`<p>${io.q}</p>`}
  else{cur={t:st.t,o:st.o.filter(o=>!o.show||o.show(S))};intro=`<p>${typeof st.q=='function'?st.q(S):st.q}</p>`+(st.k=='money'?'<div class="ctx">主計總處 113 年國富統計：全國家庭的淨資產裡，房地產約占 3 成，保險和退休準備約 2 成 2，股票、基金等有價證券約 2 成，存款約 2 成 5。</div>':st.k=='home'?'<div class="ctx">主計總處 113 年調查，擁有自有住宅的家庭約占 84.4%。買房、租屋或住家裡各有代價，重點是住的花費不要壓垮存錢和退休準備。</div>':'')+(st.k=='family'?`<div class="ctx"><b>${Math.round(S.age)} 歲的考量</b>　${famHint(S)}</div>${S.mar?'':'<div class="two"><div class="pro"><b>結婚是對未來的投資</b>先投入錢、時間，有時還要調整工作；回報是兩份收入一起扛風險、老後有人照應，孩子也可能是支援。</div><div class="con"><b>這筆投資的風險</b>離婚時財產要分、伴侶可能生病需要你照顧、孩子不一定在身邊。單身不做這筆投資，就要用存款、朋友圈和照顧安排來替代。</div></div>'}`:'')+pastHint(S,st.k)+visHint(S,st.k)}
