@@ -185,7 +185,7 @@ html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.32 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.33 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -202,6 +202,8 @@ const LV=['風險低','風險中','風險高'];
 const LVC=['var(--ok)','var(--mid)','var(--bad)'];
 /* 政府公開數字（資料來源頁有完整出處） */
 const LIFE=[77.93,84.75]; /* 內政部 114 年簡易生命表：男、女平均壽命 */
+/* 壽命校準：平均餘命 80.23 歲、健康餘命 72.45 歲、不健康期間約 7.78 年（80.23 − 72.45）。結局年齡取 80 歲；照顧期（高齡生活）從健康餘命 72 歲開始，到結局剛好約 8 年。 */
+const LE={life:80.23,healthy:72.45},END=Math.round(LE.life),CARE_AT=Math.round(LE.healthy),LE_UNH=+(LE.life-LE.healthy).toFixed(2);
 const HZ=s=>Math.round(LIFE[s.sex?1:0])+5; /* 退休金準備到平均壽命再多 5 年，因為約一半的人活得比平均久 */
 const PAY=[[25,'未滿 25 歲',45.8],[30,'25 到 29 歲',55.3],[40,'30 到 39 歲',62.5],[50,'40 到 49 歲',66.0],[65,'50 到 64 歲',61.6],[999,'65 歲以上',46.3]]; /* 主計總處 114 年全時受僱員工年薪中位數（萬） */
 /* 孩子養到大學畢業約 500 萬，兩人依男女年薪中位數（114 年：男 65.6、女 55.3 萬）比例分攤；願景、理財卡、家庭路口、結局差額都用這一組 */
@@ -245,6 +247,9 @@ const SRC=[
  {ic:'house',org:'行政院主計總處',t:'113 年家庭收支調查報告',d:'報告未標示公布日',k:'113 年擁有自有住宅的家庭占 84.4%；每戶可支配所得平均 116.5 萬元，平均每戶 2.78 人。',use:'「住在哪裡」路口的背景數字。',u:'https://ws.dgbas.gov.tw/001/Upload/466/ebook/ebook_341889/pdf/full.pdf'}];
 function srcHTML(){return `${scene('start','book-open',['sparkles','資料來源'],'遊戲裡的統計數字都來自政府公開資料','','','ui-sources')}
  ${SRC.map(x=>`<div class="card"><div class="ph"><span class="oi">${ic(x.ic)}</span><div><p class="mut" style="margin:0">${x.org}・${/^20\d\d 年 \d/.test(x.d)?'公布於 ':''}${x.d}</p><h2 style="margin:0;font-size:19px">${x.t}</h2></div></div><p>${x.k}</p><p class="mut" style="margin:0 0 8px"><b>用在：</b>${x.use}</p><a class="lnk" style="margin:0;padding:6px 0;display:inline-block" href="${x.u}" target="_blank" rel="noopener">${ic('book-open')} 看原始資料</a></div>`).join('')}
+ <div class="card"><div class="ph"><span class="oi">${ic('hourglass')}</span><div><p class="mut" style="margin:0">衛生福利部・遊戲的假設</p><h2 style="margin:0;font-size:19px">壽命與健康餘命怎麼設定</h2></div></div>
+  <p>平均餘命約 ${LE.life} 歲、健康餘命 ${LE.healthy} 歲，中間的不健康期間約 ${LE_UNH} 年。遊戲的結局年齡取 ${END} 歲，「高齡生活」（開始需要照顧）從健康餘命 ${CARE_AT} 歲起算，到結局約 ${END-CARE_AT} 年。</p>
+  <p class="mut" style="margin:0">這組數字和上面簡易生命表的平均壽命 81.27 歲來自不同統計，所以略有差異；退休金要準備到幾歲，仍用簡易生命表分男女計算。全國潛在獨居老人約 70 萬人，用在獨居風險的提醒。</p></div>
  <div class="card"><div class="ph"><span class="oi">${ic('hand-heart')}</span><div><p class="mut" style="margin:0">衛生福利部・遊戲的假設</p><h2 style="margin:0;font-size:19px">長照費用怎麼粗算</h2></div></div>
   <p>衛福部資料：一生平均需要長照約 ${LTC.avg} 年（男 ${LTC.yrs[0]} 年、女 ${LTC.yrs[1]} 年）；外籍看護每月自付約 2.8 到 3 萬，住機構扣掉補助後每月約 1.5 到 2.5 萬。遊戲的看護取中間值 ${LTC.helper} 萬；機構取上限 ${LTC.inst} 萬，因為長照需求會增加、照護人力不足，機構預算抓高一點。</p>
   <p><b>上調假設（作者自訂，不是官方數字）：</b>需要照顧的人變多、照護人力變少，照護成本每年比一般物價多漲 ${LTC.up*100}%，距離照顧的年數越遠倍率越高：20 年後約 ${careMul(20).toFixed(2)} 倍、40 年後約 ${careMul(40).toFixed(2)} 倍。父母的照顧費用依手足人數分攤；自己的照顧費用自己出。</p>
@@ -457,7 +462,7 @@ function riskMap(S,now){
  [Math.max(a0,75),0,'高齡照顧期',[
   [care<50||finLow?3:2,'失能和長照費用','衛福部推估 115 年全國約 91 萬到 92 萬人需要長照，人數還會增加；看護和機構費用不低。','預留長照費用，提早看好可以去的照顧機構。'],
   [single&&!S.kid?3:single?2:1,'醫療決定沒人幫忙',single?'住院、手術同意和醫療決定可能找不到人幫你。':'配偶可能先離開，孩子也可能不在身邊。','趁健康時辦意定監護和預立醫療決定。'],
-  [single?(S.sex?3:2):1,'獨居跌倒沒人發現',single?'獨居時跌倒或急病，可能很久才被發現。':'晚年仍可能有一段時間獨居。','家裡裝扶手和防滑設施，申請緊急救援通報服務。'],
+  [single?(S.sex?3:2):1,'獨居跌倒沒人發現',single?'獨居時跌倒或急病，可能很久才被發現。全國潛在獨居老人約 70 萬人，這不是少數人的事。':'晚年仍可能有一段時間獨居。','家裡裝扶手和防滑設施，申請緊急救援通報服務。'],
   [2,'失智與財產管理','失智後財產容易被騙或被凍結，家人也難處理。','趁清醒時辦意定監護或安養信託。']]]
  ].filter(b=>!b[1]||b[0]<b[1]);
  const lab=['低','中','高'];
@@ -556,7 +561,7 @@ const STAGES=[
  {t:'退休後每年出國旅遊',d:'趁還走得動多看看',p:'退休後前十年是體力最好的旅遊時間，生活有期待。',r:'一趟長程旅遊可能是好幾個月的生活費，退休金容易提早見底；年紀越大，旅遊保險和在國外生病的風險也越高。',tip:'把旅遊預算集中在退休前十年，每年設上限，超過就改國內旅遊。',lv:1,fx:{m:-40,j:8},f:s=>{s.spend=Math.max(s.spend||0,1)}},
  {t:'搬到生活成本較低的地方',d:'讓退休金撐更久',p:'房租和生活費下降，同樣的退休金可以多撐好幾年。',r:'離開熟悉的朋友和醫療資源，新環境要重新建立人際關係。',tip:'先短住幾個月試試看，確認附近有醫院和方便的交通。',lv:1,fx:{m:30,j:-2}}
 ]},
-{k:'aged',at:74,t:'高齡生活',q:''}
+{k:'aged',at:CARE_AT,t:'高齡生活',q:''}
 ];
 
 /* 人生意外：依前面的選擇決定後果 */
@@ -732,7 +737,7 @@ function newGame(m,sd){
   /* 要不要結婚、成家，是第一個路口 */
   list.sort((a,b)=>(b.k=='family')-(a.k=='family'));
   let early=0;const lay=()=>{let pa=age-2;list.forEach(t=>{t.at=Math.max((early&&(t.k=='retire'||t.k=='retage'))||t.k=='family'?0:STAGES.find(x=>x.k==t.k).at||0,pa+2,age);pa=t.at});
-   list.forEach((t,i)=>{t.y=Math.max(1,(i+1<list.length?list[i+1].at:78)-t.at)})};
+   list.forEach((t,i)=>{t.y=Math.max(1,(i+1<list.length?list[i+1].at:END)-t.at)})};
   lay();
   /* 起點年齡比較大時，退休準備和退休年齡提前到前面，才來得及選 */
   const rg=list.find(t=>t.k=='retage');
@@ -769,8 +774,8 @@ function hud(){
 
 function retime(){
  let pa=list[idx].at;
- for(let i=idx+1;i<list.length;i++){const t=list[i];t.at=Math.max(t.k=='old'?S.ret:t.k=='aged'?Math.max(74,S.ret+4):STAGES.find(x=>x.k==t.k).at,pa+1);pa=t.at}
- list.forEach((t,i)=>{t.y=Math.max(1,(i+1<list.length?list[i+1].at:78)-t.at)});
+ for(let i=idx+1;i<list.length;i++){const t=list[i];t.at=Math.max(t.k=='old'?S.ret:t.k=='aged'?Math.max(CARE_AT,S.ret+4):STAGES.find(x=>x.k==t.k).at,pa+1);pa=t.at}
+ list.forEach((t,i)=>{t.y=Math.max(1,(i+1<list.length?list[i+1].at:END)-t.at)});
 }
 function stage(){
  if(idx>=list.length)return result();
@@ -789,7 +794,7 @@ function stage(){
  }else if(st.k=='aged'){
   const a=agedOpts(S),e=a.e;S.cash+=e.m||0;S.h=cl(S.h+(e.h||0));S.j=cl(S.j+(e.j||0));
   cur={t:st.t,o:a.o};
-  intro=`<div class="tip" style="margin:8px 0"><b>${e.t}</b><br>${e.x}<div class="dl">${e.m?`<span class="dn">資產 ${fmt(e.m)}</span>`:''}${e.h?`<span class="dn">健康 ${e.h}</span>`:''}${e.j?`<span class="dn">幸福 ${e.j}</span>`:''}</div></div><div class="ctx">${eldLine(S,80)}</div><p>接下來的日子，你打算怎麼安排？</p>`;
+  intro=`<div class="tip" style="margin:8px 0"><b>${e.t}</b><br>${e.x}<div class="dl">${e.m?`<span class="dn">資產 ${fmt(e.m)}</span>`:''}${e.h?`<span class="dn">健康 ${e.h}</span>`:''}${e.j?`<span class="dn">幸福 ${e.j}</span>`:''}</div></div><div class="ctx">${eldLine(S,END)}</div><p>接下來的日子，你打算怎麼安排？</p>`;
  }else if(st.k=='retage'){const ro=retOpts(S);cur={t:st.t,o:ro.o};intro=`<p>${ro.q}</p><div class="ctx">勞保局統計，114 年底領勞保老年年金的人，平均從 61.51 歲開始請領（男性 61.69 歲、女性 61.35 歲）。115 年起要 65 歲才能全額請領，比過去的平均晚了 3 年多。</div>`+visHint(S,'retage')}
  else if(st.k=='inherit'){const io=inhOpts(S);cur={t:st.t,o:io.o};intro=`<p>${io.q}</p>`}
  else{cur={t:st.t,o:st.o.filter(o=>!o.show||o.show(S))};intro=`<p>${typeof st.q=='function'?st.q(S):st.q}</p>`+(st.k=='money'?'<div class="ctx">主計總處 113 年國富統計：全國家庭的淨資產裡，房地產約占 3 成，保險和退休準備約 2 成 2，股票、基金等有價證券約 2 成，存款約 2 成 5。</div>':st.k=='home'?'<div class="ctx">主計總處 113 年調查，擁有自有住宅的家庭約占 84.4%。買房、租屋或住家裡各有代價，重點是住的花費不要壓垮存錢和退休準備。</div>':'')+(st.k=='family'?`<div class="ctx"><b>${Math.round(S.age)} 歲的考量</b>　${famHint(S)}</div>${S.mar?'':'<div class="two"><div class="pro"><b>結婚是對未來的投資</b>先投入錢、時間，有時還要調整工作；回報是兩份收入一起扛風險、老後有人照應，孩子也可能是支援。</div><div class="con"><b>這筆投資的風險</b>離婚時財產要分、伴侶可能生病需要你照顧、孩子不一定在身邊。單身不做這筆投資，就要用存款、朋友圈和照顧安排來替代。</div></div>'}`:'')+pastHint(S,st.k)+visHint(S,st.k)}
@@ -1081,7 +1086,7 @@ function result(){
  if(S.ill)bad.push('你有重大疾病的經歷：保單別隨意解約，退休預算多留一筆醫療費，定期回診追蹤。');
  if(S.love==3&&!S.mar)bad.push('離過婚、現在單身：記得更新保單受益人和遺囑，老後照顧也要自己先安排。');
  if(care>=60)good.push(S.mar?'老後有伴侶和家人支援，加上照顧安排，生病或意外時有人幫忙。':'雖然單身，但你有朋友圈、手足或照顧安排，老後的風險控制得不錯。');
- else bad.push(S.mar?'結婚不等於老後一定有人照顧：配偶可能先走、孩子可能在外地，還是要預留照顧費用、了解長照資源。2025 年總生育率只有 0.695，'+eldLine(S,80):(S.sib?'':'你是獨生又單身，')+'單身老後最大的風險是生病、跌倒或做醫療決定時身邊沒人：提早辦意定監護和預立醫療決定，經營可以互相照應的朋友，並預留看護或安養費用。'+eldLine(S,80));
+ else bad.push(S.mar?'結婚不等於老後一定有人照顧：配偶可能先走、孩子可能在外地，還是要預留照顧費用、了解長照資源。2025 年總生育率只有 0.695，'+eldLine(S,END):(S.sib?'':'你是獨生又單身，')+'全國潛在獨居老人約 70 萬人，單身老後最大的風險是生病、跌倒或做醫療決定時身邊沒人：提早辦意定監護和預立醫療決定，經營可以互相照應的朋友，並預留看護或安養費用。'+eldLine(S,END));
  if(!S.mar&&S.sex)bad.push('女性平均壽命 84.75 歲，比男性多約 7 年，獨居的時間可能更久，看護和安養費用要多估幾年。');
  S.cb=S.cb||0;
  let rrEnd='',planEnd='';
