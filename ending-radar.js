@@ -64,7 +64,8 @@ function homeOf(S) {
   /* 還沒走到繼承那一關，未來可能繼承房子算加分；走過了就以實際結果為準 */
   if ((t === 'rent' || t === 'none') && S.inh === 1 && !done(S, '遺產繼承')) s += S.sib ? 12 : 20;
   if (S.coown) s -= 5;
-  return Math.round(cl(s));
+  const cv = root.RiskResilience && root.RiskResilience.cover ? root.RiskResilience.cover(S) : 0;
+  return Math.round(cl(s + (100 - s) * cv * .8));
 }
 
 /* ---------- 各面向文字：pro 做得好的地方、con 要加強的地方 ---------- */

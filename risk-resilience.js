@@ -45,6 +45,11 @@ function monthly(S) { return Math.max(1, S.inc * (1 - (has(S.rate) ? cl(S.rate, 
 /* 可以馬上動用的錢：高波動、槓桿部位打折 */
 function liquid(S) { const k = S.vol >= .2 ? .6 : S.vol > 0 ? .85 : 1; return Math.max(0, S.cash) * k; }
 
+/* 錢能掩護的程度 0–1：可動用的錢 300 萬以下沒有，1,500 萬以上最大。
+ * 道理：存款可以請看護、住好的機構、買保障、租買好房，替「健康以外」的風險買單；感情和身體本身買不到。 */
+const COVER_LO = 300, COVER_HI = 1500, COVER_K = .8;
+function cover(S) { return cl((liquid(S) - COVER_LO) / (COVER_HI - COVER_LO), 0, 1); }
+
 /* 各面向：回傳 {id,n 名稱,s 分數,why 原因,good 強項(≥75),mid 中間(45–74),weak 弱點與建議(<45),guess 是否為推估} */
 function dims(S) {
   const exp = monthly(S), liq = liquid(S), mo = liq / exp, retired = S.age >= 65;
@@ -135,6 +140,8 @@ function dims(S) {
     mid: '有人可以幫忙，但不一定能長時間陪伴。建議多經營一兩段互相照應的關係，並預先寫下緊急聯絡人和醫療意願。',
     weak: '支援網絡薄時，住院沒人陪、獨居跌倒沒人發現的風險比較高。建議經營兩三段能互相照應的關係，' + (S.mar ? '並預留看護或安養費用。' : '提早辦意定監護和預立醫療決定，並預留看護或安養費用。') });
 
+  const cv = cover(S);
+  if (cv > 0) D.forEach(d => { if (['income', 'ins', 'health', 'home', 'support'].includes(d.id)) { const up = (100 - d.s) * cv * COVER_K; if (up >= 3) { d.s += up; d.why += '存款夠多，可以請人幫忙、買保障、換住處，已補回一部分。'; } } });
   D.forEach(d => { d.s = Math.round(cl(d.s)); });
   return D;
 }
@@ -258,6 +265,6 @@ function applyFields(S, get) {
   return S;
 }
 
-const API = { assess, delta, panelHTML, hudHTML, deltaHTML, CSS, EXTRA_FIELDS, fieldsHTML, applyFields, monthly, liquid };
+const API = { assess, delta, panelHTML, hudHTML, deltaHTML, CSS, EXTRA_FIELDS, fieldsHTML, applyFields, monthly, liquid, cover, COVER_K };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.RiskResilience = API;
 })(typeof window !== 'undefined' ? window : globalThis);

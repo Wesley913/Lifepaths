@@ -185,7 +185,7 @@ html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.44 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.45 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -1073,13 +1073,13 @@ function result(){
  const fin=cl(S.cash/need*80);
  const hi=S.hist.filter(h=>h.lv==2),lo=S.hist.filter(h=>h.lv==0);
  const sup=(S.mar?2:0)+(S.kid?2:0)+(S.sib?1:0)+(S.fr?2:0);
- const care=cl(15+sup*10+(S.cb||0)+(S.cash>0?10:0)+(S.home2||S.own?5:0));
+ const care0=cl(15+sup*10+(S.cb||0)+(S.cash>0?10:0)+(S.home2||S.own?5:0)),mc=RR&&RR.cover?RR.cover(S):0,care=cl(care0+(100-care0)*mc*.8);
  let r1=null;try{if(RR)r1=RR.assess(S)}catch(e){}
  let RA=null;try{if(ER)RA=ER.analyze(S,{fin,care,need})}catch(e){}
  const pen=Math.min(hi.length*HI_PEN,HI_CAP);let wavg=null;
  if(RA){const v={};RA.axes.forEach(a=>v[a.id]=a.s);wavg=Object.keys(SW).reduce((t,k)=>t+(v[k]||0)*SW[k],0)/100}
  const score=Math.round(cl(wavg!=null?wavg-pen:r1?fin*.3+S.h*.2+S.j*.15+care*.2+r1.score*.15-pen:fin*.35+S.h*.25+S.j*.2+care*.2-pen));
- const scoreNote=wavg!=null?`總分怎麼算：${Object.keys(SW).map(k=>`${SWN[k]} ${SW[k]}%`).join('、')}，加權平均 ${Math.round(wavg)} 分；每個高風險選擇扣 ${HI_PEN} 分，最多扣 ${HI_CAP} 分${hi.length?`，這一輪有 ${hi.length} 個，扣 ${pen} 分`:'，這一輪沒有'}。等級只看總分：80 分以上 S、65 到 79 A、50 到 64 B、35 到 49 C、34 以下 D。`:'';
+ const scoreNote=wavg!=null?`總分怎麼算：${Object.keys(SW).map(k=>`${SWN[k]} ${SW[k]}%`).join('、')}，加權平均 ${Math.round(wavg)} 分；存款多時（可動用資產 300 萬起，1,500 萬補滿）會替抗風險、居住安全、老後照顧補回缺口的一部分，最多 8 成，但健康和幸福本身買不到；每個高風險選擇扣 ${HI_PEN} 分，最多扣 ${HI_CAP} 分${hi.length?`，這一輪有 ${hi.length} 個，扣 ${pen} 分`:'，這一輪沒有'}。等級只看總分：80 分以上 S、65 到 79 A、50 到 64 B、35 到 49 C、34 以下 D。`:'';
  S._fin=fin;S._care=care;
  if(SIL){SILR={score,fin:Math.round(fin),h:Math.round(S.h),j:Math.round(S.j),care:Math.round(care),cash:S.cash,hv:S._hv||0,hn:(S.hl||[]).filter(x=>/買房|賣掉房子/.test(x)).length};return}
  let famH='';try{const FR=famReturn(S,fin,care);S._famR=FR;if(FR)famH=`<div class="card"><h2>家庭這筆投資的回報</h2><p>你在家庭安排選了「${FR.stage}」。${FR.line}。</p><p class="mut" style="margin:6px 0 0">其他選擇、報酬和意外都照這一輪，只換家庭這一個路口。</p><p style="margin:6px 0 0">${FR.txt}</p></div>`}catch(e){}
