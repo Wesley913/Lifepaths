@@ -111,6 +111,13 @@ details summary{cursor:pointer}
 .scene .pr{left:auto;right:14px}
 .scene .art{display:grid;place-items:center;margin:40px auto 8px;width:92px;height:92px;border-radius:50%;background:#ffffffc4;color:var(--sc);box-shadow:0 4px 12px #0000000d}
 .scene .art .ic{width:50px;height:50px}
+.scene .art.pic{width:136px;height:136px;margin:34px auto 6px;background:#fff8ec;padding:8px}
+.scene .art.pic img{width:120px;height:120px;object-fit:contain;display:block}
+.opt .oi.pic,.ph .oi.pic{width:56px;height:56px;border-radius:16px;background:#fff6e8;padding:3px}
+.oi.pic img{width:50px;height:50px;object-fit:contain;display:block}
+.og .opt .oi{width:56px;height:56px;border-radius:16px}.og .opt .oi .ic{width:26px;height:26px}
+.gimg{width:84px;height:84px;margin-left:auto;flex:none;border-radius:20px;background:#fff6e8;padding:4px}
+@media (max-width:360px){.gimg{display:none}}
 .scene .deco{position:absolute;z-index:0;color:#fff;opacity:.85}
 .scene .deco .ic{width:26px;height:26px}
 .scene .d1{right:22px;top:64px}.scene .d2{left:24px;top:110px}
@@ -178,7 +185,7 @@ html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.20 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.21 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -222,7 +229,7 @@ const SRC=[
  {ic:'stethoscope',org:'衛生福利部',t:'114 年死因統計',d:'2026 年 6 月 22 日',k:'114 年死亡 19 萬 9,576 人，癌症 5 萬 4,838 人，約占 27.5%，居十大死因第一。',use:'「生病住院」意外的說明。',u:'https://mohw.gov.tw/cp-2704-86970-1.html'},
  {ic:'trending-up',org:'行政院主計總處',t:'113 年國富統計',d:'2026 年 4 月 29 日',k:'113 年底家庭部門淨值 183.70 兆元；其中房地產占 29.96%、人壽保險和退休基金準備 21.80%、有價證券 20.30%、現金和活期存款 12.94%、定期和外匯存款 12.51%。平均每戶的數字要到 117 年才會再公布。',use:'「錢和保障」路口：全國家庭的資產組成。',u:'https://www.stat.gov.tw/News_Content.aspx?n=2777&s=236195'},
  {ic:'house',org:'行政院主計總處',t:'113 年家庭收支調查報告',d:'報告未標示公布日',k:'113 年擁有自有住宅的家庭占 84.4%；每戶可支配所得平均 116.5 萬元，平均每戶 2.78 人。',use:'「住在哪裡」路口的背景數字。',u:'https://ws.dgbas.gov.tw/001/Upload/466/ebook/ebook_341889/pdf/full.pdf'}];
-function srcHTML(){return `${scene('start','book-open',['sparkles','資料來源'],'遊戲裡的統計數字都來自政府公開資料')}
+function srcHTML(){return `${scene('start','book-open',['sparkles','資料來源'],'遊戲裡的統計數字都來自政府公開資料','','','ui-sources')}
  ${SRC.map(x=>`<div class="card"><div class="ph"><span class="oi">${ic(x.ic)}</span><div><p class="mut" style="margin:0">${x.org}・${/^20\d\d 年 \d/.test(x.d)?'公布於 ':''}${x.d}</p><h2 style="margin:0;font-size:19px">${x.t}</h2></div></div><p>${x.k}</p><p class="mut" style="margin:0 0 8px"><b>用在：</b>${x.use}</p><a class="lnk" style="margin:0;padding:6px 0;display:inline-block" href="${x.u}" target="_blank" rel="noopener">${ic('book-open')} 看原始資料</a></div>`).join('')}
  <div class="card"><p class="mut" style="margin:0">勞退請領年齡和 BMI 標準，依勞動部和國健署公開的規定簡化。遊戲是簡化的模擬，數字只供參考。</p></div>
  <div class="acts" style="grid-template-columns:1fr"><button class="act pri" id="src-back">${ic('rotate-ccw')}回到遊戲</button></div>`}
@@ -233,8 +240,15 @@ const STI={career:'briefcase',money:'piggy-bank',family:'heart-handshake',home:'
 const SC={career:['#d7efff','#a9dcff','#1d7fc4'],money:['#dcf7e6','#a9e8c3','#1f9d55'],family:['#ffe1ec','#ffbfd5','#e0457b'],home:['#ffe9d2','#ffcf9f','#d9670a'],habit:['#eaf8d6','#cbeda0','#4f8f12'],event:['#ece6ff','#d2c6ff','#6b4fd8'],retire:['#fff2c9','#ffe08a','#b07800'],inherit:['#f6ecdb','#ead3ad','#8a5a1c'],retage:['#ffe6cf','#ffc38f','#d9670a'],old:['#fff6c7','#ffe27a','#b07800'],aged:['#efe6ff','#dccbff','#7a4fc4'],start:['#ffe9b8','#ffc46b','#e06a00'],pos:['#d7efff','#ffe1ec','#1d7fc4'],vision:['#fff6c7','#d7efff','#d9670a']};
 const OIC=[[/詐騙/,'phone-off'],[/跌倒|通報/,'siren'],[/拋棄/,'ban'],[/繼承|財產|共同持有/,'scroll-text'],[/出租/,'key'],[/照顧|看護|照服員|長照|陪/,'hand-heart'],[/安養|機構|老人住宅/,'building-2'],[/住院|醫|休養|偏方|保健|生病/,'stethoscope'],[/菸酒/,'wine'],[/熬夜|咖啡/,'coffee'],[/運動|健檢/,'dumbbell'],[/追劇|電動|在家/,'tv'],[/社團|球隊|讀書會|志工|社區|朋友|手足|互助|搭伴/,'users'],[/興趣|嗜好/,'palette'],[/旅|出國/,'plane'],[/換車/,'car'],[/生小孩|孩子/,'baby'],[/結婚|同居|伴侶|配偶/,'heart'],[/單身|獨居|自己/,'user'],[/買房|小坪數|自住/,'house'],[/租|社會住宅/,'key-round'],[/搬|老家/,'truck'],[/創業|副業|接案|顧問/,'rocket'],[/借/,'hand-coins'],[/還清/,'receipt'],[/月光|一次享受/,'wallet'],[/重壓|理專|基金|ETF|配息|投資/,'trending-up'],[/保險|保障|預備金/,'shield-check'],[/儲蓄險|定存|存|勞退|勞保|退休金/,'piggy-bank'],[/退休/,'tree-palm'],[/進修|轉職|公職|跑道|教育/,'graduation-cap'],[/跳槽|高薪/,'flame'],[/外派/,'globe'],[/正職|工作|兼職|短期/,'briefcase'],[/先顧眼前|還沒想/,'eye']];
 const optIcon=(t,k)=>{for(const [r,n] of OIC)if(r.test(t))return n;return STI[k]||'signpost'};
-function scene(k,icon,pill,bub,h2,right){const t=SC[k]||SC.start;
- return `<div class="scene" style="--s1:${t[0]};--s2:${t[1]};--sc:${t[2]}"><span class="deco d1">${ic('sparkles')}</span><span class="deco d2">${ic('star')}</span><span class="pill">${ic(pill[0])}${pill[1]}</span>${right?`<span class="pill pr">${right}</span>`:''}<div class="art">${ic(icon)}</div>${h2?`<h2>${h2}</h2>`:''}${bub?`<div class="bubble">${bub}</div>`:''}</div>`}
+/* 插圖（img/，小圖在 img/sm/）：情境區和選項卡片用插圖，小的介面圖示繼續用 Lucide */
+const SIMG={career:'stage-career',money:'stage-finance',family:'stage-family',home:'stage-housing',habit:'stage-leisure',retire:'stage-retire-prep',inherit:'stage-inheritance',retage:'stat-time',old:'ending-retired-life',aged:'stage-elder',start:'ui-start',pos:'stat-resilience',vision:'ui-vision'};
+const EIMG={layoff:'ui-reminder',sick:'care-hospital',parent:'care-family'};
+let EVK='';
+const OIMG=[[/詐騙|跌倒/,'care-accident'],[/通報/,'ui-reminder'],[/月光/,'opt-small-joys'],[/住家裡/,'stage-family'],[/外派/,'opt-change-job'],[/兼職|短期工作/,'opt-stable-job'],[/運動/,'opt-exercise'],[/興趣|嗜好/,'opt-hobby'],[/看護/,'care-hired-helper'],[/安養|機構|老人住宅/,'care-facility'],[/長照|照服員/,'care-subsidy'],[/照顧|陪伴/,'care-family'],[/住院|醫|休養|偏方|保健/,'care-hospital'],[/健檢/,'care-checkup'],[/運動|健身/,'opt-exercise'],[/社團|球隊|讀書會|志工|社區|朋友|互助|搭伴/,'opt-friends'],[/旅遊基金|旅遊專款/,'opt-travel-fund'],[/旅|出國/,'opt-travel'],[/追劇|電動|在家|小確幸/,'opt-small-joys'],[/不生/,'opt-married'],[/生小孩|孩子/,'opt-child'],[/結婚|同居|伴侶/,'opt-married'],[/單身|獨居|撐著自己/,'opt-single'],[/租|社會住宅/,'opt-rent'],[/買房|小坪數|自住/,'opt-own-home'],[/老家|搬回|搬到/,'opt-hometown'],[/創業|副業|接案|顧問/,'opt-startup'],[/進修|轉職|公職|跑道/,'opt-study'],[/跳槽|高薪|外派|換工作/,'opt-change-job'],[/正職|穩定|待在|留在/,'opt-stable-job'],[/重壓|理專|基金|ETF|配息|投資/,'opt-invest'],[/保險|保障|預備金/,'stat-resilience'],[/儲蓄險|定存|存|勞退|勞保|退休金/,'opt-save'],[/退休/,'ending-retired-life']];
+const optImg=t=>{for(const [r,n] of OIMG)if(r.test(t))return n;return ''};
+const pic=(n,c,lazy)=>`<img src="img/${c=='oi'?'sm/':''}${n}.webp" alt="" width="${c=='oi'?50:120}" height="${c=='oi'?50:120}" decoding="async"${lazy?' loading="lazy"':''}>`;
+function scene(k,icon,pill,bub,h2,right,im){const t=SC[k]||SC.start;im=im===undefined?SIMG[k]:im;
+ return `<div class="scene" style="--s1:${t[0]};--s2:${t[1]};--sc:${t[2]}"><span class="deco d1">${ic('sparkles')}</span><span class="deco d2">${ic('star')}</span><span class="pill">${ic(pill[0])}${pill[1]}</span>${right?`<span class="pill pr">${right}</span>`:''}${im?`<div class="art pic">${pic(im)}</div>`:`<div class="art">${ic(icon)}</div>`}${h2?`<h2>${h2}</h2>`:''}${bub?`<div class="bubble">${bub}</div>`:''}</div>`}
 const phase=a=>a<40?['sunrise',`${Math.round(a)} 歲`]:a<60?['sun',`${Math.round(a)} 歲`]:['sunset',`${Math.round(a)} 歲`];
 function diary(){if(!S.hist.length)return '';const h=S.hist.slice(-3).reverse();
  return `<div class="card"><h3 class="h3">${ic('book-open')}人生紀錄</h3><ul class="tl">${h.map(x=>`<li><em>${x.age} 歲</em><i class="dot" style="background:${LVC[x.lv]}"></i><div><b>${x.stage}</b>：${x.t}</div></li>`).join('')}</ul></div>`}
@@ -738,7 +752,7 @@ function stage(){
   const w=[['layoff',1+(S.unst||0)],['sick',1+(S.h<50?1:0)+(S.h<30?1:0)+(S.chr?1:0)+(S.bmiC==3?1:0)+(S.ill==2?1:0)],['parent',1+(S.care?1:0)+(S.sib?0:1)]];
   let r=rnd()*w.reduce((a,b)=>a+b[1],0),key='layoff';
   for(const [k,v] of w){if((r-=v)<0){key=k;break}}
-  const ev=EVENTS[key],pre=ev.pre(S);
+  const ev=EVENTS[key],pre=ev.pre(S);EVK=key;
   const m=(pre.m||0)*S.inc/4;S.cash+=m;S.h=cl(S.h+(pre.h||0));
   cur={t:ev.t,o:ev.o};
   intro=`<div class="tip" style="margin:8px 0"><b>${ev.t}</b><br>${pre.x}${ev.why(S)}<div class="dl"><span class="dn">資產 ${fmt(m)}</span>${pre.h?`<span class="dn">健康 ${pre.h}</span>`:''}</div></div><p>你會怎麼應對？</p>`;
@@ -751,7 +765,7 @@ function stage(){
  else{cur={t:st.t,o:st.o.filter(o=>!o.show||o.show(S))};intro=`<p>${typeof st.q=='function'?st.q(S):st.q}</p>`+(st.k=='money'?'<div class="ctx">主計總處 113 年國富統計：全國家庭的淨資產裡，房地產約占 3 成，保險和退休準備約 2 成 2，股票、基金等有價證券約 2 成，存款約 2 成 5。</div>':st.k=='home'?'<div class="ctx">主計總處 113 年調查，擁有自有住宅的家庭約占 84.4%。買房、租屋或住家裡各有代價，重點是住的花費不要壓垮存錢和退休準備。</div>':'')+(st.k=='family'?`<div class="ctx"><b>${Math.round(S.age)} 歲的考量</b>　${famHint(S)}</div>${S.mar?'':'<div class="two"><div class="pro"><b>結婚是對未來的投資</b>先投入錢、時間，有時還要調整工作；回報是兩份收入一起扛風險、老後有人照應，孩子也可能是支援。</div><div class="con"><b>這筆投資的風險</b>離婚時財產要分、伴侶可能生病需要你照顧、孩子不一定在身邊。單身不做這筆投資，就要用存款、朋友圈和照顧安排來替代。</div></div>'}`:'')+pastHint(S,st.k)+visHint(S,st.k)}
  if(SIL){const q=SILQ[idx]||{},k=cur.o.findIndex(o=>o.t==q.t);return pick(k>=0?k:Math.min(q.i||0,cur.o.length-1))}
  let bub='',rest=intro;{const m1=rest.match(/^<p>([\s\S]*?)<\/p>/);if(m1){bub=m1[1];rest=rest.slice(m1[0].length)}else{const m2=rest.match(/<p>([^<]*)<\/p>$/);if(m2){bub=m2[1];rest=rest.slice(0,-m2[0].length)}}}
- app.innerHTML=scene(st.k,st.k=='event'?'zap':STI[st.k]||'signpost',phase(S.age),bub,cur.t)+hud()+(rest.trim()?`<div class="card">${rest}</div>`:'')+`<p class="sec">${ic('signpost')}你會怎麼選？</p><div class="og">${cur.o.map((o,i)=>{const x=o.x&&o.x(S);return `<button class="opt" data-i="${i}"><span class="oh"><span class="oi">${ic(optIcon(o.t,st.k))}</span><b>${o.t}</b></span><span class="od">${o.d}</span>${x?`<span class="xs">・${x}</span>`:''}</button>`}).join('')}</div>${diary()}`;
+ app.innerHTML=scene(st.k,st.k=='event'?'zap':STI[st.k]||'signpost',phase(S.age),bub,cur.t,'',st.k=='event'?(EIMG[EVK]||''):undefined)+hud()+(rest.trim()?`<div class="card">${rest}</div>`:'')+`<p class="sec">${ic('signpost')}你會怎麼選？</p><div class="og">${cur.o.map((o,i)=>{const x=o.x&&o.x(S);return `<button class="opt" data-i="${i}"><span class="oh">${(m=>m?`<span class="oi pic">${pic(m,'oi',1)}</span>`:`<span class="oi">${ic(optIcon(o.t,st.k))}</span>`)(optImg(o.t))}<b>${o.t}</b></span><span class="od">${o.d}</span>${x?`<span class="xs">・${x}</span>`:''}</button>`}).join('')}</div>${diary()}`;
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
  window.scrollTo(0,0);
 }
@@ -784,7 +798,7 @@ function pick(i){
  S.hist.push({stage:cur.t,t:o.t,lv:o.lv,p:o.p,r:o.r,tip:o.tip,age:Math.round(S.age-Y),opts:cur.o.map(x=>x.t),olv:cur.o.map(x=>x.lv)});S.picks.push({t:o.t,i});
  if(SIL){idx++;return stage()}
  const d=(v,n,u='')=>{const x=Math.round(v);return x?`<span class="${x>0?'up':'dn'}">${n} ${x>0?'+':''}${u?fmt(v):x}</span>`:''};
- app.innerHTML=hud()+`<div class="card"><div class="ph"><span class="oi">${ic(optIcon(o.t,list[idx].k))}</span><div><p class="mut" style="margin:0">${cur.t}・你選了</p><h2 style="margin:0">${o.t}</h2></div></div>
+ app.innerHTML=hud()+`<div class="card"><div class="ph">${(m=>m?`<span class="oi pic">${pic(m,'oi')}</span>`:`<span class="oi">${ic(optIcon(o.t,list[idx].k))}</span>`)(optImg(o.t))}<div><p class="mut" style="margin:0">${cur.t}・你選了</p><h2 style="margin:0">${o.t}</h2></div></div>
  <span class="tag lv${o.lv}">${LV[o.lv]}</span>
  ${S.note?`<p><b>${S.note}</b></p>`:''}
  ${xc?`<div class="ctx"><b>你的情況</b>　${xc}</div>`:''}
@@ -1040,7 +1054,7 @@ function result(){
  <div class="card"><h2>你走過的路口</h2><ul class="tl">${S.hist.map(h=>`<li><em>${h.age} 歲</em><i class="dot" style="background:${LVC[h.lv]}"></i><div><b>${h.stage}</b>：${h.t}<br><span class="mut">${LV[h.lv]}</span></div></li>`).join('')}</ul></div>`;
  const TB=[['sparkles','建議',P1],['target','願景',P2],['git-compare','試試看',P3],['map-pin','回顧',P4]].filter(t=>t[2].trim());
  app.innerHTML=`<div class="card"><p class="mut">${Math.round(S.age)} 歲回顧・從 ${S.age0} 歲出發・${S.ret} 歲退休</p>
- <div class="grade"><div class="g">${G[0]}</div><div><p class="mut" style="margin:0">人生規劃分數</p><div class="big">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2></div></div>
+ <div class="grade"><div class="g">${G[0]}</div><div><p class="mut" style="margin:0">人生規劃分數</p><div class="big">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2></div>${pic('stat-score').replace('<img ','<img class="gimg" ').replace(/width="120" height="120"/,'width="84" height="84"')}</div>
  <p class="mut" style="margin:10px 0 0">最後資產 ${fmt(S.cash)}，退休目標約 ${fmt(need)}（月收入 7 成 × ${HZ(S)-S.ret} 年，準備到 ${HZ(S)} 歲${rentAll?'，加上房租':S.home2?'，住繼承房不計房租':''}）。分數由財務、健康、幸福、老後照顧和抗風險能力加權，再扣掉高風險選擇。</p>
  ${rrEnd}
  </div>
