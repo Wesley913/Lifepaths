@@ -185,7 +185,7 @@ html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.39 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.40 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -1140,15 +1140,29 @@ function result(){
  ${TB.map((t,i)=>`<div class="tp${i?' hide':''}" role="tabpanel" data-p="${i}">${t[2]}</div>`).join('')}
  <p class="mut">這是簡化的模擬，報酬和意外有隨機成分，數字僅供參考，不是理財建議。</p>
  <div class="acts" style="grid-template-columns:1fr"><button class="act pri" id="shr">${ic('flag')}分享我的結局</button></div>
- <div id="shrp" class="card hide" style="margin-top:10px"><label for="shrt" class="mut">分享文字（可自行修改）</label><textarea id="shrt" rows="3" maxlength="140" style="width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:inherit;font:inherit"></textarea><div class="acts"><button class="act pri" id="shr-go">送出</button><button class="act" id="shr-cp">複製</button></div><p class="mut" id="shr-m" role="status" style="margin:6px 0 0"></p></div>
+ <div id="shrp" class="card hide" style="margin-top:10px"><label for="shrt" class="mut">分享文字（可自行修改）</label><textarea id="shrt" rows="3" maxlength="140" style="width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:inherit;font:inherit"></textarea><img id="shr-img" alt="結局圖卡預覽" style="width:100%;max-width:300px;display:block;margin:6px auto;border-radius:12px;border:1px solid var(--ln)"><div class="acts" style="grid-template-columns:repeat(3,minmax(0,1fr))"><button class="act pri" id="shr-go">送出</button><button class="act" id="shr-cp">複製文字</button><button class="act" id="shr-sv">存圖卡</button></div><p class="mut" id="shr-m" role="status" style="margin:6px 0 0"></p></div>
  <div class="acts"><button class="act" id="again">${ic('rotate-ccw')}再走一次</button><button class="act" id="home">${ic('sliders-horizontal')}改我的起點</button></div>`;
  app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{app.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});app.querySelectorAll('.tp').forEach(p=>p.classList.toggle('hide',p.dataset.p!==b.dataset.t))});
  $('#again').onclick=()=>{const v=S.vis;newGame(S.map,Math.floor(Math.random()*2**31));if(v){S.vis=v;visCheck(S,v)}idx=0;seedRng(S.seed);stage()};
  $('#home').onclick=start;
- {const pn=$('#shrp'),ta=$('#shrt'),m=$('#shr-m'),url=location.origin+location.pathname;
- $('#shr').onclick=()=>{ta.value=`我的人生路口結局：${G[1]}。你會怎麼走？ ${url}`;pn.classList.toggle('hide');m.textContent='';if(!pn.classList.contains('hide'))ta.focus()};
+ {const pn=$('#shrp'),ta=$('#shrt'),m=$('#shr-m'),im=$('#shr-img'),url=location.origin+location.pathname;let card=null;
+ const mkCard=async()=>{const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),F='"Noto Sans TC",sans-serif',col=G[0]<'C'?'#1f9d55':G[0]=='B'?'#c98500':'#e0443a';
+  try{await document.fonts.load('700 40px "Noto Sans TC"',G[1]+'人生路口總分')}catch(e){}
+  x.fillStyle='#fff7e8';x.fillRect(0,0,W,H);x.fillStyle='#ff7a1a';x.fillRect(0,0,W,16);
+  x.textAlign='center';x.fillStyle='#2a2118';x.font='700 56px '+F;x.fillText('人生路口',W/2,120);
+  x.fillStyle='#7a6a55';x.font='400 30px '+F;x.fillText('看清現在的位置，再選下一步',W/2,172);
+  await new Promise(r=>{const g=new Image();g.onload=()=>{x.drawImage(g,W/2-190,230,380,380);r()};g.onerror=r;g.src='img/ending-retired-life.webp'});
+  x.fillStyle=col;x.font='700 230px '+F;x.fillText(G[0],W/2,880);
+  x.fillStyle='#2a2118';x.font='700 66px '+F;x.fillText(G[1],W/2,990);
+  x.fillStyle='#7a6a55';x.font='400 40px '+F;x.fillText(`總分 ${score} / 100`,W/2,1070);
+  x.fillStyle='#ff7a1a';x.font='700 34px '+F;x.fillText('你會怎麼走？來玩一次',W/2,1190);
+  x.fillStyle='#7a6a55';x.font='400 28px '+F;x.fillText(url.replace(/^https?:\/\//,'').replace(/index\.html$/,''),W/2,1240);
+  x.font='400 24px '+F;x.fillText('簡化模擬，數字僅供參考，不是理財建議',W/2,1300);
+  return new Promise(r=>{try{c.toBlob(b=>r(b?new File([b],'lifepaths.png',{type:'image/png'}):null),'image/png')}catch(e){r(null)}})};
+ $('#shr').onclick=async()=>{ta.value=`我的人生路口結局：${G[1]}。你會怎麼走？ ${url}`;pn.classList.toggle('hide');m.textContent='';if(pn.classList.contains('hide'))return;ta.focus();if(!card){card=await mkCard();if(card)im.src=URL.createObjectURL(card)}im.hidden=!card;$('#shr-sv').hidden=!card};
  $('#shr-cp').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>m.textContent='已複製',()=>{ta.select();m.textContent='請手動複製上面的文字'})};
- $('#shr-go').onclick=()=>{if(navigator.share)navigator.share({text:ta.value}).catch(()=>{});else $('#shr-cp').onclick()}}
+ $('#shr-sv').onclick=()=>{const a=document.createElement('a');a.href=im.src;a.download='lifepaths.png';a.click()};
+ $('#shr-go').onclick=()=>{const d={text:ta.value};if(card&&navigator.canShare&&navigator.canShare({files:[card]}))d.files=[card];if(navigator.share)navigator.share(d).catch(()=>{});else $('#shr-cp').onclick()}}
  wiUI();
  window.scrollTo(0,0);
 }
