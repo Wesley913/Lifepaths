@@ -185,7 +185,7 @@ html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.47 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.48 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -654,7 +654,7 @@ function agedOpts(s){
   if(rentAll)E.push({t:'高齡租屋被拒',x:'房東不續約。很多房東不願意租給高齡獨居的人，你找了好幾個月才找到新住處。',m:-15,j:-10});
  }else{E=[
   {t:'配偶需要長期照顧',x:'配偶生病需要長期照顧，責任主要落在你身上，你自己的體力也在下降。',h:-10,j:-6,m:-30},
-  {t:'配偶先離開',x:'配偶先走了，你開始一個人生活。少的是：日常陪伴、生病時的照顧幫手，老後的支援網絡也少了一塊。多的是：配偶名下的財產、保險和勞保給付會由你承受，生活費也少了一個人的份。這筆錢在遊戲裡簡化成你目前資產的 12%，是粗估，不是精算；錢補得了照顧的費用，補不了陪伴。',j:-15,w:1,m:Math.round(Math.max(0,s.cash)*.12)}];
+  {t:'配偶先離開',x:'配偶先走了，你開始一個人生活。'+(s.sex?'':'民間有句諷刺的老話：「中年三大喜：升官、發財、死老婆」，把喪偶當成好事；帳面上錢確實可能變多，但下面的得失才是全貌。')+'少的是：日常陪伴、生病時的照顧幫手，老後的支援網絡也少了一塊。多的是：配偶名下的財產、保險和勞保給付會由你承受，生活費也少了一個人的份。這筆錢在遊戲裡簡化成你目前資產的 12%，是粗估，不是精算；錢補得了照顧的費用，補不了陪伴。',j:-15,w:1,m:Math.round(Math.max(0,s.cash)*.12)}];
   if(s.kid)E.push({t:'孩子在外地',x:'孩子在外地或國外工作，平常很難回來照顧你。',j:-6});
  }
  const e=E[Math.floor(rnd()*E.length)],alone=!s.fr&&!s.sib&&!s.mar;
