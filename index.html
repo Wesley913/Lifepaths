@@ -185,7 +185,7 @@ html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.49 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.50 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -214,6 +214,8 @@ const PAY=[[25,'未滿 25 歲',45.8],[30,'25 到 29 歲',55.3],[40,'30 到 39 �
 const KIDC=500,kidCost=s=>Math.round(KIDC*(s.sex?55.3:65.6)/(65.6+55.3));
 /* 房產粗算：總價 HP（買房 1000 萬、小坪數或中古屋 600 萬），頭期 2 成，其餘房貸 30 年平均還本；不計利息和房價漲跌。結局資產加回「房價 − 剩餘房貸」；存款低於 DEBT_FLOOR 就賣房或債務協商，不再往下滾 */
 const HP={big:1000,small:600},DEBT_FLOOR=-200,HFLOOR=10,homeNet=s=>s.hp?Math.round(s.hp-s.hp*.8*(s.mY||0)/30):0,
+ careCap=s=>s.mar?100:s.kid?92:s.sib?88:(s.fr||s.cb||s.inst||s.ptn)?85:65,
+ jAdd=(s,k,d)=>{const b=s.j;s.j=Math.max(0,Math.min(100,s.j+d));(s.jl=s.jl||[]).push([k,Math.round((s.j-b)*10)/10])},
  hLog=(s,t)=>{(s.hl=s.hl||[]).push(`${s.age} 歲${t}`)},hBuy=s=>hLog(s,`買房，總價 ${s.hp} 萬、頭期款 ${s.hp*.2} 萬，其餘貸款 30 年攤還`);
 /* 總分：六項加權平均（%），再扣高風險選擇的分數（每個 3 分，最多 9 分）。權重和扣分上限只在這裡改，結局頁的說明會跟著變 */
 const SW={fin:25,health:20,joy:15,care:15,res:15,home:10},SWN={fin:'財務',health:'健康',joy:'幸福',care:'老後照顧',res:'抗風險',home:'居住安全'},HI_PEN=3,HI_CAP=9;
@@ -544,12 +546,12 @@ const STAGES=[
 ]},
 {k:'family',at:30,max:75,need:s=>s.age<=55||!s.mar,t:'家庭安排',q:'家庭這一塊怎麼走？現在不少人覺得結婚生子沒什麼好處，單身也越來越普遍。每條路都有得有失，差別常常到老後才看得出來。',o:[
  {t:'維持單身',d:'專心過自己的生活',show:s=>!s.mar,x:s=>`全國一人戶約占 ${ONE}%（內政部 2025 年），單身是很常見的生活型態。`+(s.sib?'有兄弟姊妹可以互相照應，但他們也有自己的家庭要顧，年紀也會一起變大。':'你是獨生，又維持單身，老後的照顧安排要比別人更早準備。')+(s.sex?'女性平均壽命比較長，獨居的時間可能更久。':'單身男性老後的社交圈常會變小，要刻意經營朋友關係。'),p:'時間和金錢都自己決定，不用承擔另一個家庭的責任和開銷，存錢通常比較快，也不必處理婆媳或姻親關係。',r:'年輕時感覺不到，風險多在老後出現：住院沒人陪、手術同意和醫療決定沒人幫忙、獨居跌倒沒人發現、高齡租屋常被拒，也比較容易成為詐騙目標。',tip:'提早辦意定監護和預立醫療決定，經營可以互相照應的朋友，並預留看護或安養費用。',lv:1,fx:{j:0},f:s=>{s.solo=1}},
- {t:'結婚，不生小孩',d:'兩人生活',show:s=>!s.mar,x:s=>(s.age>=45?LATE_MAR:'')+(s.sex?'女性平均壽命 84.75 歲，比男性多約 7 年，就算結婚，晚年也可能獨居一段時間。':''),p:'有伴互相照顧，雙薪分攤生活費，沒有教養支出，退休準備相對寬裕。',r:'價值觀和財務觀念不合會吵架，離婚時財產要重新分配；老後一方先走，另一方仍會獨居。',tip:'婚前就談好家用分攤方式和共同的存錢目標。',lv:0,fx:{j:10},f:s=>{s.mar=1;s.rate+=.04}},
- {t:'結婚並生小孩',d:'組成家庭',show:s=>!s.kid&&s.age<=(s.sex?43:50),x:s=>babyNote(s)+`2025 年總生育率 ${TFR}，平均每位女性一生約生 ${TFR} 個孩子，生不生、什麼時候生都不一定能如願，也不必當成一定要做的事。`+(s.sex?'女性生育後常面臨職涯中斷或薪資下降，育兒和家務也常多落在女性身上，要先和伴侶談好分工。':'育兒和家務需要兩個人一起分擔，不只是負責賺錢。'),p:'家庭的成就感與陪伴，老後比較可能有家人關心、協助處理醫療和財務大事。',r:'教養支出長達 20 年以上，會排擠退休準備；孩子長大可能在外地，不一定能照顧你。',tip:'孩子出生後檢查壽險額度，教育費用和退休金分開存。',lv:1,fx:{j:12,h:-3},f:s=>{s.mar=1;s.kid=1;s.rate+=.04;s.kidY=20}},
+ {t:'結婚，不生小孩',d:'兩人生活',show:s=>!s.mar,x:s=>(s.age>=45?LATE_MAR:'')+(s.sex?'女性平均壽命 84.75 歲，比男性多約 7 年，就算結婚，晚年也可能獨居一段時間。':''),p:'有伴互相照顧，雙薪分攤生活費，沒有教養支出，退休準備相對寬裕。',r:'價值觀和財務觀念不合會吵架，離婚時財產要重新分配；老後一方先走，另一方仍會獨居。',tip:'婚前就談好家用分攤方式和共同的存錢目標。',lv:0,fx:{j:10},f:s=>{s.mar=1;s.rate+=.04;s.spR=(s.spR||0)+.04}},
+ {t:'結婚並生小孩',d:'組成家庭',show:s=>!s.kid&&s.age<=(s.sex?43:50),x:s=>babyNote(s)+`2025 年總生育率 ${TFR}，平均每位女性一生約生 ${TFR} 個孩子，生不生、什麼時候生都不一定能如願，也不必當成一定要做的事。`+(s.sex?'女性生育後常面臨職涯中斷或薪資下降，育兒和家務也常多落在女性身上，要先和伴侶談好分工。':'育兒和家務需要兩個人一起分擔，不只是負責賺錢。'),p:'家庭的成就感與陪伴，老後比較可能有家人關心、協助處理醫療和財務大事。',r:'教養支出長達 20 年以上，會排擠退休準備；孩子長大可能在外地，不一定能照顧你。',tip:'孩子出生後檢查壽險額度，教育費用和退休金分開存。',lv:1,fx:{j:12,h:-3},f:s=>{s.mar=1;s.kid=1;s.rate+=.04;s.spR=(s.spR||0)+.04;s.kidY=20}},
  {t:'孩子的教育全力投入',d:'補習才藝都安排',show:s=>s.kid&&s.age<56,p:'孩子資源多，選擇比較多元。',r:'教育費用排擠自己的退休金，未來可能反而要靠孩子養。',tip:'先顧好自己的退休金，再決定教育預算。',lv:2,fx:{m:-60,j:4},f:s=>{s.rate-=.05}},
  {t:'適度花費，教孩子理財',d:'把錢用在刀口上',show:s=>s.kid&&s.age<56,p:'家庭財務平衡，孩子從小學會管理金錢。',r:'可能被親友比較，需要堅持自己的步調。',tip:'讓孩子有固定零用錢，從小練習記帳和儲蓄。',lv:0,fx:{m:-20,j:6}},
  {t:'開始照顧年邁父母',d:'回頭陪伴家人',x:s=>s.sib?`你有${s.sib>1?'兩位以上':'一位'}手足，費用和時間可以分攤，但要先講好怎麼分，否則容易吵架。`:'你是獨生，照顧責任和費用幾乎都落在你身上。',p:'陪伴家人的時間多，少一點遺憾。',r:'照顧費用和時間會壓縮工作與存錢，長期照顧容易身心疲累。',tip:'先撥 1966 長照專線了解可申請的服務，和手足講好分工。',lv:1,fx:{m:-20,j:5,h:-4},f:s=>{s.care=1}},
- {t:'和伴侶同居，不結婚',d:'有伴但不綁婚姻',show:s=>!s.mar,p:'有人陪伴、分擔生活費，又保有彈性，分手時不用處理離婚。',r:'法律上不是配偶：沒有繼承權，住院手術同意和醫療決定也未必能由對方做。',tip:'雙方各自辦意定監護、寫遺囑，財產和生活費分擔寫清楚。',lv:1,fx:{j:8},f:s=>{s.ptn=1;s.fr=1;s.rate+=.02}},
+ {t:'和伴侶同居，不結婚',d:'有伴但不綁婚姻',show:s=>!s.mar,p:'有人陪伴、分擔生活費，又保有彈性，分手時不用處理離婚。',r:'法律上不是配偶：沒有繼承權，住院手術同意和醫療決定也未必能由對方做。',tip:'雙方各自辦意定監護、寫遺囑，財產和生活費分擔寫清楚。',lv:1,fx:{j:8},f:s=>{s.ptn=1;s.fr=1;s.rate+=.02;s.spR=(s.spR||0)+.02}},
  {t:'單身，提早規劃老後',d:'經營朋友圈，辦好意定監護',show:s=>!s.mar,p:'保有單身的自由，又先處理老後最大的風險：有朋友互相照應，醫療決定也有人可以做。',r:'要長期經營人際關係，也要比別人多存一筆看護和安養費用。',tip:'找兩三個可以互相照應的朋友，辦意定監護和預立醫療決定，並預留長照費用。',lv:0,fx:{j:4},f:s=>{s.solo=1;s.fr=1;s.cb=(s.cb||0)+10}}
 ]},
 {k:'home',at:32,max:64,t:'住在哪裡',q:'接下來的居住怎麼安排？',o:[
@@ -829,11 +831,11 @@ function stage(){
   let r=rnd()*w.reduce((a,b)=>a+b[1],0),key='layoff';
   for(const [k,v] of w){if((r-=v)<0){key=k;break}}
   const ev=EVENTS[key],pre=ev.pre(S);EVK=key;
-  const m=pre.abs!=null?pre.abs:(pre.m||0)*S.inc/4;S.cash+=m;S.h=cl(S.h+(pre.h||0));S.j=cl(S.j+(pre.j||0));if(pre.w){S.mar=0;S.wid=1}
+  const m=pre.abs!=null?pre.abs:(pre.m||0)*S.inc/4;S.cash+=m;S.h=cl(S.h+(pre.h||0));jAdd(S,ev.t,pre.j||0);if(pre.w){S.mar=0;S.wid=1}
   cur={t:ev.t,o:ev.o};
   intro=`<div class="tip" style="margin:8px 0"><b>${ev.t}</b><br>${pre.x}${ev.why(S)}<div class="dl"><span class="${m>0?'up':'dn'}">資產 ${m>0?'+':''}${fmt(m)}</span>${pre.h?`<span class="dn">健康 ${pre.h}</span>`:''}${pre.j?`<span class="dn">幸福 ${pre.j}</span>`:''}</div></div><p>你會怎麼應對？</p>`;
  }else if(st.k=='aged'){
-  const a=agedOpts(S),e=a.e;if(e.w){S.mar=0;S.wid=1}S.cash+=e.m||0;S.h=cl(S.h+(e.h||0));S.j=cl(S.j+(e.j||0));
+  const a=agedOpts(S),e=a.e;if(e.w){S.mar=0;S.wid=1}S.cash+=e.m||0;S.h=cl(S.h+(e.h||0));jAdd(S,e.t,e.j||0);
   cur={t:st.t,o:a.o};
   intro=`<div class="tip" style="margin:8px 0"><b>${e.t}</b><br>${e.x}<div class="dl">${e.m?`<span class="${e.m>0?'up':'dn'}">資產 ${e.m>0?'+':''}${fmt(e.m)}</span>`:''}${e.h?`<span class="dn">健康 ${e.h}</span>`:''}${e.j?`<span class="dn">幸福 ${e.j}</span>`:''}</div></div><div class="ctx">${eldLine(S,END)}</div><p>接下來的日子，你打算怎麼安排？</p>`;
  }else if(st.k=='retage'){const ro=retOpts(S);cur={t:st.t,o:ro.o};intro=`<p>${ro.q}</p><div class="ctx">勞保局統計，114 年底領勞保老年年金的人，平均從 61.51 歲開始請領（男性 61.69 歲、女性 61.35 歲）。115 年起要 65 歲才能全額請領，比過去的平均晚了 3 年多。</div>`+visHint(S,'retage')}
@@ -851,7 +853,7 @@ function pick(i){
  const o=cur.o[i],b={cash:S.cash,h:S.h,j:S.j,mar:S.mar,ptn:S.ptn},xc=o.x&&o.x(S),r0=RR?RR.assess(S):null;
  S.note='';
  const fx=o.fx||{};
- S.cash+=(fx.m||0)*S.inc/4;S.h=cl(S.h+(fx.h||0)*(S.chr&&fx.h<0?1.15:1));S.j=cl(S.j+(fx.j||0));
+ S.cash+=(fx.m||0)*S.inc/4;S.h=cl(S.h+(fx.h||0)*(S.chr&&fx.h<0?1.15:1));jAdd(S,cur.t,fx.j||0);
  if(S.h>b.h)S.h=Math.max(b.h,Math.min(S.h,S.hcap0-.35*Math.max(0,S.age-40)));
  {const r1=S.rate;if(o.f)o.f(S);if(list[idx].k=='money')S.rate+=S.radj||0;else S.radj=(S.radj||0)+S.rate-r1}
  if(list[idx].k=='retage'){retime();Y=list[idx].y}
@@ -862,13 +864,13 @@ function pick(i){
  S.rate=Math.min(SAVE.max,Math.max(-.05,S.rate));
  /* 時間經過 Y 年 */
  const work=S.age<S.ret;
- if(work)S.cash+=S.inc*12*Y*S.rate;
+ if(work){S.cash+=S.inc*12*Y*S.rate;S.spIn=(S.spIn||0)+S.inc*12*Y*(S.spR||0);S.spGr=(S.spGr||0)+(S.spR?S.inc*12*Y*(S.sex?65.6/55.3:55.3/65.6):0)}
  /* 過去的負債：照年限攤還，利息從存款付 */
  if(S.dYrs>0){const n=Math.min(Y,S.dYrs),it=S.dAmt*S.dRate*n*.55;S.cash-=it;S.dInt+=it;S.dAmt*=Math.max(0,1-n/S.dYrs);S.dYrs-=n}
  /* 房貸：本金 8 成，30 年平均還 */
  if(S.mY>0){const n=Math.min(Y,S.mY);S.cash-=S.hp*.8/30*n;S.mY-=n}
  /* 孩子的養育費：總額 kidCost 分 20 年從存款扣 */
- if(S.kidY>0){const n=Math.min(Y,S.kidY);S.cash-=kidCost(S)/20*n;S.kidY-=n}
+ if(S.kidY>0){const n=Math.min(Y,S.kidY);S.cash-=kidCost(S)/20*n;S.kidPaid=(S.kidPaid||0)+kidCost(S)/20*n;S.kidY-=n}
  /* 借出去的錢：第一個路口之後揭曉 */
  if(S.lend&&S.lGot==null){S.lGot=S.lRet;S.cash+=S.lRet;const nm=PAST_O('lend')[S.lend];
   S.note=(S.note?S.note+' ':'')+(S.lRes==2?`${nm}的 ${fmt(S.lAmt)} 收回來了${S.lend>1?`，連本帶利 ${fmt(S.lRet)}`:''}。`:S.lRes==1?`${nm}的 ${fmt(S.lAmt)} 只收回一半。`:`${nm}的 ${fmt(S.lAmt)} 沒能收回來。`)}
@@ -1004,15 +1006,21 @@ function visHint(S,k){
 /* 結局：家庭這筆投資的回報（和另一條路相比，其他選擇和隨機都一樣） */
 function famReturn(S,fin,care){
  const k=S.hist.findIndex(h=>h.stage=='家庭安排');if(k<0)return null;
- const h=S.hist[k],o=h.opts||[],inv=S.mar||S.ptn;
+ const h=S.hist[k],o=h.opts||[],inv=S.mar||S.ptn||S.wid;
  const alt=inv?['維持單身','單身，提早規劃老後'].find(t=>o.includes(t)&&t!=h.t):['結婚並生小孩','結婚，不生小孩'].find(t=>o.includes(t)&&t!=h.t);
  if(!alt)return null;const r=whatIf(k,alt);if(!r)return null;
  const me={cash:S.cash,care:Math.round(care),j:Math.round(S.j),fin:Math.round(fin)};
  const d=x=>Math.round(me[x]-r[x]),sg=(v,u)=>`<span class="${v>0?'up':v<0?'dn':''}">${v>0?'+':''}${u?fmt(v):v}</span>`;
- const line=`和「${alt}」相比：最後資產 ${sg(me.cash-r.cash,1)}、老後照顧 ${sg(d('care'))}、幸福 ${sg(d('j'))}${S.kid||alt=='結婚並生小孩'?`（孩子養育費約 ${KIDC} 萬、你分攤約 ${kidCost(S)} 萬，差額已含這筆錢拿去投資的機會成本）`:''}`;
+ const line=`和「${alt}」相比：最後資產 ${sg(me.cash-r.cash,1)}、老後照顧 ${sg(d('care'))}、幸福 ${sg(d('j'))}`;
+ const M={spIn:S.spIn||0,spGr:S.spGr||0,kid:S.kidPaid||0,jl:S.jl||[]},dI=Math.round(M.spIn-r.spIn),dG=Math.round(M.spGr-r.spGr),dK=Math.round(M.kid-r.kidPaid),dT=Math.round(me.cash-r.cash),dO=dT-dI+dK;
+ const li=(n,v,x)=>`<li>${n} ${sg(v,1)}${x?`<span class="mut">（${x}）</span>`:''}</li>`;
+ const det=(dI||dK)?`<p style="margin:10px 0 4px"><b>資產差額 ${sg(dT,1)} 是這樣來的</b></p><ul class="cmp">${dG?li('配偶收入（粗估）',dG,'依男女收入中位數比例，用你的收入換算'):''}${dG?li('兩人多出的生活費與家用',-(dG-dI),'房租、水電、飲食、保險等，兩人合計比一個人多'):''}${dI?li('小計：配偶讓家裡淨多存的錢',dI,'遊戲設定淨多存收入的 4%，同居 2%'):''}${dK?li('孩子養育費自付',-dK,`總額 ${KIDC} 萬，兩人依收入分攤，你這邊約 ${kidCost(S)} 萬`):''}${li('這些錢的投資報酬與後面事件的連動',dO,'每年多付或少存的錢，如果留在存款裡會跟著報酬滾到 80 歲（機會成本）；也包含兩條路遇到的不同意外')}</ul>`:'';
+ const jm=a=>{const m={};a.forEach(([k,v])=>m[k]=(m[k]||0)+v);return m},ma=jm(M.jl),mb=jm(r.jl),ks=[...new Set([...Object.keys(ma),...Object.keys(mb)])];
+ const jr=ks.map(k=>({k,v:Math.round(((ma[k]||0)-(mb[k]||0))*10)/10})).filter(x=>Math.abs(x.v)>=1).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)).slice(0,4),jt=d('j'),js=Math.round(jr.reduce((t,x)=>t+x.v,0));
+ const jdet=jt||jr.length?`<p style="margin:10px 0 4px"><b>幸福差 ${sg(jt)} 的來源</b></p><ul class="cmp">${jr.map(x=>`<li>${x.k} ${sg(x.v)}</li>`).join('')}${jt-js?`<li>其他（小事件加總、分數上下限） ${sg(jt-js)}</li>`:''}</ul>`:'';
  const txt=inv?(d('care')>0||d('j')>0?`這筆投資有回報：${d('care')>0?'老後多了有人照應':''}${d('care')>0&&d('j')>0?'，':''}${d('j')>0?'生活的滿足感也比較高':''}${me.cash<r.cash?`，代價是資產少了 ${fmt(r.cash-me.cash)}。`:'，資產也沒有比較少。'}`:'這一輪的回報不明顯，錢和時間投入了，照顧和幸福沒有拉開。')+'風險也要記得：離婚時財產要分，伴侶可能比你先需要照顧，孩子不一定能在身邊。'
   :`你沒有做結婚這筆投資，${me.cash>r.cash?`資產多了 ${fmt(me.cash-r.cash)}`:'資產差不多'}${d('care')<0?`，但老後照顧少了 ${-d('care')} 分`:''}。單身要把省下的錢和時間，換成朋友圈、照顧安排和意定監護，老後才有人接得住。`;
- return {stage:h.t,alt,line,txt};
+ return {stage:h.t,alt,line,txt,det,jdet};
 }
 /* 結局：願景和結果逐項比對，找出差最多的路口 */
 function visEnd(S,fin,care){
@@ -1084,16 +1092,16 @@ function result(){
  const fin=cl(S.cash/need*80);
  const hi=S.hist.filter(h=>h.lv==2),lo=S.hist.filter(h=>h.lv==0);
  const sup=(S.mar?2:0)+(S.kid?2:0)+(S.sib?1:0)+(S.fr?2:0);
- const care0=cl(15+sup*10+(S.cb||0)+(S.cash>0?10:0)+(S.home2||S.own?5:0)),mc=RR&&RR.cover?RR.cover(S):0,care=cl(care0+(100-care0)*mc*.8);
+ const care0=cl(15+sup*10+(S.cb||0)+(S.cash>0?10:0)+(S.home2||S.own?5:0)),mc=RR&&RR.cover?RR.cover(S):0,care=Math.min(careCap(S),cl(care0+(100-care0)*mc*.8));
  let r1=null;try{if(RR)r1=RR.assess(S)}catch(e){}
  let RA=null;try{if(ER)RA=ER.analyze(S,{fin,care,need})}catch(e){}
  const pen=Math.min(hi.length*HI_PEN,HI_CAP);let wavg=null;
  if(RA){const v={};RA.axes.forEach(a=>v[a.id]=a.s);wavg=Object.keys(SW).reduce((t,k)=>t+(v[k]||0)*SW[k],0)/100}
  const score=Math.round(cl(wavg!=null?wavg-pen:r1?fin*.3+S.h*.2+S.j*.15+care*.2+r1.score*.15-pen:fin*.35+S.h*.25+S.j*.2+care*.2-pen));
- const scoreNote=wavg!=null?`總分怎麼算：${Object.keys(SW).map(k=>`${SWN[k]} ${SW[k]}%`).join('、')}，加權平均 ${Math.round(wavg)} 分；存款多時（可動用資產 300 萬起，1,500 萬補滿）會替抗風險、居住安全、老後照顧補回缺口的一部分，最多 8 成，但健康和幸福本身買不到；每個高風險選擇扣 ${HI_PEN} 分，最多扣 ${HI_CAP} 分${hi.length?`，這一輪有 ${hi.length} 個，扣 ${pen} 分`:'，這一輪沒有'}。等級只看總分：80 分以上 S、65 到 79 A、50 到 64 B、35 到 49 C、34 以下 D。`:'';
+ const scoreNote=wavg!=null?`總分怎麼算：${Object.keys(SW).map(k=>`${SWN[k]} ${SW[k]}%`).join('、')}，加權平均 ${Math.round(wavg)} 分；存款多時（可動用資產 300 萬起，1,500 萬補滿）會替抗風險、居住安全、老後照顧補回缺口的一部分，最多 8 成，但健康和幸福本身買不到；老後照顧有上限，錢補不過這條線：有伴侶 100、有子女 92、有手足 88、只有朋友或照顧安排 85、都沒有 65；每個高風險選擇扣 ${HI_PEN} 分，最多扣 ${HI_CAP} 分${hi.length?`，這一輪有 ${hi.length} 個，扣 ${pen} 分`:'，這一輪沒有'}。等級只看總分：80 分以上 S、65 到 79 A、50 到 64 B、35 到 49 C、34 以下 D。`:'';
  S._fin=fin;S._care=care;
- if(SIL){SILR={score,fin:Math.round(fin),h:Math.round(S.h),j:Math.round(S.j),care:Math.round(care),res:RA?RA.axes.find(a=>a.id=='res').s:null,home:RA?RA.axes.find(a=>a.id=='home').s:null,wavg:wavg!=null?Math.round(wavg):null,pen,cash:S.cash,hv:S._hv||0,hn:(S.hl||[]).filter(x=>/買房|賣掉房子/.test(x)).length};return}
- let famH='';try{const FR=famReturn(S,fin,care);S._famR=FR;if(FR)famH=`<div class="card"><h2>家庭這筆投資的回報</h2><p>你在家庭安排選了「${FR.stage}」。${FR.line}。</p><p class="mut" style="margin:6px 0 0">其他選擇、報酬和意外都照這一輪，只換家庭這一個路口。</p><p style="margin:6px 0 0">${FR.txt}</p></div>`}catch(e){}
+ if(SIL){SILR={score,fin:Math.round(fin),h:Math.round(S.h),j:Math.round(S.j),care:Math.round(care),res:RA?RA.axes.find(a=>a.id=='res').s:null,home:RA?RA.axes.find(a=>a.id=='home').s:null,wavg:wavg!=null?Math.round(wavg):null,pen,cash:S.cash,spIn:Math.round(S.spIn||0),spGr:Math.round(S.spGr||0),kidPaid:Math.round(S.kidPaid||0),jl:S.jl||[],j0:S.j,hv:S._hv||0,hn:(S.hl||[]).filter(x=>/買房|賣掉房子/.test(x)).length};return}
+ let famH='';try{const FR=famReturn(S,fin,care);S._famR=FR;if(FR)famH=`<div class="card"><h2>家庭這筆投資的回報</h2><p>你在家庭安排選了「${FR.stage}」。${FR.line}。</p><p class="mut" style="margin:6px 0 0">其他選擇、報酬和意外都照這一輪，只換家庭這一個路口。</p><p style="margin:6px 0 0">${FR.txt}</p>${FR.det}${FR.jdet}</div>`}catch(e){}
  let visH='';try{visH=visEnd(S,fin,care)}catch(e){visH=''}
  let radar='';try{if(ER&&RA)radar=ER.panelHTML(RA,{title:'人生規劃分數的細項'})}catch(e){}
  /* 重玩比較：和上一輪結果比 */
