@@ -185,7 +185,7 @@ html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.21 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.22 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -246,6 +246,9 @@ const EIMG={layoff:'ui-reminder',sick:'care-hospital',parent:'care-family'};
 let EVK='';
 const OIMG=[[/詐騙|跌倒/,'care-accident'],[/通報/,'ui-reminder'],[/月光/,'opt-small-joys'],[/住家裡/,'stage-family'],[/外派/,'opt-change-job'],[/兼職|短期工作/,'opt-stable-job'],[/運動/,'opt-exercise'],[/興趣|嗜好/,'opt-hobby'],[/看護/,'care-hired-helper'],[/安養|機構|老人住宅/,'care-facility'],[/長照|照服員/,'care-subsidy'],[/照顧|陪伴/,'care-family'],[/住院|醫|休養|偏方|保健/,'care-hospital'],[/健檢/,'care-checkup'],[/運動|健身/,'opt-exercise'],[/社團|球隊|讀書會|志工|社區|朋友|互助|搭伴/,'opt-friends'],[/旅遊基金|旅遊專款/,'opt-travel-fund'],[/旅|出國/,'opt-travel'],[/追劇|電動|在家|小確幸/,'opt-small-joys'],[/不生/,'opt-married'],[/生小孩|孩子/,'opt-child'],[/結婚|同居|伴侶/,'opt-married'],[/單身|獨居|撐著自己/,'opt-single'],[/租|社會住宅/,'opt-rent'],[/買房|小坪數|自住/,'opt-own-home'],[/老家|搬回|搬到/,'opt-hometown'],[/創業|副業|接案|顧問/,'opt-startup'],[/進修|轉職|公職|跑道/,'opt-study'],[/跳槽|高薪|外派|換工作/,'opt-change-job'],[/正職|穩定|待在|留在/,'opt-stable-job'],[/重壓|理專|基金|ETF|配息|投資/,'opt-invest'],[/保險|保障|預備金/,'stat-resilience'],[/儲蓄險|定存|存|勞退|勞保|退休金/,'opt-save'],[/退休/,'ending-retired-life']];
 const optImg=t=>{for(const [r,n] of OIMG)if(r.test(t))return n;return ''};
+/* 預載：進入這個路口時，先把下一站的情境圖和本站選項的小圖載好，切換時不會閃空白 */
+const preload=u=>{if(u)new Image().src=u};
+const preloadNext=()=>{const n=list[idx+1];if(n)(n.k=='event'?Object.values(EIMG):[SIMG[n.k]]).forEach(x=>preload(x&&`img/${x}.webp`));cur.o.forEach(o=>{const m=optImg(o.t);preload(m&&`img/sm/${m}.webp`)})};
 const pic=(n,c,lazy)=>`<img src="img/${c=='oi'?'sm/':''}${n}.webp" alt="" width="${c=='oi'?50:120}" height="${c=='oi'?50:120}" decoding="async"${lazy?' loading="lazy"':''}>`;
 function scene(k,icon,pill,bub,h2,right,im){const t=SC[k]||SC.start;im=im===undefined?SIMG[k]:im;
  return `<div class="scene" style="--s1:${t[0]};--s2:${t[1]};--sc:${t[2]}"><span class="deco d1">${ic('sparkles')}</span><span class="deco d2">${ic('star')}</span><span class="pill">${ic(pill[0])}${pill[1]}</span>${right?`<span class="pill pr">${right}</span>`:''}${im?`<div class="art pic">${pic(im)}</div>`:`<div class="art">${ic(icon)}</div>`}${h2?`<h2>${h2}</h2>`:''}${bub?`<div class="bubble">${bub}</div>`:''}</div>`}
@@ -768,6 +771,7 @@ function stage(){
  app.innerHTML=scene(st.k,st.k=='event'?'zap':STI[st.k]||'signpost',phase(S.age),bub,cur.t,'',st.k=='event'?(EIMG[EVK]||''):undefined)+hud()+(rest.trim()?`<div class="card">${rest}</div>`:'')+`<p class="sec">${ic('signpost')}你會怎麼選？</p><div class="og">${cur.o.map((o,i)=>{const x=o.x&&o.x(S);return `<button class="opt" data-i="${i}"><span class="oh">${(m=>m?`<span class="oi pic">${pic(m,'oi',1)}</span>`:`<span class="oi">${ic(optIcon(o.t,st.k))}</span>`)(optImg(o.t))}<b>${o.t}</b></span><span class="od">${o.d}</span>${x?`<span class="xs">・${x}</span>`:''}</button>`}).join('')}</div>${diary()}`;
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
  window.scrollTo(0,0);
+ preloadNext();
 }
 
 function pick(i){
