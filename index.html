@@ -185,7 +185,7 @@ html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.37 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.38 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -971,7 +971,7 @@ function visionScreen(){
   const C=['up','','dn'];
   $('#vres').innerHTML=`<div class="card"><h2>願景檢查</h2><p><b>${bad?`有 ${bad} 項不太實際，出發前先調整，免得方向一開始就錯了。`:mid?`大致可行，但有 ${mid} 項會比較吃力。`:'這個願景以你現在的條件做得到，照計畫走就好。'}</b></p>
   ${it.map(x=>`<div class="past"><div class="dl"><span><b>${x.t}</b>：${x.v}</span><span class="${C[x.lv]}">${x.lvT}</span></div><p style="margin:6px 0 0">${x.why}</p>${x.fix?`<p class="mut" style="margin:4px 0 0">怎樣比較做得到：${x.fix}</p>`:''}</div>`).join('')}
-  <p class="mut">估算用年報酬 3%、收入每年成長 1.5%，沒有計入勞保和勞退年金，比較保守。</p>
+  <p class="mut">估算用年報酬 3%、收入每年成長 1.5%。願景只用來和結局對照，不會改變遊戲裡的存錢比例、報酬或意外，也不影響分數。</p>
   <button class="btn" id="vgo">照這個願景出發</button><button class="btn g" id="vedit">修改願景</button></div>`;
   $('#vgo').onclick=go;$('#vedit').onclick=()=>{window.scrollTo(0,0)};
   $('#vres').scrollIntoView&&$('#vres').scrollIntoView({behavior:'smooth'})};
@@ -1038,7 +1038,7 @@ function visEnd(S,fin,care){
 function whatIf(k,t){
  const keep={S,list,idx,Y,cur,rnd};let out=null;
  const q=keep.S.picks.map(p=>({...p}));q[k]={t,i:q[k].i};
- try{newGame(keep.S.map,keep.S.seed);S.visNeed=keep.S.visNeed;seedRng(keep.S.seed);idx=0;SIL=1;SILQ=q;SILR=null;stage();out=SILR}catch(e){out=null}
+ try{newGame(keep.S.map,keep.S.seed);seedRng(keep.S.seed);idx=0;SIL=1;SILQ=q;SILR=null;stage();out=SILR}catch(e){out=null}
  SIL=0;SILQ=null;S=keep.S;list=keep.list;idx=keep.idx;Y=keep.Y;cur=keep.cur;rnd=keep.rnd;
  return out;
 }
@@ -1066,7 +1066,7 @@ function wiUI(){
 
 function result(){
  if(S.hp&&!S._hv){S._hv=homeNet(S);S.cash+=S._hv}
- const rentAll=S.rent&&!S.home2,need=S.visNeed||gapNeed(S.inc0*12*.7*(HZ(S)-S.ret)*(rentAll?1.3:1),S.ret,HZ(S));
+ const rentAll=S.rent&&!S.home2,need=gapNeed(S.inc0*12*.7*(HZ(S)-S.ret)*(rentAll?1.3:1),S.ret,HZ(S));
  const fin=cl(S.cash/need*80);
  const hi=S.hist.filter(h=>h.lv==2),lo=S.hist.filter(h=>h.lv==0);
  const sup=(S.mar?2:0)+(S.kid?2:0)+(S.sib?1:0)+(S.fr?2:0);
@@ -1076,7 +1076,7 @@ function result(){
  const pen=Math.min(hi.length*HI_PEN,HI_CAP);let wavg=null;
  if(RA){const v={};RA.axes.forEach(a=>v[a.id]=a.s);wavg=Object.keys(SW).reduce((t,k)=>t+(v[k]||0)*SW[k],0)/100}
  const score=Math.round(cl(wavg!=null?wavg-pen:r1?fin*.3+S.h*.2+S.j*.15+care*.2+r1.score*.15-pen:fin*.35+S.h*.25+S.j*.2+care*.2-pen));
- const scoreNote=wavg!=null?`總分怎麼算：${Object.keys(SW).map(k=>`${SWN[k]} ${SW[k]}%`).join('、')}，加權平均 ${Math.round(wavg)} 分；每個高風險選擇扣 ${HI_PEN} 分，最多扣 ${HI_CAP} 分${hi.length?`，這一輪有 ${hi.length} 個，扣 ${pen} 分`:'，這一輪沒有'}。`:'';
+ const scoreNote=wavg!=null?`總分怎麼算：${Object.keys(SW).map(k=>`${SWN[k]} ${SW[k]}%`).join('、')}，加權平均 ${Math.round(wavg)} 分；每個高風險選擇扣 ${HI_PEN} 分，最多扣 ${HI_CAP} 分${hi.length?`，這一輪有 ${hi.length} 個，扣 ${pen} 分`:'，這一輪沒有'}。等級只看總分：80 分以上 S、65 到 79 A、50 到 64 B、35 到 49 C、34 以下 D。`:'';
  S._fin=fin;S._care=care;
  if(SIL){SILR={score,fin:Math.round(fin),h:Math.round(S.h),j:Math.round(S.j),care:Math.round(care),cash:S.cash};return}
  let famH='';try{const FR=famReturn(S,fin,care);S._famR=FR;if(FR)famH=`<div class="card"><h2>家庭這筆投資的回報</h2><p>你在家庭安排選了「${FR.stage}」。${FR.line}。</p><p class="mut" style="margin:6px 0 0">其他選擇、報酬和意外都照這一輪，只換家庭這一個路口。</p><p style="margin:6px 0 0">${FR.txt}</p></div>`}catch(e){}
@@ -1133,7 +1133,7 @@ function result(){
  const TB=[['sparkles','建議',P1],['target','願景',P2],['git-compare','試試看',P3],['map-pin','回顧',P4]].filter(t=>t[2].trim());
  app.innerHTML=`<div class="card"><p class="mut">${Math.round(S.age)} 歲回顧・從 ${S.age0} 歲出發・${S.ret} 歲退休</p>
  <div class="grade"><div class="g">${G[0]}</div><div><p class="mut" style="margin:0">人生規劃分數</p><div class="big">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2></div>${pic('stat-score').replace('<img ','<img class="gimg" ').replace(/width="120" height="120"/,'width="84" height="84"')}</div>${scoreNote?`<p class="mut" style="margin:8px 2px 0">${scoreNote}</p>`:''}
- <p class="mut" style="margin:10px 0 0">最後資產 ${fmt(S.cash)}${S._hv?`（含房屋淨值約 ${fmt(S._hv)}，房價扣掉剩餘房貸）`:''}，退休後的生活費先用勞保老年年金（平均月領約 19,312 元，65 歲起）加新制勞退（平均月領約 6,332 元，60 歲起），合計約 ${penMo.toFixed(2)} 萬當地板，不夠的缺口才靠個人資產：目標約 ${fmt(need)}${S.visNeed?'（和你在願景定的目標是同一個數字）':`（月收入 7 成 × ${HZ(S)-S.ret} 年，準備到 ${HZ(S)} 歲，扣掉勞保勞退${rentAll?'，加上房租':S.home2?'，住繼承房不計房租':''}）`}。</p>
+ <p class="mut" style="margin:10px 0 0">最後資產 ${fmt(S.cash)}${S._hv?`（含房屋淨值約 ${fmt(S._hv)}，房價扣掉剩餘房貸）`:''}，退休後的生活費先用勞保老年年金（平均月領約 19,312 元，65 歲起）加新制勞退（平均月領約 6,332 元，60 歲起），合計約 ${penMo.toFixed(2)} 萬當地板，不夠的缺口才靠個人資產：目標約 ${fmt(need)}${`（月收入 7 成 × ${HZ(S)-S.ret} 年，準備到 ${HZ(S)} 歲，扣掉勞保勞退${rentAll?'，加上房租':S.home2?'，住繼承房不計房租':''}）`}。${S.visNeed?`你在願景定的目標約 ${fmt(S.visNeed)}，只用來對照，不影響分數，也不影響「只改一個路口」的結果。`:''}</p>
  ${rrEnd}
  </div>
  <div class="tabs" role="tablist" style="--n:${TB.length}">${TB.map((t,i)=>`<button class="tab${i?'':' on'}" role="tab" aria-selected="${!i}" data-t="${i}">${ic(t[0])}${t[1]}</button>`).join('')}</div>
