@@ -41,8 +41,8 @@ const by = (s, arr) => arr[band(s).k];
 
 /* ---------- 各面向分數 ---------- */
 function needOf(S) { const rentAll = S.rent && !S.home2; return S.inc0 * 12 * .7 * 20 * (rentAll ? 1.3 : 1); }
-/* 和 index.html 的 finScore 同算法：依資產是目標的幾倍分級，4 倍以上才滿分 */
-function finOf(S, need) { const x = S.cash / need; return Math.round(x <= 0 ? Math.max(0, 10 + x * 10) : x < .5 ? 20 + x * 60 : x < 1 ? 50 + (x - .5) * 50 : x < 2 ? 75 + (x - 1) * 15 : Math.min(100, 90 + (x - 2) * 5)); }
+/* 和 index.html 的 finScore 同算法：依資產是目標的幾倍分段，10 倍以上才滿分 */
+function finOf(S, need) { const x = S.cash / need; return Math.round(x <= 0 ? Math.max(0, 10 + x * 10) : x < .5 ? 20 + x * 60 : x < 1 ? 50 + (x - .5) * 40 : x < 2 ? 70 + (x - 1) * 10 : x < 4 ? 80 + (x - 2) * 4 : Math.min(100, 88 + (x - 4) * 2)); }
 function careOf(S) {
   const sup = (S.mar ? 2 : 0) + (S.kid ? 2 : 0) + (S.sib ? 1 : 0) + (S.fr ? 2 : 0);
   return cl(15 + sup * 10 + (S.cb || 0) + (S.cash > 0 ? 10 : 0) + (S.home2 || S.own ? 5 : 0));

@@ -195,7 +195,7 @@ html.simple .dt:not(.all .dt),html:not(.simple) .sm,.all .sm{display:none!import
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.65 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.66 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -232,9 +232,9 @@ const PEN={lab:1.9312,rp:.6332},penMo=PEN.lab+PEN.rp;
 const penTotal=(ret,hz)=>Math.round(12*(PEN.lab*Math.max(0,hz-Math.max(ret,65))+PEN.rp*Math.max(0,hz-Math.max(ret,60))));
 /* 退休月生活費：起薪和工作期最高月薪的平均取 7 成（勞保勞退是現在的幣值，只用最高月薪會高估缺口） */
 const livMo=s=>(s.inc0+Math.max(s.incPk||0,s.inc0,s.fire?0:s.inc))/2*.7*(s.rent&&!s.home2&&!s.inst?1.3:1);
-/* 財務分依資產水準分級：目標的一半以下不足、到 1 倍勉強、2 倍夠用、4 倍寬裕，再多就是富足（滿分） */
-const FIN_T=[[.5,'不足'],[1,'勉強'],[2,'夠用'],[4,'寬裕'],[1/0,'富足']];
-const finScore=(c,n)=>{const x=c/n;return Math.round(x<=0?Math.max(0,10+x*10):x<.5?20+x*60:x<1?50+(x-.5)*50:x<2?75+(x-1)*15:Math.min(100,90+(x-2)*5))};
+/* 財務分依資產是目標的幾倍分段：一半以下不足、1 倍勉強、2 倍夠用、4 倍寬裕、10 倍富裕，10 倍以上富足（滿分） */
+const FIN_T=[[.5,'不足'],[1,'勉強'],[2,'夠用'],[4,'寬裕'],[10,'富裕'],[1/0,'富足']];
+const finScore=(c,n)=>{const x=c/n;return Math.round(x<=0?Math.max(0,10+x*10):x<.5?20+x*60:x<1?50+(x-.5)*40:x<2?70+(x-1)*10:x<4?80+(x-2)*4:Math.min(100,88+(x-4)*2))};
 const finTier=(c,n)=>FIN_T.find(t=>c/n<t[0])[1];
 const gapNeed=(gross,ret,hz)=>Math.max(30,Math.round(gross-penTotal(ret,hz))); /* 至少留 30 萬，免得目標變 0 後分數除以 0 */
 const HZ=s=>Math.round(LIFE[s.sex?1:0])+5; /* 退休金準備到平均壽命再多 5 年，因為約一半的人活得比平均久 */
@@ -1220,7 +1220,7 @@ function result(){
  const TB=[['sparkles','總覽',P1],['target','願景差距',P2],['git-compare','只改一個路口',P3],['map-pin','下一步',P4]].filter(t=>t[2].trim());
  app.innerHTML=`<div id="endw"><div class="card"><p class="mut">${Math.round(S.age)} 歲回顧・從 ${S.age0} 歲出發・${S.ret} 歲退休</p>
  <div class="grade"><div class="g">${G[0]}</div><div><p class="mut dt" style="margin:0">人生規劃分數</p><div class="big dt">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2><p class="sm" style="margin:6px 0 0">${G[2]}</p></div>${pic('stat-score').replace('<img ','<img class="gimg" ').replace(/width="120" height="120"/,'width="84" height="84"')}</div>${scoreNote?`<details class="mut dt" style="margin:8px 2px 0"><summary>總分和等級怎麼算</summary>${scoreNote}</details>`:''}
- <p class="mut dt" style="margin:10px 0 0">最後資產 ${fmt(S.cash)}${S._hv?`（含房屋淨值約 ${fmt(S._hv)}，房價扣掉剩餘房貸）`:''}，財務等級「${finTier(S.cash,need)}」。退休後每年的生活費抓起薪和最高月薪平均的 7 成（約 ${livMo(S).toFixed(1)} 萬／月${rentAll?'，租屋多 3 成':''}），勞退 60 歲、勞保年金 65 歲起補上（合計約 ${penMo.toFixed(2)} 萬／月），不夠的部分已經逐年從存款扣掉；退休後的錢改成保守配置，報酬每年最多 4%。80 歲時要留的錢約 ${fmt(need)}：${HZ(S)>END?`到 ${HZ(S)} 歲的生活缺口，`:''}加上 300 萬醫療和長照準備。財務分依最後資產是這個目標的幾倍分級：不到一半是不足、一半到 1 倍勉強、1 到 2 倍夠用、2 到 4 倍寬裕，4 倍以上才是富足（滿分）。${S.hl&&S.hl.length?`<br><b>房屋帳目</b>：${S.hl.join('；')}。`:rentAll?'<br><b>房屋帳目</b>：全程租屋，沒有買房，所以沒有房屋淨值。':''}${S.visNeed?`你在願景定的目標約 ${fmt(S.visNeed)}，只用來對照，不影響分數，也不影響「只改一個路口」的結果。`:''}</p>
+ <p class="mut dt" style="margin:10px 0 0">最後資產 ${fmt(S.cash)}${S._hv?`（含房屋淨值約 ${fmt(S._hv)}，房價扣掉剩餘房貸）`:''}，財務等級「${finTier(S.cash,need)}」。退休後每年的生活費抓起薪和最高月薪平均的 7 成（約 ${livMo(S).toFixed(1)} 萬／月${rentAll?'，租屋多 3 成':''}），勞退 60 歲、勞保年金 65 歲起補上（合計約 ${penMo.toFixed(2)} 萬／月），不夠的部分已經逐年從存款扣掉；退休後的錢改成保守配置，報酬每年最多 4%。80 歲時要留的錢約 ${fmt(need)}：${HZ(S)>END?`到 ${HZ(S)} 歲的生活缺口，`:''}加上 300 萬醫療和長照準備。財務分依最後資產是這個目標的幾倍分級：不到一半是不足、一半到 1 倍勉強、1 到 2 倍夠用、2 到 4 倍寬裕、4 到 10 倍富裕，10 倍以上才是富足（滿分）。${S.hl&&S.hl.length?`<br><b>房屋帳目</b>：${S.hl.join('；')}。`:rentAll?'<br><b>房屋帳目</b>：全程租屋，沒有買房，所以沒有房屋淨值。':''}${S.visNeed?`你在願景定的目標約 ${fmt(S.visNeed)}，只用來對照，不影響分數，也不影響「只改一個路口」的結果。`:''}</p>
  <div class="dt">${rrEnd}</div>
  </div>
  <button class="act sm" id="more" style="width:100%;margin-bottom:12px">${ic('scroll-text')}看詳細：分數、資產和每個路口的分析</button>
