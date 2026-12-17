@@ -192,7 +192,7 @@ html.simple .dt:not(.all .dt),html:not(.simple) .sm,.all .sm{display:none!import
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.55 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.56 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -552,9 +552,12 @@ const STAGES=[
  {t:'正職＋下班經營副業',d:'多一份收入來源',p:'多一份收入，萬一失業也不會完全斷炊，還能累積第二專長。',r:'休息時間變少，容易過勞，也要留意公司是否禁止兼職。',tip:'副業先從不用花大錢、可以慢慢累積的開始，並保留睡眠時間。',lv:1,fx:{h:-5,j:2},f:s=>{s.inc*=1.12;s.g=.018}},
  {t:'提早退休，只做想做的事',d:'錢夠了，不再全職上班',show:rich,x:s=>`你的資產約 ${fmt(s.cash)}，是年收入的 ${Math.round(s.cash/(s.inc*12))} 倍。照 4% 法則，每年大約可以安心花 ${fmt(s.cash*.04)}。`,p:'時間全是自己的：趁年輕旅行、學東西、陪家人，不用再看老闆臉色。',r:'沒有薪水和雇主提撥的勞退，勞健保要自己處理；存款要撐 50 年以上，剛退休那幾年遇到股災最傷。不少人一兩年後發現每天沒事做，反而空虛。',tip:'留一份低壓的兼職或喜歡的工作，生活有節奏，也能少提領幾年；同時經營工作以外的朋友圈。',lv:1,fx:{j:12,h:4},f:s=>{s.fire=Math.round(Math.max(s.inc*12*.6,s.cash*.035));s.inc*=.25;s.g=.005;s.unst=2;s.free=1}},
  {t:'拿自有資金創業',d:'不借錢，押三成資產',show:rich,p:'不用借錢，失敗也不會背債；資金夠，撐得比較久，也請得起好幫手。',r:'三成資產押進去，新事業倒閉的比例不低；收入不穩，也沒有雇主提撥勞退。',tip:'只拿輸得起的錢，先設好停損點，例如燒掉多少或撐滿幾年就收手。',lv:1,fx:{j:6},f:s=>{const v=Math.round(s.cash*.3),u=rnd();s.cash-=v;s.free=1;s.unst=2;
-  if(u<.3){s.inc*=2;s.g=.03;s.h=cl(s.h-6);s.note='公司做起來了！收入翻倍，但你幾乎全年無休，身體有點吃不消。'}
-  else if(u<.7){s.g=.015;s.cash+=Math.round(v*.4);s.note=`撐了幾年剛好打平，最後收掉，拿回約 ${fmt(v*.4)}。至少試過了，不會後悔。`}
-  else{s.inc*=.85;s.g=.012;s.j=cl(s.j-6);s.note=`資金燒完，公司收掉，押進去的約 ${fmt(v)} 都沒拿回來。還好沒借錢，人生可以重來。`}}},
+  if(u<.25){s.inc*=2;s.g=.03;s.h=cl(s.h-6);s.note='公司做起來了！收入翻倍，但你幾乎全年無休，身體有點吃不消。'}
+  else if(u<.55){s.g=.015;s.cash+=Math.round(v*.4);s.note=`撐了幾年剛好打平，最後收掉，拿回約 ${fmt(v*.4)}。至少試過了，不會後悔。`}
+  else{s.inc*=.85;s.g=.012;s.j=cl(s.j-6);const w=rnd();
+   if(w<.4)s.note=`資金燒完，你照原本設的停損收掉公司，押進去的約 ${fmt(v)} 都沒拿回來。還好沒借錢，人生可以重來。`;
+   else if(w<.8){const x=Math.round(Math.max(0,s.cash)*.6);s.cash-=x;s.j=cl(s.j-4);s.note=`資金燒完，你不甘心，又從存款加碼約 ${fmt(x)}，最後還是收掉。押進去的 ${fmt(v)} 加上加碼的錢都沒了。`}
+   else{const x=Math.max(0,s.cash);s.cash=-Math.round(s.inc*24);s.j=cl(s.j-10);s.h=cl(s.h-5);s.note=`資金燒完，你把剩下的 ${fmt(x)} 全部加碼，還向銀行和親友借錢撐，最後公司倒了：存款賠光，還倒欠約 ${fmt(-s.cash)}。`}}}},
  {t:'外派或出國工作',d:'薪水和經歷都加分',p:'薪資和職涯經歷往上跳，視野變廣。',r:'離家人朋友遠，父母有狀況時不在身邊，回國後人脈要重建。',tip:'出發前和家人談好父母照顧的安排，也先了解出國期間勞健保和勞退怎麼處理。',lv:1,fx:{m:10,j:-2},f:s=>{s.inc*=1.25;s.g=.022}}
 ]},
 {k:'money',at:27,max:55,t:'錢和保障',q:'每個月的收入怎麼分配？保險又怎麼安排？',o:[
@@ -563,6 +566,7 @@ const STAGES=[
  {t:'預備金＋保障型保險＋定期定額 ETF',d:'保障顧好，再長期分散投資',x:s=>s.chr?'有慢性病投保時要誠實告知，可能加費或除外，但其他疾病和意外仍有保障。':'',p:'風險先轉嫁，剩下的錢用低成本 ETF 長期投資，時間夠長通常能贏過通膨。',r:'市場大跌時帳面可能虧 30% 以上，要能撐住不賣；保單條款的除外責任要看清楚。',tip:'選內扣費用低的市值型 ETF，扣款日固定、不看盤，保額每幾年檢視一次。',lv:0,fx:{j:2,m:-3},f:s=>{s.rate=.25;s.r=.05;s.vol=.04;s.ef=1;s.ins=3}},
  {t:'用儲蓄險存錢',d:'又保障又存錢',p:'強迫儲蓄，期滿有錢領回，適合存不住錢的人。',r:'保費高、保障低，資金綁很久，提早解約會虧本，報酬也不高。',tip:'保障和儲蓄最好分開處理，先確認實支實付和意外險的額度夠不夠。',lv:1,fx:{m:-15,j:1},f:s=>{s.rate=.28;s.r=.015;s.ef=0;s.ins=1}},
  {t:'重壓高風險投資，保險只靠公司團保',d:'追求快速翻倍',x:s=>s.chr?'團保通常不必體檢，對有慢性病的人是重要保障，但離職就斷掉。':'',p:'押對時報酬很高，可能提早財務自由；團保不用自己付錢。',r:'個股、加密貨幣或槓桿可能大幅虧損甚至歸零；團保離職就沒了，額度通常也不夠。',tip:'高風險部位控制在總資產 10% 內，絕不借錢投資，自己再補一份基本的實支實付。',lv:2,fx:{j:3,h:-3},f:s=>{s.rate=.2;s.r=.03;s.vol=.25;s.ef=0;s.ins=s.free?0:2}},
+ {t:'借錢投資，放大報酬',d:'融資、槓桿 ETF 或信貸買股',p:'行情好時報酬加倍，資產累積很快，看起來比別人早財務自由。',r:'股市大跌時會被追繳保證金，補不出錢就被強制賣在低點（斷頭），本金可能賠光，還倒欠券商或銀行；融資利息也要年年付。',tip:'真的要用槓桿，倍數控制在 1.2 倍內，並留現金應付追繳；不要拿信貸或房貸去投資。',lv:2,fx:{j:4,h:-2},f:s=>{s.rate=.2;s.r=.05;s.vol=.2;s.lev=2;s.ef=0;s.ins=s.free?0:2}},
  {t:'勞退自提 6%＋保障型保險',d:'用制度幫你存退休金',p:'自提的金額可以從當年所得扣除，有節稅效果；保障型保險把大風險轉嫁出去。',r:'自提的錢要到 60 歲才能領，中間急用拿不出來。',tip:'自提之外，仍要留 6 個月預備金。',lv:0,fx:{j:2,m:-3},f:s=>{s.rate=.27;s.r=.035;s.vol=.02;s.ef=1;s.ins=3}},
  {t:'先還清信貸和卡債',d:'把高利率的洞先補起來',x:s=>s.debt==1?'你目前有信貸或卡債，先還清是最划算的一步。':s.dtyp&&s.dRate<.07?'你的負債利率不高，提前還不一定最划算，可以照常繳，先存預備金。':'',p:'卡債和信貸利率常在 10% 以上，先還清等於穩穩賺到這筆利息。',r:'還債期間幾乎存不到錢，也還沒有預備金，遇到意外仍要小心。',tip:'先還利率最高的那筆，還完後把原本的還款金額轉成每月存款。',lv:0,fx:{j:2},f:s=>{s.rate=.2;s.r=.012;s.ef=0;s.debt=0;if(s.dYrs>2&&s.dRate>=.07)s.dYrs=2}},
  {t:'交給理專，買基金和投資型保單',d:'省時間，讓專人打理',p:'不用自己研究，有人定期提醒和調整。',r:'手續費和管理費高，推薦的商品不一定最適合你，長期報酬常被費用吃掉。',tip:'買之前問清楚所有費用，並和低成本 ETF 比較。',lv:1,fx:{m:-5},f:s=>{s.rate=.23;s.r=.03;s.vol=.08;s.ef=0;s.ins=1}}
@@ -627,7 +631,7 @@ const EVENTS={
   o:[
   {t:'進修後轉職',d:'趁機換跑道',p:'學到新技能，轉到更有前景的領域，收入有機會往上。',r:'進修期間沒收入，選錯方向可能白花時間和錢。',tip:'可以先看勞動部的職訓或在職進修補助課程。',lv:1,fx:{m:-10,j:5},f:s=>{s.inc*=1.08}},
   {t:'先接短期工作撐著',d:'不讓收入中斷',p:'現金流不斷，壓力比較小。',r:'容易一直卡在條件差的工作，薪資往下調整。',tip:'短期工作期間仍每週安排時間找正職。',lv:1,fx:{m:8,j:-5},f:s=>{s.inc*=.92}},
-  {t:'借錢創業拚一把',d:'孤注一擲',p:'成功的話收入和成就感都大幅提升。',r:'多數新創撐不過前幾年，失敗時同時失去工作和背上債務。',tip:'先用小規模試做，確定有人付錢再擴大，不要借錢開始。',lv:2,fx:{j:6},f:s=>{if(rnd()<.3){s.inc*=1.6;s.note='創業成功，收入大增！'}else{s.cash-=80*s.inc/4;s.note='創業失敗，背上一筆債務。'}}},
+  {t:'借錢創業拚一把',d:'孤注一擲',p:'成功的話收入和成就感都大幅提升。',r:'多數新創撐不過前幾年，失敗時同時失去工作和背上債務。',tip:'先用小規模試做，確定有人付錢再擴大，不要借錢開始。',lv:2,fx:{j:6},f:s=>{if(rnd()<.3){s.inc*=1.6;s.note='創業成功，收入大增！'}else{s.cash-=36*s.inc;s.note=`創業失敗，背上約 ${fmt(36*s.inc)} 的債務，差不多是三年的薪水。`}}},
   {t:'轉做接案或顧問',d:'用原本的專業接案',p:'時間彈性，專業還用得上，收入有機會不輸上班。',r:'收入不穩定，也沒有雇主提撥的勞退，勞健保要自己加保。',tip:'先接幾個案子試水溫，並透過職業工會加保勞健保。',lv:1,fx:{m:5,j:3},f:s=>{s.unst=2;s.free=1}}
  ]},
  sick:{t:'生病住院',pre:s=>({x:'健康檢查發現問題，需要住院開刀。癌症是國人十大死因第一名，114 年約占死亡人數 27.5%，定期篩檢最能及早發現。',m:[-80,-45,-30,-10][s.ins]*(s.chr?1.3:1),h:-15}),
@@ -893,7 +897,7 @@ function pick(i){
  const fx=o.fx||{};
  S.cash+=(fx.m||0)*S.inc/4;S.h=cl(S.h+(fx.h||0)*(S.chr&&fx.h<0?1.15:1));jAdd(S,cur.t,fx.j||0);
  if(S.h>b.h)S.h=Math.max(b.h,Math.min(S.h,S.hcap0-.35*Math.max(0,S.age-40)));
- {const r1=S.rate;if(o.f)o.f(S);if(list[idx].k=='money')S.rate+=S.radj||0;else S.radj=(S.radj||0)+S.rate-r1}
+ {const r1=S.rate;if(list[idx].k=='money')S.lev=0;if(o.f)o.f(S);if(list[idx].k=='money')S.rate+=S.radj||0;else S.radj=(S.radj||0)+S.rate-r1}
  if(list[idx].k=='retage'){retime();Y=list[idx].y}
  /* 擇偶難易度：條件比較辛苦時，找到對象要多花時間和交友開銷 */
  if(list[idx].k=='family'&&!b.mar&&!b.ptn&&(S.mar||S.ptn)){const R=dateR(S);
@@ -916,8 +920,12 @@ function pick(i){
  /* 借出去的錢：第一個路口之後揭曉 */
  if(S.lend&&S.lGot==null){S.lGot=S.lRet;S.cash+=S.lRet;const nm=PAST_O('lend')[S.lend];
   S.note=(S.note?S.note+' ':'')+(S.lRes==2?`${nm}的 ${fmt(S.lAmt)} 收回來了${S.lend>1?`，連本帶利 ${fmt(S.lRet)}`:''}。`:S.lRes==1?`${nm}的 ${fmt(S.lAmt)} 只收回一半。`:`${nm}的 ${fmt(S.lAmt)} 沒能收回來。`)}
- const u=rnd(),rr=work?Math.min(.07,S.r+(S.vol?(u*2-1)*S.vol:0)):Math.min(.04,Math.min(S.r,.035)+(S.vol?(u*2-1)*S.vol*.5:0));
- S.cash=S.cash>0?S.cash*Math.pow(1+rr,Y):S.cash*Math.pow(1.05,Y);
+ const u=rnd(),rr=work?Math.min(S.vol>=.2?.15:.07,S.r+(S.vol?(u*2-1)*S.vol:0)):Math.min(.04,Math.min(S.r,.035)+(S.vol?(u*2-1)*S.vol*.5:0));
+ /* 槓桿 2 倍：報酬加倍再扣 3% 融資利息，每年最多 15%；每年約 12% 機率碰上大跌（約七、八年一次），被追繳斷頭、在低點賣出，可能倒欠，之後不再有槓桿 */
+ if(S.lev&&work&&S.cash>0){
+  if(rnd()<1-Math.pow(.88,Y)){const d=-(.3+rnd()*.3),v=Math.round(S.cash*(1+S.lev*d)-S.cash*.1);S.note=(S.note?S.note+' ':'')+`股市大跌約 ${Math.round(-d*100)}%，融資被追繳、強制斷頭，在低點被迫賣出，${v<0?`本金賠光，還倒欠約 ${fmt(-v)}`:`只剩下約 ${fmt(v)}`}。之後你不再借錢投資。`;S.cash=v;S.lev=0;S.j=cl(S.j-8)}
+  else S.cash*=Math.pow(1+Math.min(.15,S.lev*rr-(S.lev-1)*.03),Y)}
+ else S.cash=S.cash>0?S.cash*Math.pow(1+rr,Y):S.cash*Math.pow(1.05,Y);
  /* 負債下限：先賣房，還是低於下限就走債務協商，欠款停在下限，不再往下滾 */
  if(S.cash<DEBT_FLOOR){let nt='';
   if(S.own&&S.hp){const v=homeNet(S);S.cash+=v;S.hp=0;S.mY=0;S.own=0;S.rent=S.inst?0:1;hLog(S,`存款跌到 ${fmt(DEBT_FLOOR)} 以下，賣掉房子還債，房價扣掉剩餘房貸，約 ${fmt(v)} 回到存款`+(S.inst?'（人在老人住宅，不用另外租屋）':'，之後改租屋'));nt=`存款跌到 ${fmt(DEBT_FLOOR)} 以下，只好賣掉房子還債，拿回約 ${fmt(v)}（房價扣掉剩餘房貸），${S.inst?'你已住在老人住宅，不用另外租屋。':'之後改租屋。'}`}
