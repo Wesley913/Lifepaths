@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="claude:search" content="人生路口：一個手機直式的人生選擇小遊戲。先看清目前的優勢、風險與抗風險能力，再一路做職涯、理財、保險、居住、健康、家庭與退休選擇，每一步都列出優點與風險。最後依資產、健康、幸福與老後照顧給出評分、兩面分析與建議。明亮的暖色風格，類似人生模擬或理財規劃測驗。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
 <!-- 圖示：Lucide (https://lucide.dev)，ISC License，Copyright (c) 2026 Lucide Icons and Contributors。Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies. -->
 <script>try{if(localStorage.getItem("lrk-theme")=="dark")document.documentElement.dataset.theme="dark"}catch(e){}try{document.documentElement.classList.toggle("simple",localStorage.getItem("lrk-simple")!=="0")}catch(e){document.documentElement.classList.add("simple")}</script>
 <style>
@@ -30,7 +30,8 @@
 body{margin:0;background:linear-gradient(180deg,#ffe3a6 0,#fff7e8 260px) no-repeat,var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 main{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 button,summary,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-h1{font-size:34px;line-height:1.1;margin:8px 0 6px;font-weight:900}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1{font-size:34px;line-height:1.1;margin:8px 0 6px;font-weight:700}
 h2{font-size:24px;line-height:1.2;margin:0 0 6px}
 p{margin:0 0 10px}
 .mut{color:var(--mut);font-size:14px}
@@ -83,7 +84,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:transparent}
 .band ul{margin:0;padding:0;list-style:none}
 .band li{margin:6px 0;font-size:14px;line-height:1.55}
 .band li .tag{margin-right:6px;font-size:12px;padding:1px 8px}
-.big{font-size:56px;font-weight:900;line-height:1;color:var(--ac)}
+.big{font-size:56px;font-weight:700;line-height:1;color:var(--ac)}
 .cmp li{font-size:14px;margin:4px 0}
 .chip{display:inline-block;max-width:100%;text-align:left;margin:6px 6px 0 0;padding:8px 12px;min-height:40px;border:1px solid var(--ln);border-radius:18px;background:var(--sf2);color:var(--ink);font-size:14px}
 .chip.on{border-color:var(--ac);background:#ffe8c7;font-weight:700}
@@ -93,7 +94,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:transparent}
 .past{border-top:1px solid var(--ln);padding:10px 0}.past:first-of-type{border-top:0}
 .ft{max-width:560px;margin:0 auto;padding:4px 16px 28px;text-align:center;font-size:13px;color:var(--mut)}
 .wi-r{margin-top:12px;padding:12px;border-radius:12px;background:var(--sf2)}
-.grade .g{font-size:72px;font-weight:900;line-height:1;color:var(--ac)}
+.grade .g{font-size:72px;font-weight:700;line-height:1;color:var(--ac)}
 .grade .g{flex:none}.grade>div:nth-child(2){flex:1}.grade h2{text-wrap:balance}
 @media (max-width:440px){.grade{gap:12px}.grade h2{font-size:21px}.grade .gimg{width:64px;height:64px}}
 .meter{margin:10px 0}
@@ -119,7 +120,7 @@ details summary{cursor:pointer;padding:10px 0}
 .top .rbs{display:flex;gap:8px}
 .rb{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);display:grid;place-items:center;box-shadow:0 2px 8px #c9870f1a;color:var(--ink);padding:0}
 .rb .ic{width:20px;height:20px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px;margin:0;line-height:1}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px;margin:0;line-height:1}
 .logo i{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ffbe55,#ff7a1a);color:#fff;display:grid;place-items:center}
 .logo i .ic{width:22px;height:22px}
 .tipbox{max-width:528px;width:calc(100% - 32px);margin:10px auto 0;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:12px 14px;font-size:14px;box-shadow:0 4px 14px #c9870f1a}
@@ -151,11 +152,11 @@ details summary{cursor:pointer;padding:10px 0}
 .coin b{font-size:17px;font-variant-numeric:tabular-nums}
 .hrow .mut{font-weight:700}
 .s4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.s4 p{display:flex;align-items:center;gap:4px;margin:0;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s4 p{display:flex;align-items:center;gap:4px;margin:0;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .s4 .bar{height:7px;border-radius:4px}
 .s4 small{display:block;font-size:12px;color:var(--mut);line-height:1.35;margin-top:3px}
 .c-h{color:#e0443a}.c-j{color:#e69a00}.c-r{color:#1d8fd8}.c-x{color:#e0443a}
-.sec{display:flex;align-items:center;gap:6px;font-weight:800;font-size:16px;margin:16px 0 0}
+.sec{display:flex;align-items:center;gap:6px;font-weight:700;font-size:16px;margin:16px 0 0}
 .sec .ic{color:var(--ac)}
 .og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .og .opt{margin:0;padding:12px;border-radius:18px;background:var(--sf);border:1px solid var(--ln);box-shadow:0 2px 10px #c9870f14;display:flex;flex-direction:column}
@@ -208,8 +209,9 @@ html.simple .dt:not(.all .dt),html:not(.simple) .sm,.all .sm{display:none!import
 <header class="top"><button class="rb" id="tb-home" aria-label="回到起點"></button><h1 class="logo"><i id="tb-logo"></i>人生路口</h1><div class="rbs"><button class="rb" id="tb-theme" aria-label="切換深色模式"></button><button class="rb" id="tb-help" aria-label="遊戲說明" aria-expanded="false"></button></div></header>
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
+<p id="live" class="sr" role="status" aria-live="polite"></p>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.71 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.72 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -297,18 +299,17 @@ const SRC=[
  {ic:'calendar-clock',org:'勞動部勞工保險局',t:'114 年勞保老年年金按性別統計',d:'114 年 12 月底資料',k:'領勞保老年年金的人，平均請領年齡 61.51 歲（男性 61.69 歲、女性 61.35 歲）；平均給付 19,312 元。',use:'退休年齡路口和「只靠勞保和勞退」的說明。',u:'https://www.bli.gov.tw/Files/25832'},
  {ic:'calendar-clock',org:'勞動部',t:'勞保老年給付申請六大問',d:'2026 年 10 月 30 日',k:'115 年起勞保老年年金法定請領年齡為 65 歲；每提前或延後 1 年，給付增減 4%，最多 5 年。',use:'退休年齡路口的請領規則。',u:'https://www.mol.gov.tw/1607/1632/1633/99901/post'},
  {ic:'heart',org:'內政部',t:'內政統計通報 115 年第 26 週',d:'2026 年 6 月 29 日',k:'114 年結婚 10 萬 4,376 對，比 113 年少 15.2%。',use:'家庭路口的提醒。',u:'https://www.moi.gov.tw/News_Content.aspx?n=9&s=339254'},
- {ic:'heart',org:'內政部',t:'主要國家男女初婚年齡平均數',d:'內政部統計處，2024 年資料',k:'2024 年我國平均初婚年齡：男性 33.1 歲、女性 31.1 歲。114 年的數字政府已更新，但這次讀不到原始檔，所以先用 2024 年。',use:'家庭路口的初婚年齡比較。',u:'https://ws.moi.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNTQzOC9hODdlOGQzOS05YTUxLTQyZjgtYjFhYS1jM2NkMjM2OTVhNDgucGRm&n=MDQg5Li76KaB5ZyL5a6255S35aWz5Yid5ama5bm06b2h5bmz5Z2H5pW4LnBkZg%3D%3D&icon=.pdf'},
+ {ic:'heart',org:'內政部',t:'主要國家男女初婚年齡平均數',d:'內政部統計處，2024 年資料',k:'2024 年我國平均初婚年齡：男性 33.1 歲、女性 31.1 歲（2023 年為男性 32.9 歲、女性 31.0 歲）。114 年的數字政府已更新，但這次讀不到原始檔，所以先用 2024 年。',use:'家庭路口和「感情和擇偶」婚育窗口的初婚年齡比較。',u:'https://ws.moi.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNTQzOC9hODdlOGQzOS05YTUxLTQyZjgtYjFhYS1jM2NkMjM2OTVhNDgucGRm&n=MDQg5Li76KaB5ZyL5a6255S35aWz5Yid5ama5bm06b2h5bmz5Z2H5pW4LnBkZg%3D%3D&icon=.pdf'},
  {ic:'heart-handshake',org:'內政部',t:'內政統計通報 114 年第 25 週',d:'2025 年 6 月 21 日',k:'112 年 7 月到 113 年 6 月結婚的人，男性以 31 到 35 歲最多（30.26%），女性以 26 到 30 歲最多（34.05%）；夫妻年齡差距多在 7 歲以內。',use:'家庭路口的結婚年齡分布。',u:'https://www.moi.gov.tw/News_Content.aspx?n=2905&s=328924'},
  {ic:'stethoscope',org:'衛生福利部',t:'114 年死因統計',d:'2026 年 6 月 22 日',k:'114 年死亡 19 萬 9,576 人，癌症 5 萬 4,838 人，約占 27.5%，居十大死因第一。',use:'「生病住院」意外的說明。',u:'https://mohw.gov.tw/cp-2704-86970-1.html'},
  {ic:'trending-up',org:'行政院主計總處',t:'113 年國富統計',d:'2026 年 4 月 29 日',k:'113 年底家庭部門淨值 183.70 兆元；其中房地產占 29.96%、人壽保險和退休基金準備 21.80%、有價證券 20.30%、現金和活期存款 12.94%、定期和外匯存款 12.51%。平均每戶的數字要到 117 年才會再公布。',use:'「錢和保障」路口：全國家庭的資產組成。',u:'https://www.stat.gov.tw/News_Content.aspx?n=2777&s=236195'},
  {ic:'house',org:'行政院主計總處',t:'113 年家庭收支調查報告',d:'報告未標示公布日',k:'113 年擁有自有住宅的家庭占 84.4%；每戶可支配所得平均 116.5 萬元，平均每戶 2.78 人。',use:'「住在哪裡」路口的背景數字。',u:'https://ws.dgbas.gov.tw/001/Upload/466/ebook/ebook_341889/pdf/full.pdf'},
- {ic:'heart-handshake',org:'內政部（報導引述）',t:'113 年（2024 年）初婚年齡',d:'113 年統計',k:'平均初婚年齡男性 33.1 歲、女性 31.1 歲；112 年為男性 32.9 歲、女性 31.0 歲。',use:'「感情和擇偶」的婚育窗口。',u:'https://news.ltn.com.tw/news/life/breakingnews/5090534'},
- {ic:'users',org:'內政部（不動產資訊平台，報導引述）',t:'2025 年一人家戶占比',d:'2025 年',k:'一人家戶接近 400 萬戶，占比約 40.5%，首度超過二人和三人家戶的總和；2024 年為 37.67%。',use:'單身是常見生活型態的提醒。',u:'https://money.udn.com/money/story/5621/9738961'},
+  {ic:'users',org:'內政部（不動產資訊平台，報導引述）',t:'2025 年一人家戶占比',d:'2025 年',k:'一人家戶接近 400 萬戶，占比約 40.5%，首度超過二人和三人家戶的總和；2024 年為 37.67%。',use:'單身是常見生活型態的提醒。',u:'https://money.udn.com/money/story/5621/9738961'},
  {ic:'piggy-bank',org:'行政院主計總處',t:'114 年（2025 年）家庭收支調查',d:'114 年報告',k:'平均每戶可支配所得 121.04 萬元（中位數 101.8 萬），平均消費支出 92.04 萬元，家庭儲蓄率 23.96%。',use:'每月存錢比例的預設值（24%）。',u:'https://ws.dgbas.gov.tw/win/fies/a11.asp?year=114'},
  {ic:'landmark',org:'勞動部勞工保險局（報導引述）',t:'勞保老年年金與新制勞退月領平均',d:'勞保年金 2025 年；勞退 2024 年底',k:'2025 年勞保老年年金平均每月 19,312 元（2024 年為 19,344 元）；新制勞退選擇按月領者，2024 年底平均每月 6,332 元，沒找到 2025 年的勞退數字。這兩個是領取者的平均。',use:'退休金地板：兩者合計約 2.56 萬。'},
  {ic:'hourglass',org:'衛生福利部',t:'健康平均餘命（不健康餘命）',d:'2023 年（112 年）',k:'不健康餘命 2023 年為 7.78 年（2022 年 7.41、2021 年 7.56）。平均餘命 80.23 歲和健康餘命 72.45 歲，我沒能在網路上核對到原表，兩者相減剛好是 7.78。',use:'結局年齡（80 歲）和照顧期起點（72 歲）。',u:'https://dep.mohw.gov.tw/DOS/lp-5082-113.html'},
  {ic:'hand-heart',org:'衛生福利部',t:'一生平均長照需求',d:'2016 年（105 年）公聽會簡報',k:'一生約需長照 7.3 年（男性 6.4 年、女性 8.2 年）。這是 2016 年的推估，比較舊，沒找到更新的數字。外籍看護和機構的每月自付金額，也沒找到對應的官方數字，遊戲用的是估計值。',use:'長照費用的照顧年數。'},
- {ic:'house',org:'衛生福利部（報導引述）',t:'擴大獨居老人服務（115 至 116 年）',d:'115 年',k:'依戶政資料推估，獨居或只和配偶同住的 65 歲以上長者約 70 萬人，編列 62.5 億元訪查。',use:'獨居風險的提醒。'}];
+ {ic:'house',org:'行政院',t:'擴大推動獨居老人服務（115 至 116 年）',d:'2026 年 3 月 31 日',k:'115 到 116 年投入 62.5 億元，受服務的獨居長者由 7 萬人提升到 35 萬人。',use:'獨居風險的提醒。',u:'https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/5dac7676-4dcc-4ff2-8340-01df3bbc0044'}];
 function srcHTML(){return `${scene('start','book-open',['sparkles','資料來源'],'遊戲裡的統計數字都來自政府公開資料','','','ui-sources')}
  ${SRC.map(x=>`<div class="card"><div class="ph"><span class="oi">${ic(x.ic)}</span><div><p class="mut" style="margin:0">${x.org}・${/^20\d\d 年 \d/.test(x.d)?'公布於 ':''}${x.d}</p><h2 style="margin:0;font-size:19px">${x.t}</h2></div></div><p>${x.k}</p><p class="mut" style="margin:0 0 8px"><b>用在：</b>${x.use}</p>${x.u?`<a class="lnk" style="margin:0;padding:6px 0;display:inline-block" href="${x.u}" target="_blank" rel="noopener">${ic('book-open')} 看原始資料</a>`:''}</div>`).join('')}
  <div class="card"><div class="ph"><span class="oi">${ic('heart-handshake')}</span><div><p class="mut" style="margin:0">內政部・遊戲的假設</p><h2 style="margin:0;font-size:19px">婚育窗口怎麼設定</h2></div></div>
@@ -323,7 +324,7 @@ function srcHTML(){return `${scene('start','book-open',['sparkles','資料來源
   <p class="mut" style="margin:0">這是領取者的平均，不是你的實際金額：每個人的投保薪資、年資和提領方式不同，領到的會差很多。提早退休的人，60 歲或 65 歲以前這兩筆還領不到，中間的年份由存款支應。</p></div>
  <div class="card"><div class="ph"><span class="oi">${ic('hourglass')}</span><div><p class="mut" style="margin:0">衛生福利部・遊戲的假設</p><h2 style="margin:0;font-size:19px">壽命與健康餘命怎麼設定</h2></div></div>
   <p>平均餘命約 ${LE.life} 歲、健康餘命 ${LE.healthy} 歲，中間的不健康期間約 ${LE_UNH} 年。遊戲的結局年齡取 ${END} 歲，「高齡生活」（開始需要照顧）從健康餘命 ${CARE_AT} 歲起算，到結局約 ${END-CARE_AT} 年。</p>
-  <p class="mut" style="margin:0">這組數字和上面簡易生命表的平均壽命 81.27 歲來自不同統計，所以略有差異；退休金要準備到幾歲，仍用簡易生命表分男女計算。衛福部推估，獨居或只和配偶同住的 65 歲以上長者約 70 萬人，用在獨居風險的提醒。</p></div>
+  <p class="mut" style="margin:0">這組數字和上面簡易生命表的平均壽命 81.27 歲來自不同統計，所以略有差異；退休金要準備到幾歲，仍用簡易生命表分男女計算。政府 2026 到 2027 年編 62.5 億元，把獨居長者的關懷服務從 7 萬人擴大到 35 萬人，用在獨居風險的提醒。</p></div>
  <div class="card"><div class="ph"><span class="oi">${ic('hand-heart')}</span><div><p class="mut" style="margin:0">衛生福利部・遊戲的假設</p><h2 style="margin:0;font-size:19px">長照費用怎麼粗算</h2></div></div>
   <p>衛福部 2016 年的推估：一生平均需要長照約 ${LTC.avg} 年（男 ${LTC.yrs[0]} 年、女 ${LTC.yrs[1]} 年），這個數字比較舊，沒找到更新的。外籍看護每月自付約 2.8 到 3 萬、住機構扣掉補助後每月約 1.5 到 2.5 萬，是作者的估計，沒有對應的官方數字（官方只公布機構補助：2026 年起每月最高 1.5 萬）。遊戲的看護取中間值 ${LTC.helper} 萬；機構取上限 ${LTC.inst} 萬，因為長照需求會增加、照護人力不足，機構預算抓高一點。</p>
   <p><b>上調假設（作者自訂，不是官方數字）：</b>需要照顧的人變多、照護人力變少，照護成本每年比一般物價多漲 ${LTC.up*100}%，距離照顧的年數越遠倍率越高：20 年後約 ${careMul(20).toFixed(2)} 倍、40 年後約 ${careMul(40).toFixed(2)} 倍。父母的照顧費用依手足人數分攤；自己的照顧費用自己出。</p>
@@ -537,7 +538,7 @@ function riskMap(S,now){
  [Math.max(a0,75),0,'高齡照顧期',[
   [care<50||finLow?3:2,'失能和長照費用','衛福部推估 115 年全國約 91 萬到 92 萬人需要長照，人數還會增加；看護和機構費用不低。','預留長照費用，提早看好可以去的照顧機構。'],
   [single&&!S.kid?3:single?2:1,'醫療決定沒人幫忙',single?'住院、手術同意和醫療決定可能找不到人幫你。':'配偶可能先離開，孩子也可能不在身邊。','趁健康時辦意定監護和預立醫療決定。'],
-  [single?(S.sex?3:2):1,'獨居跌倒沒人發現',single?'獨居時跌倒或急病，可能很久才被發現。衛福部推估，獨居或只和配偶同住的長者約 70 萬人，這不是少數人的事。':'晚年仍可能有一段時間獨居。','家裡裝扶手和防滑設施，申請緊急救援通報服務。'],
+  [single?(S.sex?3:2):1,'獨居跌倒沒人發現',single?'獨居時跌倒或急病，可能很久才被發現。政府 2026 到 2027 年要把獨居長者的關懷服務從 7 萬人擴大到 35 萬人，這不是少數人的事。':'晚年仍可能有一段時間獨居。','家裡裝扶手和防滑設施，申請緊急救援通報服務。'],
   [2,'失智與財產管理','失智後財產容易被騙或被凍結，家人也難處理。','趁清醒時辦意定監護或安養信託。']]]
  ].filter(b=>!b[1]||b[0]<b[1]);
  const lab=['低','中','高'];
@@ -1073,6 +1074,7 @@ function pick(i){
  <div class="dl">${d(S.cash-b.cash,'資產',1)}${d(S.h-b.h,'健康')}${d(S.j-b.j,'幸福')}</div>
  <div class="dt">${RR?RR.deltaHTML(r0,RR.assess(S)):''}</div>
  <button class="btn" id="nx">${idx+1<list.length?'下一個路口':'看結果'}</button></div>`;
+ {const t=v=>{const x=Math.round(v);return x?(x>0?'+':'')+x:'不變'};$('#live').textContent=`你選了「${o.t}」。${S.note?S.note.replace(/。$/,'')+'。':''}接下來約 ${Math.round(Y)} 年：資產 ${(S.cash-b.cash)?(S.cash>b.cash?'增加 ':'減少 ')+fmt(Math.abs(S.cash-b.cash)):'不變'}，健康 ${t(S.h-b.h)}，幸福 ${t(S.j-b.j)}。`}
  $('#nx').onclick=()=>{idx++;stage()};
  window.scrollTo(0,0);
 }
@@ -1324,7 +1326,7 @@ function result(){
  if(S.ill)bad.push('你有重大疾病的經歷：保單別隨意解約，退休預算多留一筆醫療費，定期回診追蹤。');
  if(S.love==3&&!S.mar&&!S.wid)bad.push('離過婚、現在單身：記得更新保單受益人和遺囑，老後照顧也要自己先安排。');
  if(care>=60)good.push(S.mar?'老後有伴侶和家人支援，加上照顧安排，生病或意外時有人幫忙。':(S.wid?'配偶已過世，但你有':'雖然單身，但你有')+'朋友圈、手足或照顧安排，老後的風險控制得不錯。');
- else bad.push(S.mar?'結婚不等於老後一定有人照顧：配偶可能先走、孩子可能在外地，還是要預留照顧費用、了解長照資源。2025 年總生育率只有 0.695，'+eldLine(S,END):(S.sib?'':S.wid?'你是獨生，配偶也已過世，':'你是獨生又單身，')+'衛福部推估，獨居或只和配偶同住的長者約 70 萬人，'+(S.wid?'配偶過世後':'單身')+'老後最大的風險是生病、跌倒或做醫療決定時身邊沒人：提早辦意定監護和預立醫療決定，經營可以互相照應的朋友，並預留看護或安養費用。'+eldLine(S,END));
+ else bad.push(S.mar?'結婚不等於老後一定有人照顧：配偶可能先走、孩子可能在外地，還是要預留照顧費用、了解長照資源。2025 年總生育率只有 0.695，'+eldLine(S,END):(S.sib?'':S.wid?'你是獨生，配偶也已過世，':'你是獨生又單身，')+'政府 2026 到 2027 年要把獨居長者的關懷服務從 7 萬人擴大到 35 萬人，'+(S.wid?'配偶過世後':'單身')+'老後最大的風險是生病、跌倒或做醫療決定時身邊沒人：提早辦意定監護和預立醫療決定，經營可以互相照應的朋友，並預留看護或安養費用。'+eldLine(S,END));
  if(!S.mar&&S.sex)bad.push('女性平均壽命 84.75 歲，比男性多約 7 年，獨居的時間可能更久，看護和安養費用要多估幾年。');
  S.cb=S.cb||0;
  let rrEnd='',planEnd='';
