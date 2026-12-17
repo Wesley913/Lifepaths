@@ -209,7 +209,7 @@ html.simple .dt:not(.all .dt),html:not(.simple) .sm,.all .sm{display:none!import
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.70 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.71 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -819,6 +819,16 @@ function seedRng(sd){let a=sd>>>0;rnd=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>
 const FIELDS=['#age','#inc','#ast','#mar','#kid','#sib','#inh','#hp','#sex','#ht','#wt'];
 const LS_START='lrk-start';
 
+/* 快速開局：幾個常見的起點，選了只是幫忙填表，之後還能改 */
+const PRESETS=[
+ {n:'新鮮人',v:{'#age':23,'#inc':3.2,'#ast':10,'#mar':0,'#kid':0,'#sib':1,'#inh':0,'#hp':0,'#rr-jobT':0,'#rr-insT':0,'#rr-live':3}},
+ {n:'雙薪家庭',v:{'#age':36,'#inc':5,'#ast':300,'#mar':1,'#kid':1,'#sib':1,'#inh':0,'#hp':1,'#rr-jobT':0,'#rr-insT':3,'#rr-live':2}},
+ {n:'單身租屋族',v:{'#age':40,'#inc':4.5,'#ast':250,'#mar':0,'#kid':0,'#sib':1,'#inh':1,'#hp':1,'#rr-jobT':0,'#rr-insT':2,'#rr-live':0}},
+ {n:'準退休',v:{'#age':57,'#inc':6,'#ast':1200,'#mar':1,'#kid':1,'#sib':2,'#inh':0,'#hp':1,'#rr-jobT':0,'#rr-insT':3,'#rr-live':1}},
+ {n:'隨機人生',r:1}];
+function presetVals(p){if(!p.r)return p.v;const R=(a,b)=>a+Math.random()*(b-a),age=Math.round(R(22,60)),inc=Math.round(R(2.8,7.5)*2)/2,
+ ast=Math.round((Math.random()<.12?-R(20,300):inc*12*(age-22)*R(.05,.45))/10)*10;
+ return {'#age':age,'#inc':inc,'#ast':ast,'#mar':+(Math.random()<(age<30?.25:.6)),'#kid':+(Math.random()<(age<30?.15:.5)),'#sib':Math.floor(R(0,3)),'#inh':Math.floor(R(0,4)),'#hp':Math.random()<.15?2:Math.floor(R(0,2)),'#sex':Math.floor(R(0,2)),'#rr-jobT':Math.floor(R(0,3)),'#rr-insT':Math.floor(R(0,4)),'#rr-live':Math.floor(R(0,4))}}
 function start(){
  setTimeout(mdUI);
  app.innerHTML=`
@@ -836,6 +846,9 @@ function start(){
  <div class="card"><h3 class="h3">${ic('sliders-horizontal')}顯示方式</h3><div class="acts" role="group" aria-label="顯示方式" style="margin-top:8px"><button class="act" id="md-s">簡單版</button><button class="act" id="md-d">詳細版</button></div><p class="mut" style="margin:8px 0 0">簡單版只留一句好處、代價和建議，詳細版多了統計、數字和建議。兩種的模擬完全一樣，隨時可以回首頁切換。</p></div>
  <div class="card">
   <h2>你的起點</h2>
+  <p class="mut" style="margin:0 0 6px">懶得填？先選一個角色，之後還可以改。</p>
+  <div role="group" aria-label="快速開局" style="margin-bottom:6px">${PRESETS.map((p,i)=>`<button class="chip" data-ps="${i}">${p.n}</button>`).join('')}</div>
+  <p class="mut" id="ps-m" role="status" style="margin:0 0 8px"></p>
   <div class="row">
    <div><label for="age">目前年齡</label><input id="age" type="number" inputmode="numeric" min="18" max="65" value="30"></div>
    <div><label for="inc">月收入（萬）</label><input id="inc" type="number" inputmode="decimal" min="0" step="0.5" value="4"></div>
@@ -869,6 +882,9 @@ function start(){
   <button class="lnk" id="gshare" style="display:block;margin:10px auto 0">分享遊戲</button><p class="mut" id="gshare-m" role="status" style="text-align:center;margin:0"></p>
  </div>`;
  {const u=location.origin+location.pathname,t='人生路口：看清現在的位置，再選下一步。',gm=$('#gshare-m');$('#gshare').onclick=()=>{if(navigator.share)navigator.share({title:'人生路口',text:t,url:u}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(t+' '+u):Promise.reject()).then(()=>gm.textContent='已複製連結',()=>gm.textContent='請手動複製網址列的連結')}}
+ app.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{const P=PRESETS[+b.dataset.ps],v=presetVals(P);
+  app.querySelectorAll('[id^="p-"],[id^="rr-"]').forEach(e=>e.value='');['#ht','#wt'].forEach(k=>{const e=$(k);if(e)e.value=''});
+  Object.keys(v).forEach(k=>{const e=$(k);if(e)e.value=v[k]});$('#ps-m').textContent=`已帶入「${P.n}」：${v['#age']} 歲、月收入 ${v['#inc']} 萬、淨資產 ${fmt(v['#ast'])}。可以再改，準備好就按最下面的按鈕。`});
  $('#go').onclick=()=>{
   /* 年齡和月收入超出範圍時要明講，不偷偷改成別的數字 */
   {const ag=parseFloat($('#age').value),ic0=parseFloat($('#inc').value),er=[];
@@ -885,7 +901,7 @@ function start(){
  let sv=null;try{sv=JSON.parse(localStorage.getItem(LS_START)||'null')}catch(e){}
  if(sv){if(sv['#rr-debt']=='1'&&!sv['#p-dtyp'])sv['#p-dtyp']='3';Object.keys(sv).forEach(k=>{const e=$(k);if(e&&sv[k]!=null)e.value=sv[k]});
   $('#saved').innerHTML='已帶入你上次填的起點。<button class="lnk" id="forget">清除記住的資料</button>';
-  $('#forget').onclick=()=>{try{localStorage.removeItem(LS_START);localStorage.removeItem('lrk-last');localStorage.removeItem(LS_VIS)}catch(e){}VIS={};start()}}
+  $('#forget').onclick=()=>{try{localStorage.removeItem(LS_START);localStorage.removeItem('lrk-last');localStorage.removeItem(LS_VIS);localStorage.removeItem('lrk-best');localStorage.removeItem('lrk-ends')}catch(e){}VIS={};start()}}
 }
 
 /* 用起點資料開一局（m：欄位 → 值），sd：隨機種子 */
@@ -1277,6 +1293,15 @@ function result(){
   const ax=now.ax.map(a=>{const q=prev.ax.find(x=>x[0]==a[0]);return q?`<li>${a[0]} ${q[1]} → ${a[1]}（${sg(a[1]-q[1])}）</li>`:''}).join('');
   cmpH=`<div class="card"><h2>和上一輪比較</h2><p>人生規劃分數 ${prev.score} → <b>${score}</b>（${sg(score-prev.score)}）</p>${prev.set!=now.set?'<p class="mut">上一輪的起點條件不同，比較僅供參考。</p>':''}<ul class="cmp">${ax}</ul>${diff.length?`<p style="margin-top:10px"><b>這一輪改走的路</b></p><ul class="cmp">${diff.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="mut">兩輪的選擇一樣，差異來自隨機的報酬和意外。</p>'}</div>`}
  const G=score>=80?['S','從容自在的人生','錢、健康和家人都顧到了，每一步都走得從容。']:score>=65?['A','穩健前進的人生','大方向穩，只剩幾個小地方值得再補強。']:score>=50?['B','小有缺口的人生','路走得下去，但有幾個缺口要早點補。']:score>=35?['C','風險偏高的人生','風險累積得不少，換個路口也許會不一樣。']:['D','需要重新規劃的人生','這一輪走得辛苦，再選一次，看看哪裡能改。'];
+ /* 最佳紀錄（同一個起點）和收集到的結局等級，只存在這台裝置 */
+ let rec='';try{const B=JSON.parse(localStorage.getItem('lrk-best')||'{}')||{},E=JSON.parse(localStorage.getItem('lrk-ends')||'[]')||[],k=S.set.join(','),ob=B[k];
+  const nb=!ob||score>ob.s;if(nb){B[k]={s:score,g:G[0],t:Date.now()};const ks=Object.keys(B).sort((a,b)=>B[b].t-B[a].t);ks.slice(20).forEach(x=>delete B[x])}
+  if(!E.includes(G[0]))E.push(G[0]);localStorage.setItem('lrk-best',JSON.stringify(B));localStorage.setItem('lrk-ends',JSON.stringify(E));
+  rec=`<p class="mut" style="margin:8px 0 0">${ob?(nb?`同一個起點的新紀錄！上次最佳 ${ob.s} 分`:`同一個起點的最佳紀錄：${ob.s} 分（${ob.g}）`):'這個起點的第一筆紀錄'}・收集到的結局：${['S','A','B','C','D'].map(g=>E.includes(g)?`<b>${g}</b>`:'<span style="opacity:.35">'+g+'</span>').join(' ')}</p>`}catch(e){}
+ /* 人生最重視：把你選的那一項加倍計分，只供參考，不影響主分數 */
+ let priH='';try{const pr=S.vis&&S.vis.pri!==''&&S.vis.pri!=null?+S.vis.pri:-1;if(pr>=0&&RA){const ax={};RA.axes.forEach(a=>ax[a.id]=a.s);const em=[['fin'],['health'],['care'],['joy']][pr],w={...SW};em.forEach(k=>w[k]*=2);
+  const tw=Object.values(w).reduce((a,b)=>a+b,0),ps=Math.round(cl(Object.keys(w).reduce((t,k)=>t+(ax[k]||0)*w[k],0)/tw-pen));
+  priH=`<p class="mut" style="margin:6px 0 0">依你最重視的「${VQ.find(q=>q.id=='pri').o[pr]}」加倍計算：${ps} 分（只供參考，不影響上面的分數）</p>`}}catch(e){}
  const bc=v=>v>=65?'var(--ok)':v>=40?'var(--mid)':'var(--bad)';
  const meter=(n,v,x)=>`<div class="meter"><div><span>${n}</span><b>${Math.round(v)}</b></div><div class="bar"><i style="width:${v}%;background:${bc(v)}"></i></div><p class="mut" style="margin:4px 0 0">${x}</p></div>`;
  const good=[],bad=[];
@@ -1318,7 +1343,7 @@ function result(){
  <div class="card"><h2>你走過的路口</h2><ul class="tl">${S.hist.map(h=>`<li><em>${h.age} 歲</em>${lvDot(h.lv)}<div><b>${h.stage}</b>：${h.t}<br><span class="mut">${LV[h.lv]}</span></div></li>`).join('')}</ul></div>`;
  const TB=[['sparkles','總覽',P1],['target','願景差距',P2],['git-compare','只改一個路口',P3],['map-pin','下一步',P4]].filter(t=>t[2].trim());
  app.innerHTML=`<div id="endw"><div class="card"><p class="mut">${Math.round(S.age)} 歲回顧・從 ${S.age0} 歲出發・${S.ret} 歲退休</p>
- <div class="grade"><div class="g">${G[0]}</div><div><p class="mut dt" style="margin:0">人生規劃分數</p><div class="big dt">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2><p class="sm" style="margin:6px 0 0">${G[2]}</p></div>${pic('stat-score').replace('<img ','<img class="gimg" ').replace(/width="120" height="120"/,'width="84" height="84"')}</div>${scoreNote?`<details class="mut dt" style="margin:8px 2px 0"><summary>總分和等級怎麼算</summary>${scoreNote}</details>`:''}
+ <div class="grade"><div class="g">${G[0]}</div><div><p class="mut dt" style="margin:0">人生規劃分數</p><div class="big dt">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2><p class="sm" style="margin:6px 0 0">${G[2]}</p>${priH}${rec}</div>${pic('stat-score').replace('<img ','<img class="gimg" ').replace(/width="120" height="120"/,'width="84" height="84"')}</div>${scoreNote?`<details class="mut dt" style="margin:8px 2px 0"><summary>總分和等級怎麼算</summary>${scoreNote}</details>`:''}
  <p class="mut dt" style="margin:10px 0 0">最後資產 ${fmt(S.cash)}${S._hv?`（含房屋淨值約 ${fmt(S._hv)}，房價扣掉剩餘房貸）`:''}，財務等級「${finTier(S.cash,need)}」。退休後每年的生活費抓起薪和最高月薪平均的 7 成（約 ${livMo(S).toFixed(1)} 萬／月${rentAll?'，租屋多 3 成':''}），勞退 60 歲、勞保年金 65 歲起補上（合計約 ${penMo.toFixed(2)} 萬／月），不夠的部分已經逐年從存款扣掉；退休後的錢改成保守配置，報酬每年最多 4%。80 歲時要留的錢約 ${fmt(need)}：${HZ(S)>END?`到 ${HZ(S)} 歲的生活缺口，`:''}加上 300 萬醫療和長照準備。財務分依最後資產是這個目標的幾倍分級：不到一半是不足、一半到 1 倍勉強、1 到 2 倍夠用、2 到 4 倍寬裕、4 到 10 倍富裕，10 倍以上才是富足（滿分）。${S.hl&&S.hl.length?`<br><b>房屋帳目</b>：${S.hl.join('；')}。`:rentAll?'<br><b>房屋帳目</b>：全程租屋，沒有買房，所以沒有房屋淨值。':''}${S.visNeed?`你在願景定的目標約 ${fmt(S.visNeed)}，只用來對照，不影響分數，也不影響「只改一個路口」的結果。`:''}</p>
  <div class="dt">${rrEnd}</div>
  </div>
