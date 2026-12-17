@@ -74,7 +74,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:transparent}
 .chip{display:inline-block;max-width:100%;text-align:left;margin:6px 6px 0 0;padding:8px 12px;min-height:40px;border:1px solid var(--ln);border-radius:18px;background:var(--sf2);color:var(--ink);font-size:14px}
 .chip.on{border-color:var(--ac);background:#ffe8c7;font-weight:700}
 .chip:disabled{opacity:.55}
-.kofi{color:inherit;font-size:12px;opacity:.75;text-underline-offset:2px}
+.kofi{color:inherit;font-size:12px;opacity:.75;text-underline-offset:2px;white-space:nowrap}
 .lnk{background:none;border:0;color:#0b78b8;text-decoration:underline;font-size:14px;padding:6px 4px;margin-left:6px;min-height:44px}
 .past{border-top:1px solid var(--ln);padding:10px 0}.past:first-of-type{border-top:0}
 .ft{max-width:560px;margin:0 auto;padding:4px 16px 28px;text-align:center;font-size:13px;color:var(--mut)}
@@ -193,7 +193,7 @@ html.simple .dt:not(.all .dt),html:not(.simple) .sm,.all .sm{display:none!import
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.59 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><a id="ft-kofi" class="kofi" hidden target="_blank" rel="noopener"> · 請作者喝杯咖啡</a><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.60 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -203,7 +203,7 @@ const $=s=>document.querySelector(s);
 const app=$('#app');
 /* 打賞連結（Ko-fi）：只放在結局感謝字下方和頁尾，留空就不顯示 */
 const KOFI='https://ko-fi.com/wesley999942';
-if(KOFI){const k=$('#ft-kofi');k.href=KOFI;k.hidden=false}
+if(KOFI){$('#ft-kofi').href=KOFI;$('#ft-kofi-w').hidden=false}
 const AN=window.AdviceNow,RR=window.RiskResilience,ER=window.EndingRadar;
 if(RR&&RR.CSS)document.head.insertAdjacentHTML('beforeend','<style>'+RR.CSS+'</style>');
 if(ER&&ER.CSS)document.head.insertAdjacentHTML('beforeend','<style>'+ER.CSS+'</style>');
