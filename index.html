@@ -192,7 +192,7 @@ html.simple .dt:not(.all .dt),html:not(.simple) .sm,.all .sm{display:none!import
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.56 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.57 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -364,7 +364,7 @@ function applyPast(S,g,sd){
  if(P.job==2)S.gAdj-=.002;
  if(P.div==1)S.j=cl(S.j-3);
  let dt=P.dtyp,da=P.damt;if(dt==null&&da>0)dt=3;
- if(dt>0){S.dtyp=dt;S.dAmt0=S.dAmt=da>0?da:D_DEF[dt];S.dRate=D_RATE[dt];S.dYrs=D_YRS[dt];S.dInt=0;S.cash-=S.dAmt;if(dt==5)S.j=cl(S.j-2)}
+ if(dt>0){S.dtyp=dt;S.dAmt0=S.dAmt=da>0?da:D_DEF[dt];S.dRate=D_RATE[dt];S.dYrs=D_YRS[dt];S.dInt=0;if(dt==5)S.j=cl(S.j-2)}
  let lt=P.lend,la=P.lamt;if(lt==null&&la>0)lt=1;
  if(lt>0&&la>0){S.lend=lt;S.lAmt=la;let a=(sd^0x9E3779B9)>>>0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;const r=((t^t>>>14)>>>0)/4294967296;
   const ok=[0,.55,.45,.35][lt];S.lRes=r<ok?2:r<ok+.2?1:0;S.lRet=S.lRes==2?la*[0,1,1.15,1.3][lt]:S.lRes==1?la*.5:0}
@@ -400,7 +400,7 @@ function pastCard(S){
   rows.push(`<div class="past"><b>${f.l}：${f.o[v]}</b>${extra?`<p class="mut" style="margin:2px 0 0">${extra}</p>`:''}<div class="two"><div class="pro"><b>優點</b>${t[0]}</div><div class="con"><b>風險</b>${t[1]}</div></div><p class="mut" style="margin:4px 0 0">建議：${t[2]}</p></div>`)};
  if(P.edu!=null)add('edu',P.edu,P.edu!=1?`模擬裡每年收入成長 ${P.edu?'多':'少'} 0.4%。`:'');
  if(S.love!=null){const t=PAST_T.love[S.love];rows.push(`<div class="past"><b>感情經驗：${[P.lcnt!=null?'交往過 '+PAST_O('lcnt')[P.lcnt].replace('沒有交往過','0 次'):'',P.llen!=null&&P.lcnt!==0?'最長 '+PAST_O('llen')[P.llen]:'',P.div==1?'離過婚':''].filter(Boolean).join('，')}</b><div class="two"><div class="pro"><b>優點</b>${t[0]}</div><div class="con"><b>風險</b>${t[1]}</div></div><p class="mut" style="margin:4px 0 0">建議：${t[2]}</p></div>`)}
- if(S.dtyp)add('dtyp',S.dtyp,`約 ${fmt(S.dAmt0)}，已從資產扣除${S.dRate?`，年利率約 ${Math.round(S.dRate*1000)/10}%，約 ${S.dYrs} 年還完`:''}。`);
+ if(S.dtyp)add('dtyp',S.dtyp,`約 ${fmt(S.dAmt0)}，已算在你填的淨資產裡${S.dRate?`，年利率約 ${Math.round(S.dRate*1000)/10}%，約 ${S.dYrs} 年還完`:''}。`);
  else if(P.dtyp===0)rows.push('<div class="past"><b>房貸以外的負債：沒有</b><p class="mut" style="margin:2px 0 0">沒有利息在吃存款，存錢和投資都比較有彈性。</p></div>');
  if(S.lend)add('lend',S.lend,`借出 ${fmt(S.lAmt)}，不算在資產裡。走完第一個路口後會知道收不收得回來。`);
  if(P.job!=null)add('job',P.job,P.job==2?'模擬裡每年收入成長少 0.2%。':'');
@@ -583,11 +583,12 @@ const STAGES=[
  {t:'單身，提早規劃老後',d:'經營朋友圈，辦好意定監護',show:s=>!s.mar,p:'保有單身的自由，又先處理老後最大的風險：有朋友互相照應，醫療決定也有人可以做。',r:'要長期經營人際關係，也要比別人多存一筆看護和安養費用。',tip:'找兩三個可以互相照應的朋友，辦意定監護和預立醫療決定，並預留長照費用。',lv:0,fx:{j:4},f:s=>{s.solo=1;s.fr=1;s.cb=(s.cb||0)+10}}
 ]},
 {k:'home',at:32,max:64,t:'住在哪裡',q:'接下來的居住怎麼安排？',o:[
+ {t:'繼續住現在的房子',d:'不換屋，也不再買',show:s=>s.own&&!s.hp,p:'不用再背新房貸，住得安穩，老後也不必付房租。',r:'房子會變舊，修繕、稅和管理費都要自己出；錢綁在房子裡，急用時不好變現。',tip:'每年留一筆修繕預算，退休前把房子改成老後也好住的樣子。',lv:0,fx:{j:3}},
  {t:'長期租屋',d:'彈性高，不背房貸',x:s=>s.inh==1?'你未來可能繼承房產，老後可以搬回去住，終身房租的壓力會小很多。':'',p:'搬家、換工作很自由，沒有房貸壓力，頭期款可以拿去投資。',r:'房租會漲、房東可能收回，年紀大時較難租到房子。',tip:'退休目標要加上終身房租，並挑選穩定的長租房東或社會住宅。',lv:1,fx:{j:2},f:s=>{s.rent=1}},
- {t:'買房，背 30 年房貸',d:'頭期款加每月房貸',x:s=>s.inh==1?'你未來可能繼承房產，現在買房可能變成兩間房，要想清楚是否需要。':'',p:'有自己的家比較安心，房貸也像強迫儲蓄，老後不用付房租。',r:'頭期款可能掏空預備金，升息會加重壓力，換工作和搬家彈性變低。',tip:'房貸支出最好不超過月收入三分之一，買完仍要留預備金。',lv:1,fx:{j:5},f:s=>{s.own=1;s.hp=HP.big;s.mY=30;s.cash-=s.hp*.2;hBuy(s)}},
+ {t:'買房，背 30 年房貸',show:s=>!s.own,d:'頭期款加每月房貸',x:s=>s.inh==1?'你未來可能繼承房產，現在買房可能變成兩間房，要想清楚是否需要。':'',p:'有自己的家比較安心，房貸也像強迫儲蓄，老後不用付房租。',r:'頭期款可能掏空預備金，升息會加重壓力，換工作和搬家彈性變低。',tip:'房貸支出最好不超過月收入三分之一，買完仍要留預備金。',lv:1,fx:{j:5},f:s=>{s.own=1;s.hp=HP.big;s.mY=30;s.cash-=s.hp*.2;hBuy(s)}},
  {t:'住家裡省房租',d:'和家人同住',p:'每月省下房租，存錢速度快，也能就近照顧家人。',r:'生活空間和隱私少，家庭摩擦可能影響心情。',tip:'把省下的房租固定存起來，並和家人講好分攤家用。',lv:0,fx:{m:20,j:-4},f:s=>{s.rate+=.05}},
  {t:'和朋友合租',d:'分攤房租',p:'房租比自己租便宜，生活不孤單。',r:'室友習慣不合、有人先搬走時房租要重新分攤。',tip:'合約和分攤規則一開始就寫清楚。',lv:0,fx:{m:8,j:2},f:s=>{s.rent=1;s.rate+=.02}},
- {t:'買小坪數或中古屋',d:'房貸壓力小一點',p:'有自己的房子，總價低、房貸輕，老後不用擔心被房東收回。',r:'屋況和管理要花心思，老公寓沒有電梯，年紀大時上下樓不方便。',tip:'挑有電梯或低樓層的物件，房貸支出不超過月收入三分之一。',lv:0,fx:{j:4},f:s=>{s.own=1;s.hp=HP.small;s.mY=30;s.cash-=s.hp*.2;hBuy(s)}},
+ {t:'買小坪數或中古屋',show:s=>!s.own,d:'房貸壓力小一點',p:'有自己的房子，總價低、房貸輕，老後不用擔心被房東收回。',r:'屋況和管理要花心思，老公寓沒有電梯，年紀大時上下樓不方便。',tip:'挑有電梯或低樓層的物件，房貸支出不超過月收入三分之一。',lv:0,fx:{j:4},f:s=>{s.own=1;s.hp=HP.small;s.mY=30;s.cash-=s.hp*.2;hBuy(s)}},
  {t:'申請社會住宅或租金補貼',d:'租金比較便宜也穩定',p:'社宅租金通常低於市價，租約比較穩定，不容易被房東收回。',r:'名額有限要抽籤，地點和房型不一定能選，住滿年限後要搬。',tip:'留意各縣市社宅的申請時程，也可以申請租金補貼。',lv:0,fx:{j:2},f:s=>{s.rent=1;s.rate+=.03}},
  {t:'搬回老家附近',d:'生活成本低，就近照顧父母',p:'房租和生活費比較低，父母有狀況時可以就近照顧。',r:'當地工作機會和薪水可能比較少，生活圈要重新適應。',tip:'先確認當地的工作機會或能不能遠距工作，再決定搬回去。',lv:0,fx:{m:10,j:3},f:s=>{s.rate+=.04;s.inc*=.9;s.care=1}}
 ]},
@@ -741,7 +742,7 @@ function start(){
    <div><label for="inc">月收入（萬）</label><input id="inc" type="number" inputmode="decimal" min="0" step="0.5" value="4"></div>
   </div>
   <div class="row">
-   <div><label for="ast">目前資產（萬）</label><input id="ast" type="number" inputmode="decimal" step="10" value="50"></div>
+   <div><label for="ast">目前淨資產（萬）</label><input id="ast" type="number" inputmode="decimal" step="10" value="50"><span class="mut" style="font-size:13px;line-height:1.4;display:block;margin-top:4px">存款、投資加房子市價，扣掉房貸和其他負債；可以是負數</span></div>
    <div><label for="mar">婚姻</label><select id="mar"><option value="0">單身</option><option value="1">已婚</option></select></div>
   </div>
   <div class="row">
@@ -761,7 +762,7 @@ function start(){
    <div><label for="wt">體重（公斤，可不填）</label><input id="wt" type="number" inputmode="decimal" min="30" max="250" placeholder="例如 65"></div>
   </div>
   ${RR&&RR.EXTRA_FIELDS?`<details style="margin-top:14px"><summary><b>更多現況（可以跳過）</b></summary><p class="mut" style="margin:4px 0 0">填了會讓抗風險能力算得更準。</p><div class="more">${RR.EXTRA_FIELDS.filter(f=>f.id!='debt').map(f=>`<div><label for="rr-${f.id}">${f.label}</label><select id="rr-${f.id}"><option value="">不確定，先跳過</option>${f.opts.map((o,i)=>`<option value="${i}">${o}</option>`).join('')}</select></div>`).join('')}</div></details>`:''}
-  <details style="margin-top:10px"><summary><b>過去經歷（可以跳過）</b></summary><p class="mut" style="margin:4px 0 0">學歷、感情、負債和借出去的錢，都會影響現在的處境和之後的選擇。負債會從上面的資產扣除；借出去的錢不算在資產裡。</p><div class="more">${pastHTML()}</div></details>
+  <details style="margin-top:10px"><summary><b>過去經歷（可以跳過）</b></summary><p class="mut" style="margin:4px 0 0">學歷、感情、負債和借出去的錢，都會影響現在的處境和之後的選擇。負債請先從上面的淨資產扣掉，這裡只用來算利息和還款年限；借出去的錢不算在資產裡。</p><div class="more">${pastHTML()}</div></details>
   <p class="mut" id="saved" style="margin-top:10px"></p>
   <p class="mut" style="margin-top:6px">你輸入的資料只在這個頁面計算，不會送出；會記在這台裝置的瀏覽器裡，下次不用重填。</p>
   <p class="tip" id="verr" role="alert" hidden style="margin-top:10px;background:#ffe3df;color:#8a1f14"></p>
@@ -804,6 +805,7 @@ function newGame(m,sd){
   if(ht>=120&&ht<=220&&wt>=30&&wt<=250){S.bmi=wt/Math.pow(ht/100,2);S.bmiC=S.bmi<18.5?0:S.bmi<24?1:S.bmi<27?2:3;S.h=cl(S.h+[-5,0,-4,-10][S.bmiC])}
   S.extra=RR?RR.EXTRA_FIELDS.map(f=>g('#rr-'+f.id)):[];
   if(RR)RR.applyFields(S,g);
+  if(S.live===1||S.live===2)S.own=1; /* 房子已算在淨資產裡，不另外模擬房貸 */
   /* 健康上限：起點的健康和體重決定好習慣最多能把健康拉到哪裡，也會隨年齡下降 */
   S.hcap0=[95,88,75][hp]-(S.bmiC==3?8:S.bmiC==2||S.bmiC==0?3:0);
   applyPast(S,g,sd);
@@ -899,6 +901,7 @@ function pick(i){
  if(S.h>b.h)S.h=Math.max(b.h,Math.min(S.h,S.hcap0-.35*Math.max(0,S.age-40)));
  {const r1=S.rate;if(list[idx].k=='money')S.lev=0;if(o.f)o.f(S);if(list[idx].k=='money')S.rate+=S.radj||0;else S.radj=(S.radj||0)+S.rate-r1}
  if(list[idx].k=='retage'){retime();Y=list[idx].y}
+ if(list[idx].k=='home'&&S.rent&&S.own&&!S.hp){S.own=0;S.note=(S.note?S.note+' ':'')+'你把原本的房子賣掉改租，房款本來就算在淨資產裡，現在變成可以動用的存款。'}
  /* 擇偶難易度：條件比較辛苦時，找到對象要多花時間和交友開銷 */
  if(list[idx].k=='family'&&!b.mar&&!b.ptn&&(S.mar||S.ptn)){const R=dateR(S);
   if(R&&R.lv==2){S.cash-=S.inc*1.5;S.j=cl(S.j-2);S.note=(S.note?S.note+' ':'')+'以你的條件，找到合適的對象花了比較久，多了一些交友的時間和開銷。'}
