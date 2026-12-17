@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <!-- 圖示：Lucide (https://lucide.dev)，ISC License，Copyright (c) 2026 Lucide Icons and Contributors。Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies. -->
-<script>try{if(localStorage.getItem("lrk-theme")=="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<script>try{if(localStorage.getItem("lrk-theme")=="dark")document.documentElement.dataset.theme="dark"}catch(e){}try{document.documentElement.classList.toggle("simple",localStorage.getItem("lrk-simple")!=="0")}catch(e){document.documentElement.classList.add("simple")}</script>
 <style>
 :root{color-scheme:light;--bg:#fff7e8;--sf:#ffffff;--sf2:#fff1d6;--ln:#f3dcb0;--ink:#2a2118;--mut:#7a6a55;--ac:#ff7a1a;--ok:#1f9d55;--mid:#c98500;--bad:#e0443a;--sky:#38b6ff}
 *{box-sizing:border-box;min-width:0}
@@ -180,6 +180,8 @@ html[data-theme=dark] .c-h{color:#ff8a80}html[data-theme=dark] .c-j{color:#ffc85
 html[data-theme=dark] .er-dot{stroke:var(--sf)}
 html[data-theme=dark] .btn{color:#fff;background:#d95a00}
 html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
+html.simple .dt:not(.all .dt),html:not(.simple) .sm,.all .sm{display:none!important}
+.od.sm{display:block}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -188,7 +190,7 @@ html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.52 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.53 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -200,6 +202,9 @@ const AN=window.AdviceNow,RR=window.RiskResilience,ER=window.EndingRadar;
 if(RR&&RR.CSS)document.head.insertAdjacentHTML('beforeend','<style>'+RR.CSS+'</style>');
 if(ER&&ER.CSS)document.head.insertAdjacentHTML('beforeend','<style>'+ER.CSS+'</style>');
 const cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+/* 簡單版選項卡：取第一個短句，太短（例如「省事」）就多接一句 */
+const short=t=>{const a=(t||'').split(/[，。；：]/).filter(Boolean);return a[0]&&a[0].length<4&&a[1]?a[0]+'，'+a[1]:a[0]||''};
+const one=t=>t?t.match(/^[^。；？]*[。；？]?/)[0].replace(/；$/,'。'):'';
 /* 年輕又有錢：45 歲前，資產至少 800 萬且是年收入 10 倍以上，才會出現提早退休、自有資金創業等分支 */
 const rich=s=>s.age<45&&s.cash>=Math.max(800,s.inc*120);
 const fmt=v=>{const a=Math.abs(v);const t=a>=10000?(a/10000).toFixed(1)+' 億':Math.round(a).toLocaleString('zh-TW')+' 萬';return (v<0?'-':'')+t};
@@ -555,7 +560,7 @@ const STAGES=[
  {t:'交給理專，買基金和投資型保單',d:'省時間，讓專人打理',p:'不用自己研究，有人定期提醒和調整。',r:'手續費和管理費高，推薦的商品不一定最適合你，長期報酬常被費用吃掉。',tip:'買之前問清楚所有費用，並和低成本 ETF 比較。',lv:1,fx:{m:-5},f:s=>{s.rate=.23;s.r=.03;s.vol=.08;s.ef=0;s.ins=1}}
 ]},
 {k:'family',at:30,max:75,need:s=>s.age<=55||!s.mar,t:'家庭安排',q:'家庭這一塊怎麼走？現在不少人覺得結婚生子沒什麼好處，單身也越來越普遍。每條路都有得有失，差別常常到老後才看得出來。',o:[
- {t:'維持單身',d:'專心過自己的生活',show:s=>!s.mar,x:s=>`全國一人戶約占 ${ONE}%（內政部 2025 年），單身是很常見的生活型態。`+(s.sib?'有兄弟姊妹可以互相照應，但他們也有自己的家庭要顧，年紀也會一起變大。':'你是獨生，又維持單身，老後的照顧安排要比別人更早準備。')+(s.sex?'女性平均壽命比較長，獨居的時間可能更久。':'單身男性老後的社交圈常會變小，要刻意經營朋友關係。'),p:'時間和金錢都自己決定，不用承擔另一個家庭的責任和開銷，存錢通常比較快，也不必處理婆媳或姻親關係。',r:'年輕時感覺不到，風險多在老後出現：住院沒人陪、手術同意和醫療決定沒人幫忙、獨居跌倒沒人發現、高齡租屋常被拒，也比較容易成為詐騙目標。',tip:'提早辦意定監護和預立醫療決定，經營可以互相照應的朋友，並預留看護或安養費用。',lv:1,fx:{j:0},f:s=>{s.solo=1}},
+ {t:'維持單身',d:'專心過自己的生活',show:s=>!s.mar,x:s=>`全國一人戶約占 ${ONE}%（內政部 2025 年），單身是很常見的生活型態。`+(s.sib?'有兄弟姊妹可以互相照應，但他們也有自己的家庭要顧，年紀也會一起變大。':'你是獨生，又維持單身，老後的照顧安排要比別人更早準備。')+(s.sex?'女性平均壽命比較長，獨居的時間可能更久。':'單身男性老後的社交圈常會變小，要刻意經營朋友關係。'),p:'時間和金錢都自己決定，不用承擔另一個家庭的責任和開銷，存錢通常比較快，也不必處理婆媳或姻親關係。',r:'風險多在老後出現，年輕時感覺不到：住院沒人陪、手術同意和醫療決定沒人幫忙、獨居跌倒沒人發現、高齡租屋常被拒，也比較容易成為詐騙目標。',tip:'提早辦意定監護和預立醫療決定，經營可以互相照應的朋友，並預留看護或安養費用。',lv:1,fx:{j:0},f:s=>{s.solo=1}},
  {t:'結婚，不生小孩',d:'兩人生活',show:s=>!s.mar,x:s=>(s.age>=45?LATE_MAR:'')+(s.sex?'女性平均壽命 84.75 歲，比男性多約 7 年，就算結婚，晚年也可能獨居一段時間。':''),p:'有伴互相照顧，雙薪分攤生活費，沒有教養支出，退休準備相對寬裕。',r:'價值觀和財務觀念不合會吵架，離婚時財產要重新分配；老後一方先走，另一方仍會獨居。',tip:'婚前就談好家用分攤方式和共同的存錢目標。',lv:0,fx:{j:10},f:s=>{s.mar=1;s.rate+=.04;s.spR=(s.spR||0)+.04}},
  {t:'結婚，先談好婚前財產',d:'有感情，也有界線',show:s=>!s.mar&&rich(s),x:()=>'依民法，婚前財產本來就不列入離婚時的剩餘財產分配，但婚後混在一起用、或婚前財產產生的收益，常常說不清楚。也可以到法院登記「分別財產制」，連婚後各自賺的錢都分開算。',p:'錢的界線一開始就清楚，之後比較不會因為錢吵架，也不怕有人衝著你的錢來。',r:'談錢可能傷感情，對方會覺得不被信任；分別財產制下，收入較少的一方保障比較少。',tip:'婚前財產的帳戶分開、留好紀錄；要不要登記分別財產制，兩個人一起決定。',lv:0,fx:{j:7},f:s=>{s.mar=1;s.pnup=1;s.rate+=.04;s.spR=(s.spR||0)+.04}},
  {t:'結婚並生小孩',d:'組成家庭',show:s=>!s.kid&&s.age<=(s.sex?43:50),x:s=>babyNote(s)+`2025 年總生育率 ${TFR}，平均每位女性一生約生 ${TFR} 個孩子，生不生、什麼時候生都不一定能如願，也不必當成一定要做的事。`+(s.sex?'女性生育後常面臨職涯中斷或薪資下降，育兒和家務也常多落在女性身上，要先和伴侶談好分工。':'育兒和家務需要兩個人一起分擔，不只是負責賺錢。'),p:'家庭的成就感與陪伴，老後比較可能有家人關心、協助處理醫療和財務大事。',r:'教養支出長達 20 年以上，會排擠退休準備；孩子長大可能在外地，不一定能照顧你。',tip:'孩子出生後檢查壽險額度，教育費用和退休金分開存。',lv:1,fx:{j:12,h:-3},f:s=>{s.mar=1;s.kid=1;s.rate+=.04;s.spR=(s.spR||0)+.04;s.kidY=20}},
@@ -692,6 +697,10 @@ function agedOpts(s){
  ]};
 }
 
+function mdUI(){const h=document.documentElement,a=$('#md-s'),b=$('#md-d');if(!a)return;
+ const u=()=>{const sm=h.classList.contains('simple');a.classList.toggle('pri',sm);b.classList.toggle('pri',!sm);a.setAttribute('aria-pressed',sm);b.setAttribute('aria-pressed',!sm)};
+ const set=v=>{h.classList.toggle('simple',v);try{localStorage.setItem('lrk-simple',v?'1':'0')}catch(e){}u()};
+ a.onclick=()=>set(true);b.onclick=()=>set(false);u()}
 let S,list,idx,Y,cur;
 /* 可重現的隨機數：同一個種子會得到同樣的報酬和意外，才能只改一個路口來比較 */
 let rnd=Math.random,SIL=0,SILQ=null,SILR=null;
@@ -700,6 +709,7 @@ const FIELDS=['#age','#inc','#ast','#mar','#kid','#sib','#inh','#hp','#sex','#ht
 const LS_START='lrk-start';
 
 function start(){
+ setTimeout(mdUI);
  app.innerHTML=`
  ${scene('start','signpost',['sparkles','歡迎來到人生路口'],'看清現在的位置，再選下一步')}
  <div class="card"><h3 class="h3">${ic('circle-help')}遊戲簡介</h3>
@@ -711,6 +721,7 @@ function start(){
   <li><span>${ic('trophy')}</span><div><b>4. 看結局</b>：人生規劃分數、願景差距、哪個路口影響最大，還能只改一個選擇重算。</div></li>
  </ul>
  <p class="mut" style="margin:10px 0 0">${ic('hourglass')} 全程大約 10 到 15 分鐘；只想快速走一遍約 5 分鐘。這是簡化的模擬，數字只供參考，不是理財或投資建議。</p></div>
+ <div class="card"><h3 class="h3">${ic('sliders-horizontal')}顯示方式</h3><div class="acts" role="group" aria-label="顯示方式" style="margin-top:8px"><button class="act" id="md-s">簡單版</button><button class="act" id="md-d">詳細版</button></div><p class="mut" style="margin:8px 0 0">簡單版只留一句好處和代價，詳細版多了統計、數字和建議。兩種的模擬完全一樣，隨時可以回首頁切換。</p></div>
  <div class="card">
   <h2>你的起點</h2>
   <div class="row">
@@ -846,17 +857,18 @@ function stage(){
   const ev=EVENTS[key],pre=ev.pre(S);EVK=key;
   const m=pre.abs!=null?pre.abs:(pre.m||0)*S.inc/4;S.cash+=m;S.h=cl(S.h+(pre.h||0));jAdd(S,ev.t,pre.j||0);if(pre.w){S.mar=0;S.wid=1}
   cur={t:ev.t,o:ev.o};
-  intro=`<div class="tip" style="margin:8px 0"><b>${ev.t}</b><br>${pre.x}${ev.why(S)}<div class="dl"><span class="${m>0?'up':'dn'}">資產 ${m>0?'+':''}${fmt(m)}</span>${pre.h?`<span class="dn">健康 ${pre.h}</span>`:''}${pre.j?`<span class="dn">幸福 ${pre.j}</span>`:''}</div></div><p>你會怎麼應對？</p>`;
+  intro=`<div class="tip" style="margin:8px 0"><b>${ev.t}</b><span class="sm">　${one(pre.x)}</span><span class="dt"><br>${pre.x}${ev.why(S)}</span><div class="dl dt"><span class="${m>0?'up':'dn'}">資產 ${m>0?'+':''}${fmt(m)}</span>${pre.h?`<span class="dn">健康 ${pre.h}</span>`:''}${pre.j?`<span class="dn">幸福 ${pre.j}</span>`:''}</div></div><p>你會怎麼應對？</p>`;
  }else if(st.k=='aged'){
   const a=agedOpts(S),e=a.e;if(e.w){S.mar=0;S.wid=1}S.cash+=e.m||0;S.h=cl(S.h+(e.h||0));jAdd(S,e.t,e.j||0);
   cur={t:st.t,o:a.o};
-  intro=`<div class="tip" style="margin:8px 0"><b>${e.t}</b><br>${e.x}<div class="dl">${e.m?`<span class="${e.m>0?'up':'dn'}">資產 ${e.m>0?'+':''}${fmt(e.m)}</span>`:''}${e.h?`<span class="dn">健康 ${e.h}</span>`:''}${e.j?`<span class="dn">幸福 ${e.j}</span>`:''}</div></div><div class="ctx">${eldLine(S,END)}</div><p>接下來的日子，你打算怎麼安排？</p>`;
+  intro=`<div class="tip" style="margin:8px 0"><b>${e.t}</b><span class="sm">　${one(e.x)}</span><span class="dt"><br>${e.x}</span><div class="dl dt">${e.m?`<span class="${e.m>0?'up':'dn'}">資產 ${e.m>0?'+':''}${fmt(e.m)}</span>`:''}${e.h?`<span class="dn">健康 ${e.h}</span>`:''}${e.j?`<span class="dn">幸福 ${e.j}</span>`:''}</div></div><div class="ctx dt">${eldLine(S,END)}</div><p>接下來的日子，你打算怎麼安排？</p>`;
  }else if(st.k=='retage'){const ro=retOpts(S);cur={t:st.t,o:ro.o};intro=`<p>${ro.q}</p><div class="ctx">勞保局統計，114 年底領勞保老年年金的人，平均從 61.51 歲開始請領（男性 61.69 歲、女性 61.35 歲）。115 年起要 65 歲才能全額請領，比過去的平均晚了 3 年多。</div>`+visHint(S,'retage')}
  else if(st.k=='inherit'){const io=inhOpts(S);cur={t:st.t,o:io.o};intro=`<p>${io.q}</p>`}
  else{cur={t:st.t,o:st.o.filter(o=>!o.show||o.show(S))};intro=`<p>${typeof st.q=='function'?st.q(S):st.q}</p>`+(st.k=='money'?'<div class="ctx">主計總處 113 年國富統計：全國家庭的淨資產裡，房地產約占 3 成，保險和退休準備約 2 成 2，股票、基金等有價證券約 2 成，存款約 2 成 5。</div>':st.k=='home'?'<div class="ctx">主計總處 113 年調查，擁有自有住宅的家庭約占 84.4%。買房、租屋或住家裡各有代價，重點是住的花費不要壓垮存錢和退休準備。</div>':'')+(st.k=='family'?`<div class="ctx"><b>${Math.round(S.age)} 歲的考量</b>　${famHint(S)}</div>${S.mar?'':'<div class="two"><div class="pro"><b>結婚是對未來的投資</b>先投入錢、時間，有時還要調整工作；回報是兩份收入一起扛風險、老後有人照應，孩子也可能是支援。</div><div class="con"><b>這筆投資的風險</b>離婚時財產要分、伴侶可能生病需要你照顧、孩子不一定在身邊。單身不做這筆投資，就要用存款、朋友圈和照顧安排來替代。</div></div>'}`:'')+pastHint(S,st.k)+visHint(S,st.k)}
  if(SIL){const q=SILQ[idx]||{},k=cur.o.findIndex(o=>o.t==q.t);return pick(k>=0?k:Math.min(q.i||0,cur.o.length-1))}
  let bub='',rest=intro;{const m1=rest.match(/^<p>([\s\S]*?)<\/p>/);if(m1){bub=m1[1];rest=rest.slice(m1[0].length)}else{const m2=rest.match(/<p>([^<]*)<\/p>$/);if(m2){bub=m2[1];rest=rest.slice(0,-m2[0].length)}}}
- app.innerHTML=scene(st.k,st.k=='event'?'zap':STI[st.k]||'signpost',phase(S.age),bub,cur.t,'',st.k=='event'?(EIMG[EVK]||''):undefined).replace('class="scene"','class="scene q"')+hud()+(rest.trim()?`<div class="card">${rest}</div>`:'')+`<p class="sec">${ic('signpost')}你會怎麼選？</p><div class="og">${cur.o.map((o,i)=>{const x=o.x&&o.x(S);return `<button class="opt" data-i="${i}"><span class="oh">${(m=>m?`<span class="oi pic">${pic(m,'oi',1)}</span>`:`<span class="oi"${oiS(st.k)}>${ic(optIcon(o.t,st.k))}</span>`)(optImg(o.t))}<b>${o.t}</b></span><span class="od">${o.d}</span>${x?`<span class="xs">・${x}</span>`:''}</button>`}).join('')}</div>${diary()}`;
+ if(bub&&one(bub)!==bub)bub=`<span class="dt">${bub}</span><span class="sm">${one(bub)}</span>`;
+ app.innerHTML=scene(st.k,st.k=='event'?'zap':STI[st.k]||'signpost',phase(S.age),bub,cur.t,'',st.k=='event'?(EIMG[EVK]||''):undefined).replace('class="scene"','class="scene q"')+hud()+(rest.trim()?`<div class="card${st.k=='event'||st.k=='aged'?'':' dt'}">${rest}</div>`:'')+`<p class="sec">${ic('signpost')}你會怎麼選？</p><div class="og">${cur.o.map((o,i)=>{const x=o.x&&o.x(S);return `<button class="opt" data-i="${i}"><span class="oh">${(m=>m?`<span class="oi pic">${pic(m,'oi',1)}</span>`:`<span class="oi"${oiS(st.k)}>${ic(optIcon(o.t,st.k))}</span>`)(optImg(o.t))}<b>${o.t}</b></span><span class="od dt">${o.d}</span>${x?`<span class="xs dt">・${x}</span>`:''}${o.p?`<span class="od sm">好處：${short(o.p)}<br>代價：${short(o.r)}</span>`:''}</button>`}).join('')}</div>${diary()}`;
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
  window.scrollTo(0,0);
  preloadNext();
@@ -904,12 +916,12 @@ function pick(i){
  app.innerHTML=hud()+`<div class="card"><div class="ph">${(m=>m?`<span class="oi pic">${pic(m,'oi')}</span>`:`<span class="oi"${oiS(list[idx].k)}>${ic(optIcon(o.t,list[idx].k))}</span>`)(optImg(o.t))}<div><p class="mut" style="margin:0">${cur.t}・你選了</p><h2 style="margin:0">${o.t}</h2></div></div>
  <span class="tag lv${o.lv}">${LV[o.lv]}</span>
  ${S.note?`<p><b>${S.note}</b></p>`:''}
- ${xc?`<div class="ctx"><b>你的情況</b>　${xc}</div>`:''}
- <div class="two"><div class="pro"><b>${ic('circle-check')}優點</b>${o.p}</div><div class="con"><b>${ic('triangle-alert')}風險</b>${o.r}</div></div>
- <div class="tip"><b>${ic('sparkles')}建議</b>　${o.tip}</div>
+ ${xc?`<div class="ctx dt"><b>你的情況</b>　${xc}</div>`:''}
+ <div class="two dt"><div class="pro"><b>${ic('circle-check')}優點</b>${o.p}</div><div class="con"><b>${ic('triangle-alert')}風險</b>${o.r}</div></div>
+ <div class="tip dt"><b>${ic('sparkles')}建議</b>　${o.tip}</div>
  <p class="mut" style="margin:12px 0 0">接下來約 ${Math.round(Y)} 年的變化</p>
  <div class="dl">${d(S.cash-b.cash,'資產',1)}${d(S.h-b.h,'健康')}${d(S.j-b.j,'幸福')}</div>
- ${RR?RR.deltaHTML(r0,RR.assess(S)):''}
+ <div class="dt">${RR?RR.deltaHTML(r0,RR.assess(S)):''}</div>
  <button class="btn" id="nx">${idx+1<list.length?'下一個路口':'看結果'}</button></div>`;
  $('#nx').onclick=()=>{idx++;stage()};
  window.scrollTo(0,0);
@@ -1168,19 +1180,21 @@ function result(){
  ${planEnd}
  <div class="card"><h2>你走過的路口</h2><ul class="tl">${S.hist.map(h=>`<li><em>${h.age} 歲</em><i class="dot" style="background:${LVC[h.lv]}"></i><div><b>${h.stage}</b>：${h.t}<br><span class="mut">${LV[h.lv]}</span></div></li>`).join('')}</ul></div>`;
  const TB=[['sparkles','總覽',P1],['target','願景差距',P2],['git-compare','只改一個路口',P3],['map-pin','下一步',P4]].filter(t=>t[2].trim());
- app.innerHTML=`<div class="card"><p class="mut">${Math.round(S.age)} 歲回顧・從 ${S.age0} 歲出發・${S.ret} 歲退休</p>
- <div class="grade"><div class="g">${G[0]}</div><div><p class="mut" style="margin:0">人生規劃分數</p><div class="big">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2></div>${pic('stat-score').replace('<img ','<img class="gimg" ').replace(/width="120" height="120"/,'width="84" height="84"')}</div>${scoreNote?`<details class="mut" style="margin:8px 2px 0"><summary>總分和等級怎麼算</summary>${scoreNote}</details>`:''}
- <p class="mut" style="margin:10px 0 0">最後資產 ${fmt(S.cash)}${S._hv?`（含房屋淨值約 ${fmt(S._hv)}，房價扣掉剩餘房貸）`:''}，退休後的生活費先用勞保老年年金（平均月領約 19,312 元，65 歲起）加新制勞退（平均月領約 6,332 元，60 歲起），合計約 ${penMo.toFixed(2)} 萬當地板，不夠的缺口才靠個人資產：目標約 ${fmt(need)}${`（月收入 7 成 × ${HZ(S)-S.ret} 年，準備到 ${HZ(S)} 歲，扣掉勞保勞退${rentAll?'，加上房租':S.home2?'，住繼承房不計房租':''}）`}。${S.hl&&S.hl.length?`<br><b>房屋帳目</b>：${S.hl.join('；')}。`:rentAll?'<br><b>房屋帳目</b>：全程租屋，沒有買房，所以沒有房屋淨值。':''}${S.visNeed?`你在願景定的目標約 ${fmt(S.visNeed)}，只用來對照，不影響分數，也不影響「只改一個路口」的結果。`:''}</p>
- ${rrEnd}
+ app.innerHTML=`<div id="endw"><div class="card"><p class="mut">${Math.round(S.age)} 歲回顧・從 ${S.age0} 歲出發・${S.ret} 歲退休</p>
+ <div class="grade"><div class="g">${G[0]}</div><div><p class="mut dt" style="margin:0">人生規劃分數</p><div class="big dt">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2><p class="sm" style="margin:6px 0 0">${G[2]}</p></div>${pic('stat-score').replace('<img ','<img class="gimg" ').replace(/width="120" height="120"/,'width="84" height="84"')}</div>${scoreNote?`<details class="mut dt" style="margin:8px 2px 0"><summary>總分和等級怎麼算</summary>${scoreNote}</details>`:''}
+ <p class="mut dt" style="margin:10px 0 0">最後資產 ${fmt(S.cash)}${S._hv?`（含房屋淨值約 ${fmt(S._hv)}，房價扣掉剩餘房貸）`:''}，退休後的生活費先用勞保老年年金（平均月領約 19,312 元，65 歲起）加新制勞退（平均月領約 6,332 元，60 歲起），合計約 ${penMo.toFixed(2)} 萬當地板，不夠的缺口才靠個人資產：目標約 ${fmt(need)}${`（月收入 7 成 × ${HZ(S)-S.ret} 年，準備到 ${HZ(S)} 歲，扣掉勞保勞退${rentAll?'，加上房租':S.home2?'，住繼承房不計房租':''}）`}。${S.hl&&S.hl.length?`<br><b>房屋帳目</b>：${S.hl.join('；')}。`:rentAll?'<br><b>房屋帳目</b>：全程租屋，沒有買房，所以沒有房屋淨值。':''}${S.visNeed?`你在願景定的目標約 ${fmt(S.visNeed)}，只用來對照，不影響分數，也不影響「只改一個路口」的結果。`:''}</p>
+ <div class="dt">${rrEnd}</div>
  </div>
- <div class="tabs" role="tablist" style="--n:${TB.length}">${TB.map((t,i)=>`<button class="tab${i?'':' on'}" role="tab" aria-selected="${!i}" data-t="${i}">${ic(t[0])}${t[1]}</button>`).join('')}</div>
- ${TB.map((t,i)=>`<div class="tp${i?' hide':''}" role="tabpanel" data-p="${i}">${t[2]}</div>`).join('')}
+ <button class="act sm" id="more" style="width:100%;margin-bottom:12px">${ic('scroll-text')}看詳細：分數、資產和每個路口的分析</button>
+ <div class="tabs dt" role="tablist" style="--n:${TB.length}">${TB.map((t,i)=>`<button class="tab${i?'':' on'}" role="tab" aria-selected="${!i}" data-t="${i}">${ic(t[0])}${t[1]}</button>`).join('')}</div>
+ <div class="dt">${TB.map((t,i)=>`<div class="tp${i?' hide':''}" role="tabpanel" data-p="${i}">${t[2]}</div>`).join('')}</div>
  <p class="mut">這是簡化的模擬，報酬和意外有隨機成分，數字僅供參考，不是理財建議。</p>
  <p class="mut" style="text-align:center;margin:14px 0 0">謝謝你來玩我的遊戲。願你看清現在的位置，選好下一步。</p>
  <div class="acts"><button class="act pri" id="shr">${ic('flag')}分享結局</button><button class="act" id="shr-sv">${ic('scroll-text')}存圖卡</button></div>
  <p class="mut" id="shr-m" role="status" style="margin:6px 0 0;text-align:center"></p>
  <div id="shrp" class="card hide" style="margin-top:10px"><label for="shrt" class="mut">分享文字（可自行修改）</label><textarea id="shrt" rows="3" maxlength="140" style="width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:inherit;font:inherit"></textarea><img id="shr-img" alt="結局圖卡預覽" style="width:100%;max-width:300px;display:block;margin:6px auto;border-radius:12px;border:1px solid var(--ln)"><button class="act" id="shr-img-sv" style="width:100%;min-height:48px;margin-bottom:10px">存成圖片</button><div class="acts"><button class="act pri" id="shr-go">送出</button><button class="act" id="shr-cp">複製文字</button></div></div>
- <div class="acts"><button class="act" id="again">${ic('rotate-ccw')}再玩一次</button><button class="act" id="home">${ic('sliders-horizontal')}調整起點</button></div>`;
+ <div class="acts"><button class="act" id="again">${ic('rotate-ccw')}再玩一次</button><button class="act" id="home">${ic('sliders-horizontal')}調整起點</button></div></div>`;
+ $('#more').onclick=()=>$('#endw').classList.add('all');
  app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{app.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});app.querySelectorAll('.tp').forEach(p=>p.classList.toggle('hide',p.dataset.p!==b.dataset.t))});
  $('#again').onclick=()=>{const v=S.vis;newGame(S.map,Math.floor(Math.random()*2**31));if(v){S.vis=v;visCheck(S,v)}idx=0;seedRng(S.seed);stage()};
  $('#home').onclick=start;
