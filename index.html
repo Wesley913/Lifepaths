@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffe3a6">
 <title>人生路口｜看清現在的位置，再選下一步</title>
+<meta name="description" content="人生選擇小遊戲：填入年齡、收入、資產和家庭狀況，一路選職涯、理財、家庭、居住、健康和退休，每一步都看到好處、風險和建議，最後得到人生規劃分數。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="人生路口">
+<meta property="og:title" content="人生路口｜看清現在的位置，再選下一步">
+<meta property="og:description" content="填入你現在的年齡、收入和家庭狀況，一路選職涯、理財、家庭、居住、健康和退休，最後看見自己的人生分數。10 到 15 分鐘。">
+<meta property="og:url" content="https://wesley913.github.io/Lifepaths/">
+<meta property="og:image" content="https://wesley913.github.io/Lifepaths/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="人生路口：看清現在的位置，再選下一步">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="claude:search" content="人生路口：一個手機直式的人生選擇小遊戲。先看清目前的優勢、風險與抗風險能力，再一路做職涯、理財、保險、居住、健康、家庭與退休選擇，每一步都列出優點與風險。最後依資產、健康、幸福與老後照顧給出評分、兩面分析與建議。明亮的暖色風格，類似人生模擬或理財規劃測驗。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -195,7 +209,7 @@ html.simple .dt:not(.all .dt),html:not(.simple) .sm,.all .sm{display:none!import
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.68 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.69 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -764,14 +778,15 @@ function start(){
  ${scene('start','signpost',['sparkles','歡迎來到人生路口'],'看清現在的位置，再選下一步')}
  <div class="card"><h3 class="h3">${ic('circle-help')}遊戲簡介</h3>
  <p>用你現在的年齡、收入、資產和家庭狀況出發，一路走到老年。每個路口都有幾種人生選擇，選完會看到好處、風險和建議。</p>
+ <details><summary><b>看玩法：四個步驟</b></summary>
  <ul class="intro">
   <li><span>${ic('map-pin')}</span><div><b>1. 填起點</b>：看你目前的優勢、要留意的風險和抗風險能力。</div></li>
   <li><span>${ic('target')}</span><div><b>2. 定願景</b>：想幾歲退休、要不要成家、住哪裡，先檢查做不做得到，也可以跳過。</div></li>
   <li><span>${ic('signpost')}</span><div><b>3. 走路口</b>：依年齡走過 5 到 10 個路口（越年輕路口越多），工作、理財、家庭、居住、退休和高齡生活，中途會遇到意外。</div></li>
   <li><span>${ic('trophy')}</span><div><b>4. 看結局</b>：人生規劃分數、願景差距、哪個路口影響最大，還能只改一個選擇重算。</div></li>
  </ul>
- <p class="mut" style="margin:10px 0 0">${ic('hourglass')} 全程大約 10 到 15 分鐘；只想快速走一遍約 5 分鐘。這是簡化的模擬，數字只供參考，不是理財或投資建議。</p></div>
- <div class="card"><h3 class="h3">${ic('sliders-horizontal')}顯示方式</h3><div class="acts" role="group" aria-label="顯示方式" style="margin-top:8px"><button class="act" id="md-s">簡單版</button><button class="act" id="md-d">詳細版</button></div><p class="mut" style="margin:8px 0 0">簡單版只留一句好處和代價，詳細版多了統計、數字和建議。兩種的模擬完全一樣，隨時可以回首頁切換。</p></div>
+ <p class="mut" style="margin:10px 0 0">${ic('hourglass')} 全程大約 10 到 15 分鐘；只想快速走一遍約 5 分鐘。這是簡化的模擬，數字只供參考，不是理財或投資建議。</p></details></div>
+ <div class="card"><h3 class="h3">${ic('sliders-horizontal')}顯示方式</h3><div class="acts" role="group" aria-label="顯示方式" style="margin-top:8px"><button class="act" id="md-s">簡單版</button><button class="act" id="md-d">詳細版</button></div><p class="mut" style="margin:8px 0 0">簡單版只留一句好處、代價和建議，詳細版多了統計、數字和建議。兩種的模擬完全一樣，隨時可以回首頁切換。</p></div>
  <div class="card">
   <h2>你的起點</h2>
   <div class="row">
@@ -989,7 +1004,7 @@ function pick(i){
  ${xc?`<div class="ctx dt"><b>你的情況</b>　${xc}</div>`:''}
  <div class="two dt"><div class="pro"><b>${ic('circle-check')}優點</b>${o.p}</div><div class="con"><b>${ic('triangle-alert')}風險</b>${o.r}</div></div>
  ${HZN[o.t]?`<div class="ctx dt"><b>就算選得好，也要留意</b>　${HZN[o.t]}</div>`:''}
- <div class="tip dt"><b>${ic('sparkles')}建議</b>　${o.tip}</div>
+ <div class="tip"><b>${ic('sparkles')}建議</b>　${o.tip}</div>
  <p class="mut" style="margin:12px 0 0">接下來約 ${Math.round(Y)} 年的變化</p>
  <div class="dl">${d(S.cash-b.cash,'資產',1)}${d(S.h-b.h,'健康')}${d(S.j-b.j,'幸福')}</div>
  <div class="dt">${RR?RR.deltaHTML(r0,RR.assess(S)):''}</div>
