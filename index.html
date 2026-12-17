@@ -195,7 +195,7 @@ html.simple .dt:not(.all .dt),html:not(.simple) .sm,.all .sm{display:none!import
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.62 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.63 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -206,6 +206,9 @@ const app=$('#app');
 /* 打賞連結（Ko-fi）：只放在結局感謝字下方和頁尾，留空就不顯示 */
 const KOFI='https://ko-fi.com/wesley999942';
 if(KOFI){$('#ft-kofi').href=KOFI;$('#ft-kofi-w').hidden=false}
+/* 不是在官方網址（或本機開發）執行時，頂端提示原版位置 */
+const HOME='https://wesley913.github.io/Lifepaths/';
+if(location.protocol!='file:'&&!/^(wesley913\.github\.io|localhost|127\.0\.0\.1)$/i.test(location.hostname)){const d=document.createElement('div');d.setAttribute('role','alert');d.style.cssText='background:#e0443a;color:#fff;text-align:center;padding:10px 12px;font-size:14px;line-height:1.5;padding-top:max(10px,env(safe-area-inset-top))';d.innerHTML=`這是未經授權的轉載版本。原版「人生路口」在 <a href="${HOME}" style="color:#fff;font-weight:700">${HOME.replace('https://','')}</a>`;document.body.prepend(d)}
 const AN=window.AdviceNow,RR=window.RiskResilience,ER=window.EndingRadar;
 if(RR&&RR.CSS)document.head.insertAdjacentHTML('beforeend','<style>'+RR.CSS+'</style>');
 if(ER&&ER.CSS)document.head.insertAdjacentHTML('beforeend','<style>'+ER.CSS+'</style>');
