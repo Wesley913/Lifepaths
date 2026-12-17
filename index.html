@@ -195,7 +195,7 @@ html.simple .dt:not(.all .dt),html:not(.simple) .sm,.all .sm{display:none!import
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.64 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.65 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -1030,7 +1030,7 @@ function visCheck(S,V){
  if(V.pri!=null&&V.pri!==''){const p=+V.pri;let lv=0,why='',fix='';
   if(p==1){lv=S.chr||S.bmiC>=2||S.ill==2?1:0;why=lv?'慢性病、體重或舊病會讓健康下降得比較快，長壽要從現在開始照顧。':'健康底子還可以，維持運動和規律作息就好。';fix=lv?'每週運動 150 分鐘，固定回診和健檢。':''}
   else if(p==0){lv=S.visSr>.35?1:0;why='財務自由的關鍵是存錢比例和投資報酬，越早開始越輕鬆。';fix=lv?'先把存錢比例拉到 20% 以上，用低成本 ETF 長期投入。':''}
-  else if(p==2){lv=!S.mar&&!S.sib?1:0;why=lv?'你目前單身又沒有手足，人際網要靠自己經營。':'家人和朋友是老後最重要的支援。';fix=lv?'固定參加社團或志工，維持每週和人碰面。':''}
+  else if(p==2){lv=!S.mar&&!S.sib?1:0;why=lv?(S.wid?'配偶已過世，又沒有手足，人際網要靠自己經營。':'你目前單身又沒有手足，人際網要靠自己經營。'):'家人和朋友是老後最重要的支援。';fix=lv?'固定參加社團或志工，維持每週和人碰面。':''}
   else {lv=+V.life===2&&S.visSr>.25?1:0;why=lv?'想享受生活又想退休後常出國，存錢和花錢會互相拉扯。':'享受生活沒問題，記得先存再花。';fix=lv?'旅遊和嗜好設年度預算，開專戶先存再玩。':''}
   it.push({k:'pri',t:'人生重心',v:visTxt(V,'pri'),lv,why,fix})}
  return it.map(x=>({...x,lvT:L[x.lv]}));
@@ -1100,10 +1100,10 @@ function visEnd(S,fin,care){
   rows.push({t:'退休年齡',v:want>=68?'做到做不動':want+' 歲',a:S.ret+' 歲',lv,
    why:d>1?`比願景晚 ${d} 年退休。好處是多存幾年錢，代價是少了 ${d} 年自由的時間。`:d<-1?`比願景早 ${-d} 年退休，自由時間多了，但存款要多撐 ${-d} 年。`:'照願景的時間退休。',
    cause:h&&lv?`在「${h.stage}」選了「${h.t}」。`:'',tip:lv?'想照願景退休，退休前 10 年就要把存錢比例拉高，並確認勞退自提。':''})}
- if(V.fam!==''&&+V.fam!==3){const fm=+V.fam,act=S.kid?'結婚生小孩':S.mar?'有伴侶':S.ptn?'有伴侶（同居）':'單身';
-  const hit=fm==0?!S.mar&&!S.ptn:fm==1?(S.mar||S.ptn)&&!(S.kid&&S.kid0==null&&0):S.kid;const h=byStage('家庭安排');
+ if(V.fam!==''&&+V.fam!==3){const fm=+V.fam,act=S.kid?'結婚生小孩':S.mar?'有伴侶':S.ptn?'有伴侶（同居）':S.wid?'結過婚，配偶已過世':'單身';
+  const hit=fm==0?!S.mar&&!S.ptn&&!S.wid:fm==1?(S.mar||S.ptn||S.wid)&&!(S.kid&&S.kid0==null&&0):S.kid;const h=byStage('家庭安排');
   const FR=S._famR;
-  rows.push({t:'家庭',v:visTxt(V,'fam'),a:act,lv:hit?0:2,why:(hit?'家庭的樣子和願景一致。':'家庭的樣子和願景不同。')+(FR?` 這筆投資${FR.line.replace(/<[^>]+>/g,'')}。`:''),cause:!hit&&h?`在「家庭安排」選了「${h.t}」。`:!hit?'這一輪沒有經過家庭的路口。':'',
+  rows.push({t:'家庭',v:visTxt(V,'fam'),a:act,lv:hit?0:2,why:(hit?'家庭的樣子和願景一致。':'家庭的樣子和願景不同。')+(S.wid&&fm!=0?'你照願景結了婚，但配偶先走了，這是無法控制的風險。':'')+(FR?` 這筆投資${FR.line.replace(/<[^>]+>/g,'')}。`:''),cause:!hit&&h?`在「家庭安排」選了「${h.t}」。`:!hit?'這一輪沒有經過家庭的路口。':'',
    tip:hit?'':fm==2?'想生小孩的話，生育有時間限制，越早決定選擇越多。':fm==1?'想有伴侶，先從擴大社交圈開始，不一定要結婚。':'想維持單身，就要提早經營朋友圈和老後照顧安排。'})}
  if(V.home!==''){const hm=+V.home,act=S.home2?'住繼承的房子':S.own?'住自己的房子':S.rent?'租屋':'和家人或老家同住';
   const hit=hm==0?S.rent&&!S.home2&&!S.own:hm==1?S.own:hm==2?S.home2||(!S.rent&&!S.own):S.cash>=24*12*Math.max(5,HZ(S)-S.ret)/12;
@@ -1199,9 +1199,9 @@ function result(){
  if(S.loss===2){if(S.vol>=.08)bad.push('你大賠過，這一輪又選了高波動的投資：先訂好資產配置和停損規則，退休前逐步降低風險。');else good.push('大賠過之後選了比較穩的方式理財，資產沒有再受到大波動。')}
  if(S.loss===0&&S.r<.02)bad.push('錢大多放存款或儲蓄險，長期會被通膨吃掉：可以從小額定期定額 ETF 開始。');
  if(S.ill)bad.push('你有重大疾病的經歷：保單別隨意解約，退休預算多留一筆醫療費，定期回診追蹤。');
- if(S.love==3&&!S.mar)bad.push('離過婚、現在單身：記得更新保單受益人和遺囑，老後照顧也要自己先安排。');
- if(care>=60)good.push(S.mar?'老後有伴侶和家人支援，加上照顧安排，生病或意外時有人幫忙。':'雖然單身，但你有朋友圈、手足或照顧安排，老後的風險控制得不錯。');
- else bad.push(S.mar?'結婚不等於老後一定有人照顧：配偶可能先走、孩子可能在外地，還是要預留照顧費用、了解長照資源。2025 年總生育率只有 0.695，'+eldLine(S,END):(S.sib?'':'你是獨生又單身，')+'衛福部推估，獨居或只和配偶同住的長者約 70 萬人，單身老後最大的風險是生病、跌倒或做醫療決定時身邊沒人：提早辦意定監護和預立醫療決定，經營可以互相照應的朋友，並預留看護或安養費用。'+eldLine(S,END));
+ if(S.love==3&&!S.mar&&!S.wid)bad.push('離過婚、現在單身：記得更新保單受益人和遺囑，老後照顧也要自己先安排。');
+ if(care>=60)good.push(S.mar?'老後有伴侶和家人支援，加上照顧安排，生病或意外時有人幫忙。':(S.wid?'配偶已過世，但你有':'雖然單身，但你有')+'朋友圈、手足或照顧安排，老後的風險控制得不錯。');
+ else bad.push(S.mar?'結婚不等於老後一定有人照顧：配偶可能先走、孩子可能在外地，還是要預留照顧費用、了解長照資源。2025 年總生育率只有 0.695，'+eldLine(S,END):(S.sib?'':S.wid?'你是獨生，配偶也已過世，':'你是獨生又單身，')+'衛福部推估，獨居或只和配偶同住的長者約 70 萬人，'+(S.wid?'配偶過世後':'單身')+'老後最大的風險是生病、跌倒或做醫療決定時身邊沒人：提早辦意定監護和預立醫療決定，經營可以互相照應的朋友，並預留看護或安養費用。'+eldLine(S,END));
  if(!S.mar&&S.sex)bad.push('女性平均壽命 84.75 歲，比男性多約 7 年，獨居的時間可能更久，看護和安養費用要多估幾年。');
  S.cb=S.cb||0;
  let rrEnd='',planEnd='';
