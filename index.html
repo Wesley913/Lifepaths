@@ -2,7 +2,8 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe3a6">
 <title>人生路口｜看清現在的位置，再選下一步</title>
 <meta name="claude:search" content="人生路口：一個手機直式的人生選擇小遊戲。先看清目前的優勢、風險與抗風險能力，再一路做職涯、理財、保險、居住、健康、家庭與退休選擇，每一步都列出優點與風險。最後依資產、健康、幸福與老後照顧給出評分、兩面分析與建議。明亮的暖色風格，類似人生模擬或理財規劃測驗。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,13 +14,14 @@
 :root{color-scheme:light;--bg:#fff7e8;--sf:#ffffff;--sf2:#fff1d6;--ln:#f3dcb0;--ink:#2a2118;--mut:#7a6a55;--ac:#ff7a1a;--ok:#1f9d55;--mid:#c98500;--bad:#e0443a;--sky:#38b6ff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:linear-gradient(180deg,#ffe3a6 0,#fff7e8 260px) no-repeat,var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-main{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+main{max-width:560px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+button,summary,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 h1{font-size:34px;line-height:1.1;margin:8px 0 6px;font-weight:900}
 h2{font-size:24px;line-height:1.2;margin:0 0 6px}
 p{margin:0 0 10px}
 .mut{color:var(--mut);font-size:14px}
 .card{background:var(--sf);border:1px solid var(--ln);box-shadow:0 4px 14px #c9870f1a;border-radius:18px;padding:16px;margin:12px 0}
-.hud{position:sticky;top:0;z-index:5;background:#fff7e8f2;backdrop-filter:blur(6px);padding:10px 0 8px;border-bottom:1px solid var(--ln)}
+.hud{position:sticky;top:env(safe-area-inset-top);z-index:5;background:#fff7e8f2;backdrop-filter:blur(6px);padding:10px 0 8px;border-bottom:1px solid var(--ln)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .st{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px 10px}
 .st b{display:block;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -72,7 +74,7 @@ input:focus,select:focus{outline:2px solid var(--ac);border-color:transparent}
 .chip{display:inline-block;max-width:100%;text-align:left;margin:6px 6px 0 0;padding:8px 12px;min-height:40px;border:1px solid var(--ln);border-radius:18px;background:var(--sf2);color:var(--ink);font-size:14px}
 .chip.on{border-color:var(--ac);background:#ffe8c7;font-weight:700}
 .chip:disabled{opacity:.55}
-.lnk{background:none;border:0;color:#0b78b8;text-decoration:underline;font-size:14px;padding:6px 4px;margin-left:6px}
+.lnk{background:none;border:0;color:#0b78b8;text-decoration:underline;font-size:14px;padding:6px 4px;margin-left:6px;min-height:44px}
 .past{border-top:1px solid var(--ln);padding:10px 0}.past:first-of-type{border-top:0}
 .ft{max-width:560px;margin:0 auto;padding:4px 16px 28px;text-align:center;font-size:13px;color:var(--mut)}
 .wi-r{margin-top:12px;padding:12px;border-radius:12px;background:var(--sf2)}
@@ -92,7 +94,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0;font-size:15px}
 .stats .wide{grid-column:span 2}
 @media (max-width:420px){.stats{gap:6px}.st{padding:6px 7px}.st b{font-size:15px;white-space:normal;word-break:keep-all;line-height:1.3}svg .er-lb{font-size:15px}svg .er-sc{font-size:17px}}
 .more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px}
-details summary{cursor:pointer}
+details summary{cursor:pointer;padding:10px 0}
 .plan3 li{margin:6px 0}
 /* v0.18 版面：明亮卡片、情境區、圖示 */
 .ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
@@ -118,6 +120,7 @@ details summary{cursor:pointer}
 .og .opt .oi{width:56px;height:56px;border-radius:16px}.og .opt .oi .ic{width:26px;height:26px}
 .gimg{width:84px;height:84px;margin-left:auto;flex:none;border-radius:20px;background:#fff6e8;padding:4px}
 @media (max-width:360px){.gimg{display:none}}
+@media (max-width:440px){.scene.q{display:grid;grid-template-columns:96px 1fr;column-gap:12px;align-items:center;text-align:left;padding-top:56px;min-height:0}.scene.q .art,.scene.q .art.pic{grid-row:span 2;margin:0;width:96px;height:96px;padding:6px}.scene.q .art.pic img{width:84px;height:84px}.scene.q h2{margin:0}.scene.q .bubble{margin:6px 0 0;max-width:100%}.scene.q .bubble:before{display:none}.scene.q .d2{display:none}}
 .scene .deco{position:absolute;z-index:0;color:#fff;opacity:.85}
 .scene .deco .ic{width:26px;height:26px}
 .scene .d1{right:22px;top:64px}.scene .d2{left:24px;top:110px}
@@ -185,7 +188,7 @@ html[data-theme=dark] .btn.g{background:var(--sf2);color:var(--ink)}
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.50 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.51 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -674,6 +677,7 @@ function agedOpts(s){
   {t:'裝緊急通報，加入社區關懷',d:'有事時有人知道',p:'跌倒或突發狀況時能很快求救，社區關懷據點也會定期探訪。',r:'只能通報和關心，日常起居還是要靠自己。',tip:'可以問里長或社會局，了解獨居長者關懷與緊急救援服務。',lv:0,fx:{m:-3,h:5},f:x=>{x.cb=15}},
   {t:'搬進老人住宅或安養機構',d:'有人照應的住處',x:s=>'115 年起，中重度失能的機構住民每月補助 15,000 元（每年最高 18 萬元），扣掉補助後每月自付約 1.5 到 2.5 萬。'+careNote(LTC.inst,careYrs(s),s,0),p:'三餐、醫療和生活協助都比較方便，也有同齡的朋友。',r:'費用高，好的機構要排隊，也要離開熟悉的家。',tip:'先參觀、試住，確認收費、醫療支援和退住規定。',lv:1,fx:{j:3,h:3},f:x=>{x.cb=25;x.rent=0;x.inst=1;if(x.own&&x.hp){const v=homeNet(x);x.cash+=v;hLog(x,`搬進老人住宅，賣掉房子，房價扣掉剩餘房貸，約 ${fmt(v)} 回到存款`);x.hp=0;x.mY=0;x.own=0}else hLog(x,'搬進老人住宅，之後不另外付房租');x.cash-=careCost(LTC.inst,careYrs(x),careAhead(x))}},
   {t:'和朋友或手足搭伴互助',d:'共居或住附近互相照應',x:x=>alone?'你沒有經營朋友圈也沒有手足，臨時要找人搭伴並不容易。':'',p:'有伴不孤單，花費比住機構低。',r:'大家同時變老，照顧能力有限；生活習慣和費用分攤要先講好。',tip:'把互助的約定寫下來，包括緊急聯絡、醫療陪伴和費用分擔。',lv:1,fx:{j:8},f:x=>{x.cb=alone?6:20}},
+  {t:'原地退休，留在熟悉的社區',d:'不搬家，靠居家服務和鄰里照應',x:x=>x.own||x.home2?'住自己的房子，不必擔心被要求搬走；無障礙改造可以照自己的需要做。':x.rent?'你是租屋族：房租可能繼續漲，房東也可能不續租，扶手、斜坡這類改造還要先經過房東同意。':'',p:'朋友、市場、診所都在走得到的地方，生活習慣不用重來，心情比較穩定。',r:'要先花一筆錢做無障礙改造（遊戲裡粗估 15 萬）；照顧靠居家服務和鄰居，夜間和臨時狀況沒有機構那麼周全，也比不上家人同住。',tip:'撥 1966 申請長照評估，同時申請居家無障礙改善補助，再和鄰居、里長留好緊急聯絡方式。',lv:1,fx:{m:-10,j:8},f:x=>{x.cb=20;x.cash-=15}},
   {t:'請居家照服員（長照服務）',d:'留在家，專人協助',p:'可以住在熟悉的家，有專業人員協助洗澡、備餐等日常照顧。',r:'長照補助有額度上限，超出要自費，也不是 24 小時都有人。',tip:'撥 1966 長照專線申請評估，看能使用多少補助額度。',lv:0,fx:{m:-20,h:5},f:x=>{x.cb=18}},
   {t:'撐著自己來',d:'不想麻煩別人',p:'不用花錢，也不必依賴別人。',r:'體力和判斷力會慢慢下降，小意外可能變成大問題。',tip:'至少讓一位信任的人知道你的狀況和緊急聯絡方式。',lv:2,fx:{h:-8,j:-6},f:x=>{x.cb=0}}
  ]};
@@ -843,7 +847,7 @@ function stage(){
  else{cur={t:st.t,o:st.o.filter(o=>!o.show||o.show(S))};intro=`<p>${typeof st.q=='function'?st.q(S):st.q}</p>`+(st.k=='money'?'<div class="ctx">主計總處 113 年國富統計：全國家庭的淨資產裡，房地產約占 3 成，保險和退休準備約 2 成 2，股票、基金等有價證券約 2 成，存款約 2 成 5。</div>':st.k=='home'?'<div class="ctx">主計總處 113 年調查，擁有自有住宅的家庭約占 84.4%。買房、租屋或住家裡各有代價，重點是住的花費不要壓垮存錢和退休準備。</div>':'')+(st.k=='family'?`<div class="ctx"><b>${Math.round(S.age)} 歲的考量</b>　${famHint(S)}</div>${S.mar?'':'<div class="two"><div class="pro"><b>結婚是對未來的投資</b>先投入錢、時間，有時還要調整工作；回報是兩份收入一起扛風險、老後有人照應，孩子也可能是支援。</div><div class="con"><b>這筆投資的風險</b>離婚時財產要分、伴侶可能生病需要你照顧、孩子不一定在身邊。單身不做這筆投資，就要用存款、朋友圈和照顧安排來替代。</div></div>'}`:'')+pastHint(S,st.k)+visHint(S,st.k)}
  if(SIL){const q=SILQ[idx]||{},k=cur.o.findIndex(o=>o.t==q.t);return pick(k>=0?k:Math.min(q.i||0,cur.o.length-1))}
  let bub='',rest=intro;{const m1=rest.match(/^<p>([\s\S]*?)<\/p>/);if(m1){bub=m1[1];rest=rest.slice(m1[0].length)}else{const m2=rest.match(/<p>([^<]*)<\/p>$/);if(m2){bub=m2[1];rest=rest.slice(0,-m2[0].length)}}}
- app.innerHTML=scene(st.k,st.k=='event'?'zap':STI[st.k]||'signpost',phase(S.age),bub,cur.t,'',st.k=='event'?(EIMG[EVK]||''):undefined)+hud()+(rest.trim()?`<div class="card">${rest}</div>`:'')+`<p class="sec">${ic('signpost')}你會怎麼選？</p><div class="og">${cur.o.map((o,i)=>{const x=o.x&&o.x(S);return `<button class="opt" data-i="${i}"><span class="oh">${(m=>m?`<span class="oi pic">${pic(m,'oi',1)}</span>`:`<span class="oi"${oiS(st.k)}>${ic(optIcon(o.t,st.k))}</span>`)(optImg(o.t))}<b>${o.t}</b></span><span class="od">${o.d}</span>${x?`<span class="xs">・${x}</span>`:''}</button>`}).join('')}</div>${diary()}`;
+ app.innerHTML=scene(st.k,st.k=='event'?'zap':STI[st.k]||'signpost',phase(S.age),bub,cur.t,'',st.k=='event'?(EIMG[EVK]||''):undefined).replace('class="scene"','class="scene q"')+hud()+(rest.trim()?`<div class="card">${rest}</div>`:'')+`<p class="sec">${ic('signpost')}你會怎麼選？</p><div class="og">${cur.o.map((o,i)=>{const x=o.x&&o.x(S);return `<button class="opt" data-i="${i}"><span class="oh">${(m=>m?`<span class="oi pic">${pic(m,'oi',1)}</span>`:`<span class="oi"${oiS(st.k)}>${ic(optIcon(o.t,st.k))}</span>`)(optImg(o.t))}<b>${o.t}</b></span><span class="od">${o.d}</span>${x?`<span class="xs">・${x}</span>`:''}</button>`}).join('')}</div>${diary()}`;
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
  window.scrollTo(0,0);
  preloadNext();
@@ -1154,13 +1158,14 @@ function result(){
  <div class="card"><h2>你走過的路口</h2><ul class="tl">${S.hist.map(h=>`<li><em>${h.age} 歲</em><i class="dot" style="background:${LVC[h.lv]}"></i><div><b>${h.stage}</b>：${h.t}<br><span class="mut">${LV[h.lv]}</span></div></li>`).join('')}</ul></div>`;
  const TB=[['sparkles','總覽',P1],['target','願景差距',P2],['git-compare','只改一個路口',P3],['map-pin','下一步',P4]].filter(t=>t[2].trim());
  app.innerHTML=`<div class="card"><p class="mut">${Math.round(S.age)} 歲回顧・從 ${S.age0} 歲出發・${S.ret} 歲退休</p>
- <div class="grade"><div class="g">${G[0]}</div><div><p class="mut" style="margin:0">人生規劃分數</p><div class="big">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2></div>${pic('stat-score').replace('<img ','<img class="gimg" ').replace(/width="120" height="120"/,'width="84" height="84"')}</div>${scoreNote?`<p class="mut" style="margin:8px 2px 0">${scoreNote}</p>`:''}
+ <div class="grade"><div class="g">${G[0]}</div><div><p class="mut" style="margin:0">人生規劃分數</p><div class="big">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2></div>${pic('stat-score').replace('<img ','<img class="gimg" ').replace(/width="120" height="120"/,'width="84" height="84"')}</div>${scoreNote?`<details class="mut" style="margin:8px 2px 0"><summary>總分和等級怎麼算</summary>${scoreNote}</details>`:''}
  <p class="mut" style="margin:10px 0 0">最後資產 ${fmt(S.cash)}${S._hv?`（含房屋淨值約 ${fmt(S._hv)}，房價扣掉剩餘房貸）`:''}，退休後的生活費先用勞保老年年金（平均月領約 19,312 元，65 歲起）加新制勞退（平均月領約 6,332 元，60 歲起），合計約 ${penMo.toFixed(2)} 萬當地板，不夠的缺口才靠個人資產：目標約 ${fmt(need)}${`（月收入 7 成 × ${HZ(S)-S.ret} 年，準備到 ${HZ(S)} 歲，扣掉勞保勞退${rentAll?'，加上房租':S.home2?'，住繼承房不計房租':''}）`}。${S.hl&&S.hl.length?`<br><b>房屋帳目</b>：${S.hl.join('；')}。`:rentAll?'<br><b>房屋帳目</b>：全程租屋，沒有買房，所以沒有房屋淨值。':''}${S.visNeed?`你在願景定的目標約 ${fmt(S.visNeed)}，只用來對照，不影響分數，也不影響「只改一個路口」的結果。`:''}</p>
  ${rrEnd}
  </div>
  <div class="tabs" role="tablist" style="--n:${TB.length}">${TB.map((t,i)=>`<button class="tab${i?'':' on'}" role="tab" aria-selected="${!i}" data-t="${i}">${ic(t[0])}${t[1]}</button>`).join('')}</div>
  ${TB.map((t,i)=>`<div class="tp${i?' hide':''}" role="tabpanel" data-p="${i}">${t[2]}</div>`).join('')}
  <p class="mut">這是簡化的模擬，報酬和意外有隨機成分，數字僅供參考，不是理財建議。</p>
+ <p class="mut" style="text-align:center;margin:14px 0 0">謝謝你來玩我的遊戲。願你看清現在的位置，選好下一步。</p>
  <div class="acts"><button class="act pri" id="shr">${ic('flag')}分享結局</button><button class="act" id="shr-sv">${ic('scroll-text')}存圖卡</button></div>
  <p class="mut" id="shr-m" role="status" style="margin:6px 0 0;text-align:center"></p>
  <div id="shrp" class="card hide" style="margin-top:10px"><label for="shrt" class="mut">分享文字（可自行修改）</label><textarea id="shrt" rows="3" maxlength="140" style="width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:inherit;font:inherit"></textarea><img id="shr-img" alt="結局圖卡預覽" style="width:100%;max-width:300px;display:block;margin:6px auto;border-radius:12px;border:1px solid var(--ln)"><button class="act" id="shr-img-sv" style="width:100%;min-height:48px;margin-bottom:10px">存成圖片</button><div class="acts"><button class="act pri" id="shr-go">送出</button><button class="act" id="shr-cp">複製文字</button></div></div>
@@ -1169,8 +1174,9 @@ function result(){
  $('#again').onclick=()=>{const v=S.vis;newGame(S.map,Math.floor(Math.random()*2**31));if(v){S.vis=v;visCheck(S,v)}idx=0;seedRng(S.seed);stage()};
  $('#home').onclick=start;
  {const pn=$('#shrp'),ta=$('#shrt'),m=$('#shr-m'),im=$('#shr-img'),url=location.origin+location.pathname;let card=null;
+ const TY='謝謝你來玩我的遊戲，願妳/你每天快樂，找到自己的幸福';
  const mkCard=async()=>{const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),F='"Noto Sans TC",sans-serif',col=G[0]<'C'?'#1f9d55':G[0]=='B'?'#c98500':'#e0443a';
-  try{await document.fonts.load('700 40px "Noto Sans TC"',G[1]+G[2]+'人生路口你會怎麼走')}catch(e){}
+  try{await document.fonts.load('700 40px "Noto Sans TC"',G[1]+G[2]+'人生路口你會怎麼走'+TY)}catch(e){}
   x.fillStyle='#fff7e8';x.fillRect(0,0,W,H);x.fillStyle='#ff7a1a';x.fillRect(0,0,W,16);
   x.textAlign='center';x.fillStyle='#2a2118';x.font='700 56px '+F;x.fillText('人生路口',W/2,120);
   x.fillStyle='#7a6a55';x.font='400 30px '+F;x.fillText('看清現在的位置，再選下一步',W/2,172);
@@ -1180,6 +1186,7 @@ function result(){
   x.fillStyle='#7a6a55';x.font='400 36px '+F;x.fillText(G[2],W/2,1070);
   x.fillStyle='#ff7a1a';x.font='700 34px '+F;x.fillText('你會怎麼走？來玩一次',W/2,1190);
   x.fillStyle='#7a6a55';x.font='400 28px '+F;x.fillText(url.replace(/^https?:\/\//,'').replace(/index\.html$/,''),W/2,1240);
+  x.font='400 26px '+F;x.fillText(TY,W/2,1306);
   return new Promise(r=>{try{c.toBlob(b=>r(b?new File([b],'lifepaths.png',{type:'image/png'}):null),'image/png')}catch(e){r(null)}})};
  $('#shr').onclick=async()=>{ta.value=`我的人生路口結局：${G[1]}。你會怎麼走？ ${url}`;pn.classList.toggle('hide');m.textContent='';if(pn.classList.contains('hide'))return;ta.focus();if(!card){card=await mkCard();if(card)im.src=URL.createObjectURL(card)}im.hidden=!card};
  const cp=(ok)=>{(navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>m.textContent=ok,()=>{ta.select();m.textContent='請手動複製上面的文字'})};
