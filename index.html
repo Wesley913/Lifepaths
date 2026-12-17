@@ -195,7 +195,7 @@ html.simple .dt:not(.all .dt),html:not(.simple) .sm,.all .sm{display:none!import
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.67 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.68 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -557,6 +557,28 @@ function retOpts(s){const a=Math.round(s.age);
 /* 頭期款（房價 2 成）不夠時，差額要先借：在選項上標出來，風險升一級；借的錢算在存款的負數裡計息 */
 const dpBorrow=(s,o)=>{const hp=o.t.startsWith('買小')?HP.small:HP.big,dp=hp*.2,gap=Math.round(dp-Math.max(0,s.cash));if(gap<=0)return o;
  return {...o,d:`頭期款不夠，要先借約 ${fmt(gap)}`,lv:Math.min(2,o.lv+1),r:`手上的錢付不出 ${fmt(dp)} 頭期款，差的約 ${fmt(gap)} 要先向家人或銀行借，等於同時背房貸和另一筆借款。`+o.r,f:z=>{o.f(z);z.note=(z.note?z.note+' ':'')+`頭期款不夠，先借了約 ${fmt(gap)}，之後要和房貸一起還。`}}};
+/* 好習慣的潛藏風險：只提醒，不扣分，穩健的路線還是穩健 */
+const HZN={'穩定正職':'穩定也容易讓人不想動：如果五年沒有加薪、也沒學新東西，就是該檢視的時候。',
+ '準時下班，固定運動':'升遷可能比常加班的同事慢一點，要讓主管看見你的成果，而不是工時。',
+ '先存預備金，買保障型保險':'預備金放太久會被通膨吃掉；存滿 6 個月生活費後，多的錢可以開始投資。',
+ '預備金＋保障型保險＋定期定額 ETF':'股市大跌時最難的是不停扣、不賣出；保單也要隨結婚、生子調整保額。',
+ '勞退自提 6%＋保障型保險':'自提的錢要 60 歲才能領，急用時靠不到它，預備金還是要另外存。',
+ '先還清信貸和卡債':'還清後最容易再刷回去；把原本的還款金額改成每月自動轉存。',
+ '勞退自提 6%＋持續投資':'退休前幾年遇到大跌影響最大，55 歲後可以慢慢降低股票比例。',
+ '旅遊先存專款，國旅和淡季出國':'專款很容易被挪去花在別的地方，最好開一個獨立帳戶。',
+ '參加社團、球隊或讀書會':'社團有時會變成另一種應酬和開銷，挑真正喜歡的就好。',
+ '運動當嗜好＋固定健檢':'運動過量或姿勢不對容易受傷，要循序漸進；健檢報告有紅字也要真的回診。',
+ '兼職工作，延後退休':'工作量要量力而為，身體出狀況時要能隨時停下來。',
+ '單身，提早規劃老後':'意定監護和醫療意願要定期更新，朋友圈也會隨年紀變小，要持續經營。',
+ '適度花費，教孩子理財':'孩子的需求會隨年齡變大，每隔幾年要重新檢視教育預算。'};
+/* 得過且過的小意外：選了之後，之後每個路口有機率發生一次，結局會寫出是哪個選擇造成的 */
+const MIS={'月光族，保險先不買':{p:.18,t:'機車和手機接連壞掉，手邊沒存款只好刷卡分期，多付了一筆利息。',m:-6,j:-2},
+ '每年出國旅遊一兩次':{p:.15,t:'出國時班機取消，又沒買旅平險，多住兩晚、重新訂票，花了一筆預算外的錢。',m:-5,j:-1},
+ '花錢的嗜好':{p:.15,t:'一時手癢買了整套新器材，沒用幾次就收進櫃子，錢就這樣花掉了。',m:-6,j:-1},
+ '常熬夜加班，咖啡撐著':{p:.18,t:'連續熬夜後開車打瞌睡，擦撞了別人的車，人沒大礙，但要賠修車費，也請了幾天假。',m:-4,h:-3,j:-2},
+ '菸酒應酬多':{p:.18,t:'應酬喝多了，回家路上跌倒縫了幾針，休養了一陣子。',m:-2,h:-4,j:-2},
+ '還沒想，先顧眼前':{p:.25,t:'牙齒和眼睛都要處理，臨時要花一筆錢，沒有準備，只能從生活費挪。',m:-6,j:-2},
+ '在家休息，少出門':{p:.35,t:'很少出門，腿力變差，在家滑了一跤，休養好一陣子才恢復。',h:-6,j:-3}};
 const STAGES=[
 {k:'career',at:25,max:50,t:'職涯方向',q:s=>s.age<30?'職涯剛起步，接下來的工作要往哪裡走？':s.age<45?'工作一段時間了，接下來要往哪裡走？':'中年的職涯路口：留在原地、轉換跑道，還是培養第二專長？',o:[
  {t:'穩定正職',d:'固定月薪，升遷比較慢',p:'收入穩定，有勞保、健保、勞退 6% 雇主提撥，好規劃。',r:'薪資成長慢，技能容易只綁在一家公司，產業變動時轉換困難。',tip:'每年練一項可以帶走的技能，履歷隨時更新。',lv:0,fx:{j:0},f:s=>{s.g=.015}},
@@ -926,6 +948,10 @@ function pick(i){
   else if(R&&R.lv==0)S.note=(S.note?S.note+' ':'')+'以你的條件，比較快找到合得來的對象。'}
  if(list[idx].k=='family'&&!b.mar&&S.mar&&!S.pnup&&rich(S)&&rnd()<.15){const v=Math.round(S.cash*.15);S.cash-=v;S.j=cl(S.j-3);S.note=(S.note?S.note+' ':'')+`婚後另一半想創業，你沒多想就拿出約 ${fmt(v)}，結果賠掉了。錢的界線沒先講清楚，事後也很難開口。`}
  S.rate=Math.min(SAVE.max,Math.max(-.05,S.rate));
+ /* 之前得過且過的選擇，這段時間可能出一次小意外 */
+ if(S.misQ)S.misQ=S.misQ.filter(q=>{if(rnd()>=q.p)return true;S.cash+=(q.m||0)*S.inc/4;S.h=cl(S.h+(q.h||0));jAdd(S,'小意外',q.j||0);
+  (S.misLog=S.misLog||[]).push({age:Math.round(S.age),t:q.t,src:q.src,st:q.st});S.note=(S.note?S.note+' ':'')+`小意外：${q.t}（因為${q.st}選了「${q.src}」）`;return false});
+ if(MIS[o.t])(S.misQ=S.misQ||[]).push({...MIS[o.t],src:o.t,st:cur.t});
  /* 時間經過 Y 年 */
  const work=S.age<S.ret;
  if(work&&S.fire){S.cash-=S.fire*Y;S.fire*=Math.pow(1.02,Y);/* 提領額跟著通膨每年漲 2% */if(!S.fr){S.j=cl(S.j-.8*Y);if(!S.fireN){S.fireN=1;S.note=(S.note?S.note+' ':'')+'不用上班的新鮮感過了，沒有工作也沒有固定的朋友圈，日子開始有點空。'}}}
@@ -962,6 +988,7 @@ function pick(i){
  ${S.note?`<p><b>${S.note}</b></p>`:''}
  ${xc?`<div class="ctx dt"><b>你的情況</b>　${xc}</div>`:''}
  <div class="two dt"><div class="pro"><b>${ic('circle-check')}優點</b>${o.p}</div><div class="con"><b>${ic('triangle-alert')}風險</b>${o.r}</div></div>
+ ${HZN[o.t]?`<div class="ctx dt"><b>就算選得好，也要留意</b>　${HZN[o.t]}</div>`:''}
  <div class="tip dt"><b>${ic('sparkles')}建議</b>　${o.tip}</div>
  <p class="mut" style="margin:12px 0 0">接下來約 ${Math.round(Y)} 年的變化</p>
  <div class="dl">${d(S.cash-b.cash,'資產',1)}${d(S.h-b.h,'健康')}${d(S.j-b.j,'幸福')}</div>
@@ -1216,7 +1243,8 @@ function result(){
  try{if(RR&&S.rr0&&r1){rrEnd=`<div class="dl"><span>抗風險：出發時 ${S.rr0.score}（${S.rr0.lv.t}）</span><span class="${r1.score>=S.rr0.score?'up':'dn'}">最後 ${r1.score}（${r1.lv.t}）</span></div>`}}catch(e){}
  try{if(AN){const t=AN.topPlan({...S.prof,mar:S.mar?1:0,kid:S.kid?1:0},3);if(t.length)planEnd=`<div class="card"><h2>最該先做的三件事</h2><ol class="plan3">${t.map(x=>`<li><b>${x.t}</b>：${x.d}</li>`).join('')}</ol><p class="mut">這三件依你現在的婚姻和子女狀況，加上起點的其他條件整理，現實中可以從這裡開始。</p></div>`}}catch(e){}
  const P1=`<div class="card"><h2>做得好的地方</h2>${good.length?`<ul>${good.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="mut">這一輪沒有特別突出的強項。</p>'}
- ${lo.length?`<p class="mut">穩健的選擇：${lo.map(h=>h.t).join('、')}</p>`:''}</div>
+ ${lo.length?`<p class="mut">穩健的選擇：${lo.map(h=>h.t).join('、')}</p>`:''}${(z=>z.length?`<p style="margin-top:10px"><b>穩健的路也要留意</b></p><ul>${z.slice(0,3).map(h=>`<li><b>${h.t}</b>：${HZN[h.t]}</li>`).join('')}</ul>`:'')(S.hist.filter(h=>HZN[h.t]))}</div>
+ ${S.misLog&&S.misLog.length?`<div class="card"><h2>得過且過的小代價</h2><ul>${S.misLog.map(m=>`<li><b>${m.age} 歲</b>：${m.t}<br><span class="mut">因為${m.st}選了「${m.src}」</span></li>`).join('')}</ul><p class="mut">都是小意外，但累積起來會拖慢存錢和健康。換個習慣，就能少掉這些代價。</p></div>`:''}
  <div class="card"><h2>要注意的地方與建議</h2>${bad.length?`<ul>${bad.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="mut">沒有明顯缺口，維持現在的方向就好。</p>'}
  ${hi.length?`<p style="margin-top:10px"><b>高風險選擇的補救方式</b></p><ul>${hi.map(h=>`<li><b>${h.t}</b>：${h.tip}</li>`).join('')}</ul>`:''}</div>
  <div id="radar-slot">${radar}</div>`,P2=`${visH}
