@@ -160,7 +160,9 @@ details summary{cursor:pointer;padding:10px 0}
 .pro b .ic,.con b .ic,.tip b .ic{margin-right:2px}
 .tabs{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:6px;margin:14px 0 2px;position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0}
 .tab{border:1px solid var(--ln);background:var(--sf);border-radius:16px;padding:6px 2px;font-size:12px;line-height:1.2;text-wrap:balance;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;color:var(--ink)}
-.tab.on{background:#d95a00;border-color:#d95a00;color:#fff}
+.tab.on{background:#d95a00;border-color:#d95a00;color:#fff;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+/* 選中狀態不只靠顏色：模式按鈕加 ✓ 和底線 */
+#md-s[aria-pressed=true],#md-d[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 6px;border-radius:18px;border:1px solid var(--ln);background:var(--sf);font-weight:700;font-size:15px;min-height:76px;color:var(--ink);box-shadow:0 2px 10px #c9870f14}
 .act .ic{width:26px;height:26px;color:var(--ac)}
@@ -193,7 +195,7 @@ html.simple .dt:not(.all .dt),html:not(.simple) .sm,.all .sm{display:none!import
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.61 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.62 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -717,7 +719,7 @@ function agedOpts(s){
 }
 
 function mdUI(){const h=document.documentElement,a=$('#md-s'),b=$('#md-d');if(!a)return;
- const u=()=>{const sm=h.classList.contains('simple');a.classList.toggle('pri',sm);b.classList.toggle('pri',!sm);a.setAttribute('aria-pressed',sm);b.setAttribute('aria-pressed',!sm)};
+ const u=()=>{const sm=h.classList.contains('simple');a.textContent=(sm?'✓ ':'')+'簡單版';b.textContent=(sm?'':'✓ ')+'詳細版';a.classList.toggle('pri',sm);b.classList.toggle('pri',!sm);a.setAttribute('aria-pressed',sm);b.setAttribute('aria-pressed',!sm)};
  const set=v=>{h.classList.toggle('simple',v);try{localStorage.setItem('lrk-simple',v?'1':'0')}catch(e){}u()};
  a.onclick=()=>set(true);b.onclick=()=>set(false);u()}
 let S,list,idx,Y,cur;
