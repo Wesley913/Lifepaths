@@ -209,7 +209,7 @@ html.simple .dt:not(.all .dt),html:not(.simple) .sm,.all .sm{display:none!import
 <div class="tipbox hide" id="tb-tip"><b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span></div>
 <main id="app"><p class="mut">載入中…</p></main>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.69 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.70 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -341,13 +341,13 @@ const oiS=k=>SC[k]?` style="background:${SC[k][0]};color:${SC[k][2]}"`:'';
 const optIcon=(t,k)=>{for(const [r,n] of OIC)if(r.test(t))return n;return STI[k]||'signpost'};
 /* 插圖（img/，小圖在 img/sm/）：情境區和選項卡片用插圖，小的介面圖示繼續用 Lucide */
 const SIMG={career:'stage-career',money:'stage-finance',family:'stage-family',home:'stage-housing',habit:'stage-leisure',retire:'stage-retire-prep',inherit:'stage-inheritance',retage:'stat-time',old:'ending-retired-life',aged:'stage-elder',start:'ui-start',pos:'stat-resilience',vision:'ui-vision'};
-const EIMG={layoff:'ui-reminder',sick:'care-hospital',parent:'care-family'};
+const EIMG={layoff:'ui-reminder',sick:'care-hospital',parent:'care-family',promo:'ui-good-news',poach:'opt-change-job',windfall:'ui-good-news',scam:'ui-reminder',crash:'care-accident',evict:'opt-rent'};
 let EVK='';
 const OIMG=[[/詐騙|跌倒/,'care-accident'],[/通報/,'ui-reminder'],[/月光/,'opt-small-joys'],[/住家裡/,'stage-family'],[/外派/,'opt-change-job'],[/兼職|短期工作/,'opt-stable-job'],[/運動/,'opt-exercise'],[/興趣|嗜好/,'opt-hobby'],[/看護/,'care-hired-helper'],[/全部交給家人/,'stat-eldercare'],[/安養|機構|老人住宅/,'care-facility'],[/長照|照服員/,'care-subsidy'],[/照顧|陪伴/,'care-family'],[/住院|醫|休養|偏方|保健/,'care-hospital'],[/健檢/,'care-checkup'],[/運動|健身/,'opt-exercise'],[/社團|球隊|讀書會|志工|社區|朋友|互助|搭伴/,'opt-friends'],[/旅遊基金|旅遊專款|旅遊先存專款/,'opt-travel-fund'],[/旅|出國/,'opt-travel'],[/追劇|電動|在家|小確幸/,'opt-small-joys'],[/不生/,'opt-married'],[/生小孩|孩子/,'opt-child'],[/同居/,'stage-family'],[/結婚|伴侶/,'opt-married'],[/提早規劃老後/,'stat-eldercare'],[/單身|獨居|撐著自己/,'opt-single'],[/租|社會住宅/,'opt-rent'],[/買房|小坪數|自住/,'opt-own-home'],[/老家|搬回|搬到/,'opt-hometown'],[/創業|副業|接案|顧問/,'opt-startup'],[/進修|轉職|公職|跑道/,'opt-study'],[/跳槽|高薪|外派|換工作/,'opt-change-job'],[/正職|穩定|待在|留在/,'opt-stable-job'],[/重壓|理專|基金|ETF|配息|投資/,'opt-invest'],[/保險|保障|預備金/,'stat-resilience'],[/儲蓄險|定存|存|勞退|勞保|退休金/,'opt-save'],[/退休/,'ending-retired-life']];
 const optImg=t=>{for(const [r,n] of OIMG)if(r.test(t))return n;return ''};
 /* 預載：進入這個路口時，先把下一站的情境圖和本站選項的小圖載好，切換時不會閃空白 */
 const preload=u=>{if(u)new Image().src=u};
-const preloadNext=()=>{const n=list[idx+1];if(n)(n.k=='event'?Object.values(EIMG):[SIMG[n.k]]).forEach(x=>preload(x&&`img/${x}.webp`));cur.o.forEach(o=>{const m=optImg(o.t);preload(m&&`img/sm/${m}.webp`)})};
+const preloadNext=()=>{const n=list[idx+1];if(n)(/^event/.test(n.k)?Object.values(EIMG):[SIMG[n.k]]).forEach(x=>preload(x&&`img/${x}.webp`));cur.o.forEach(o=>{const m=optImg(o.t);preload(m&&`img/sm/${m}.webp`)})};
 const pic=(n,c,lazy)=>`<img src="img/${c=='oi'?'sm/':''}${n}.webp" alt="" width="${c=='oi'?50:120}" height="${c=='oi'?50:120}" decoding="async"${lazy?' loading="lazy"':''}>`;
 function scene(k,icon,pill,bub,h2,right,im){const t=SC[k]||SC.start;im=im===undefined?SIMG[k]:im;
  return `<div class="scene" style="--s1:${t[0]};--s2:${t[1]};--sc:${t[2]}"><span class="deco d1">${ic('sparkles')}</span><span class="deco d2">${ic('star')}</span><span class="pill">${ic(pill[0])}${pill[1]}</span>${right?`<span class="pill pr">${right}</span>`:''}${im?`<div class="art pic">${pic(im)}</div>`:`<div class="art">${ic(icon)}</div>`}${h2?`<h2>${h2}</h2>`:''}${bub?`<div class="bubble">${bub}</div>`:''}</div>`}
@@ -653,6 +653,7 @@ const STAGES=[
  {t:'運動當嗜好＋固定健檢',d:'爬山、跑步、游泳，健康優先',x:s=>s.chr?'有慢性病更需要規律運動，強度先和醫師討論。':'',p:'體力和精神好，生病機率和醫療支出都比較低。',r:'需要時間和自律，運動方式不對可能受傷。',tip:'40 歲以上可用國健署成人預防保健，每 3 年一次免費健檢。',lv:0,fx:{m:-2,h:15,j:5},f:s=>{if(s.bmiC>1)s.bmiC--}},
  {t:'菸酒應酬多',d:'人脈靠飯局',x:s=>s.chr?'你有慢性病，菸酒會讓病情更難控制。':'',p:'人際網絡廣，工作上的機會可能比較多。',r:'癌症、肝病和心血管疾病風險明顯上升，花費也高。',tip:'把應酬換成午餐或咖啡，菸可以找戒菸門診協助。',lv:2,fx:{m:-8,h:-25,j:4}}
 ]},
+{k:'event2',at:40,t:'人生插曲',q:''},
 {k:'event',at:45,t:'人生意外',q:''},
 {k:'retire',at:48,max:60,t:'退休準備',q:'退休金要怎麼準備？',o:[
  {t:'勞退自提 6%＋持續投資',d:'雙管齊下',p:'自提的金額可以從當年所得扣除，有節稅效果，退休金也比較厚。',r:'自提的錢要到 60 歲才能領，中間無法動用。',tip:'自提後每年看一次勞退個人專戶的累積金額。',lv:0,fx:{j:3},f:s=>{s.rate+=.05;s.r=Math.max(s.r,.04)}},
@@ -711,6 +712,52 @@ const EVENTS={
   {t:'自己辭職全心照顧',d:'親力親為',x:s=>s.sib?'有手足可以輪流，不一定要由你一個人辭職。':'',p:'能完全陪伴家人，照顧品質自己掌握。',r:'照顧離職後很難回到職場，自己的收入和退休金都會中斷。',tip:'盡量不要離職，先試試留職停薪或彈性工時。',lv:2,fx:{m:-50,h:-10,j:-4},f:s=>{s.inc*=.6}},
   {t:'請外籍看護',d:'請專人照顧',x:s=>'估計：外籍看護每月自付約 2.8 到 3 萬。'+careNote(LTC.helper,LTC.avg,s,1),p:'有人全天照顧，家人負擔減輕很多。',r:'每月固定一筆支出，申請資格和等待時間要先了解。',tip:'先確認巴氏量表評估結果是否符合申請資格。',lv:1,fx:{j:2},f:s=>{s.cash-=parCare(s,LTC.helper)}},
   {t:'送到長照機構',d:'交給專業機構照顧',x:s=>'115 年起，中重度失能的機構住民每月補助 15,000 元（每年最高 18 萬元），扣掉補助後每月自付約 1.5 到 2.5 萬。'+careNote(LTC.inst,LTC.avg,s,1),p:'有專業人員 24 小時照顧，家人可以維持工作和生活。',r:'每月費用不低，父母可能不習慣，也要花時間挑選和探視。',tip:'先參觀幾家，確認評鑑結果和合約內容，和手足講好費用怎麼分攤。',lv:1,fx:{j:-2},f:s=>{s.cash-=parCare(s,LTC.inst)}}
+ ]},
+ /* 第二次插曲：有好事也有新的意外（升遷、被挖角、意外之財、詐騙、車禍、房東收回房子），金額為示意 */
+ promo:{t:'升遷機會',pre:s=>({x:s.free?'一個大客戶想跟你簽長期合約，收入可以多 15% 左右，但要配合對方的時程。':s.civ?'考績連續拿到甲等，有機會升一級，責任也跟著變重。':'主管推薦你升上管理職，加薪約 15%，但責任和工時都會變多。',m:0,j:3}),
+  why:s=>'這是你前面累積的成果。'+(s.h<60?'不過你的健康分數偏低，接下更重的擔子前要想清楚。':'接不接、接多少，看你想要什麼樣的生活。'),
+  o:[
+  {t:'接下來，也談好工作界線',d:'加薪，也守住下班時間',p:'收入往上，也保住健康和家庭時間。',r:'要花心思溝通，升遷速度可能比全力衝刺的人慢一點。',tip:'一開始就和主管講好哪些事一定要做、哪些可以交給團隊。',lv:0,fx:{j:4,h:-1},f:s=>{s.inc*=1.12}},
+  {t:'接下來，全力衝刺',d:'假日也在想工作',p:'加薪幅度最大，履歷也最亮眼。',r:'工時和壓力都變大，健康和家人相處的時間被壓縮。',tip:'衝刺可以，但每年的健檢和休假不要省。',lv:2,fx:{j:-2,h:-8},f:s=>{s.inc*=1.18;s.g+=.002}},
+  {t:'婉拒，留在專業路線',d:'不想管人',p:'保有喜歡的工作內容和生活步調。',r:'加薪幅度比較小，之後的升遷機會可能變少。',tip:'婉拒時講清楚你想在專業上怎麼發展，讓主管知道你的價值。',lv:0,fx:{j:3},f:s=>{s.inc*=1.03}}
+ ]},
+ poach:{t:'被挖角',pre:s=>({x:'另一家公司開出高 25% 的薪水，想挖你過去。',m:0,j:2}),
+  why:s=>(s.age>=45?'中年被挖角不常見，條件好的話值得認真考慮；':'')+'新公司的穩定度、職務內容和試用期，要和薪水一起看。',
+  o:[
+  {t:'問清楚職務和公司狀況再跳',d:'先做功課',p:'薪水明顯變高，也確認過新公司的狀況。',r:'新環境要重新建立信任，試用期內還是有變數。',tip:'看公司的財報或請認識的人打聽，合約上寫清楚職務和獎金。',lv:0,fx:{j:3},f:s=>{s.inc*=1.22}},
+  {t:'拿 offer 跟現在的公司談加薪',d:'不換環境，談條件',p:'不用重新適應，薪水也有機會調整。',r:'公司不一定買單，談不攏時關係會有點尷尬。',tip:'談的時候講你的貢獻，不要只拿 offer 當威脅。',lv:0,fx:{j:1},f:s=>{s.inc*=1.07}},
+  {t:'馬上答應，薪水最重要',d:'不多問就跳',p:'收入立刻變高。',r:'沒查清楚就跳，可能遇到高壓、職務不符或公司財務不穩。',tip:'再急也先看合約和試用期條件。',lv:1,fx:{j:2,h:-2},f:s=>{s.inc*=1.25;s.unst=Math.max(s.unst||0,1)}},
+  {t:'留在原公司',d:'穩定最重要',p:'熟悉的環境和同事，不用冒險。',r:'錯過一次加薪的機會。',tip:'把這次的市場行情記下來，每年檢視自己的薪水有沒有跟上。',lv:0,fx:{j:0}}
+ ]},
+ windfall:{t:'意外之財',pre:s=>{const v=Math.round(Math.max(s.inc,s.inc0)*4);return {x:`公司發了一筆特別獎金，加上退稅，多了約 ${fmt(v)}。`,abs:v,j:3}},
+  why:s=>'這筆錢怎麼用，會影響之後好幾年。',
+  o:[
+  {t:'存進預備金或投資',d:'讓錢繼續工作',p:'預備金更厚，或讓投資多一筆本金，長期效果最大。',r:'當下沒有花到，享受感比較少。',tip:'可以先補滿預備金，多的再定期定額投入。',lv:0,fx:{j:1}},
+  {t:'一半存起來，一半犒賞自己',d:'兩邊都顧到',p:'有存到錢，也有好好享受，心情和財務都顧到。',r:'存下來的比全部存少一些。',tip:'先存再花，花的那一半事先想好用途。',lv:0,fx:{m:-8,j:4}},
+  {t:'全部拿去享受',d:'好不容易多一筆錢',p:'買想要的東西或去旅行，心情很好。',r:'錢很快就花完，預備金和退休準備沒有變多。',tip:'下次遇到意外之財，至少先存一半。',lv:1,fx:{m:-16,j:5}}
+ ]},
+ scam:{t:'詐騙找上門',pre:s=>({x:'接到自稱檢警的電話，說你的帳戶涉及洗錢，要你把錢轉到「安全帳戶」；同一週也被拉進一個保證獲利的投資群組。',m:0}),
+  why:s=>'詐騙常用恐嚇或保證獲利讓人來不及想。'+(s.age>=55?'年紀越大，詐騙越常找上門。':'')+'警政署的 165 反詐騙專線可以查證。',
+  o:[
+  {t:'掛掉電話，打 165 查證',d:'先查證再說',p:'確認是詐騙，一毛錢都沒損失。',r:'要花一點時間查證。',tip:'檢警不會用電話要你轉帳；保證獲利的投資群組幾乎都是詐騙。',lv:0,fx:{j:1}},
+  {t:'先跟家人商量',d:'不一個人決定',p:'家人提醒你這是詐騙，沒有損失。',r:'要願意開口，有些人覺得丟臉而不說。',tip:'和家人約好：任何人要你轉帳，先打給彼此確認。',lv:0,fx:{j:0}},
+  {t:'投資群組先放一小筆試試',d:'賺到再加碼',p:'一開始真的看到獲利。',r:'前面的獲利是誘餌，等你加碼後就提不出來了。',tip:'要你先匯錢、又保證獲利的投資，就是詐騙。',lv:2,fx:{m:-16,j:-5}},
+  {t:'照電話裡的指示轉帳',d:'怕帳戶被凍結',p:'當下以為解決了問題。',r:'錢轉出去就很難追回，損失可能很大。',tip:'遇到要你轉帳的電話，先掛掉再打 165 或 110。',lv:2,fx:{m:-30,j:-8}}
+ ]},
+ crash:{t:'車禍受傷',pre:s=>({x:'上班途中被車撞，腳骨折，要休養一個多月。',m:(s.ins>=2?-3:-10),h:-10}),
+  why:s=>(s.ins>=2?'你有意外險或實支實付，醫療費大多有理賠。':'沒有意外險，醫療費和請假的收入損失要自己扛。')+'對方的強制汽車責任險也會理賠一部分醫療費。',
+  o:[
+  {t:'好好休養，按時復健',d:'讓身體完全恢復',p:'恢復得完整，之後比較不會留下後遺症。',r:'休養期間收入少一點，工作進度會落後。',tip:'復健要照醫師排的次數做完，不要覺得不痛就停。',lv:0,fx:{h:8,m:-3}},
+  {t:'和對方和解，交給保險處理',d:'不想打官司',p:'很快拿到賠償，少了打官司的時間和壓力。',r:'和解金可能比法院判的少，簽了就不能再要求。',tip:'和解前先確認醫療費、薪資損失和後續復健都算進去。',lv:0,fx:{m:4,j:1,h:3}},
+  {t:'還沒好就回去上班',d:'怕工作被取代',p:'收入和工作位置都保住。',r:'骨頭還沒長好就硬撐，容易留下長期疼痛。',tip:'至少照醫師建議的時間休養和回診。',lv:2,fx:{m:3,h:-6}}
+ ]},
+ evict:{t:'房東收回房子',pre:s=>({x:'房東要把房子賣掉，請你三個月內搬走。搬家、押金和找房子都要花錢。',m:-4,j:-3}),
+  why:s=>'租屋最大的風險就是不能決定住多久。'+(s.age>=55?'年紀越大，越不容易租到房子。':''),
+  o:[
+  {t:'就近再找一間租屋',d:'生活圈不變',p:'生活圈不用改，小孩上學或通勤都一樣。',r:'租金常常比原本貴，又要重新適應房東。',tip:'簽約前問清楚房東的長期打算，租約可以談長一點。',lv:1,fx:{m:-2},f:s=>{s.rate-=.01}},
+  {t:'申請社會住宅或租金補貼',d:'找比較穩定的租屋',p:'租金比較低，租約也比較穩定。',r:'要抽籤或排隊，地點不一定能選。',tip:'各縣市社宅的申請時程不同，可以先上住宅補貼網站登記。',lv:0,fx:{j:1},f:s=>{s.rate+=.01}},
+  {t:'趁機買小坪數的房子',d:'不想再被房東收回',dyn:dpBorrow,p:'有自己的家，不用再擔心被房東收回。',r:'頭期款和房貸會壓縮存錢的空間，急著買也容易買貴。',tip:'不要因為急著搬就隨便買，至少比較三到五間。',lv:1,fx:{j:3},f:s=>{s.own=1;s.rent=0;s.hp=HP.small;s.mY=30;s.cash-=s.hp*.2;hBuy(s)}},
+  {t:'搬回家裡和家人同住',d:'先省房租',p:'省下房租，存錢速度變快。',r:'生活空間和隱私變少，家人之間要磨合。',tip:'把省下的房租固定存起來，並和家人講好分攤家用。',lv:0,fx:{j:-3},f:s=>{s.rent=0;s.rate+=.04}}
  ]}
 };
 
@@ -782,7 +829,7 @@ function start(){
  <ul class="intro">
   <li><span>${ic('map-pin')}</span><div><b>1. 填起點</b>：看你目前的優勢、要留意的風險和抗風險能力。</div></li>
   <li><span>${ic('target')}</span><div><b>2. 定願景</b>：想幾歲退休、要不要成家、住哪裡，先檢查做不做得到，也可以跳過。</div></li>
-  <li><span>${ic('signpost')}</span><div><b>3. 走路口</b>：依年齡走過 5 到 10 個路口（越年輕路口越多），工作、理財、家庭、居住、退休和高齡生活，中途會遇到意外。</div></li>
+  <li><span>${ic('signpost')}</span><div><b>3. 走路口</b>：依年齡走過 5 到 11 個路口（越年輕路口越多），工作、理財、家庭、居住、退休和高齡生活，中途會遇到意外。</div></li>
   <li><span>${ic('trophy')}</span><div><b>4. 看結局</b>：人生規劃分數、願景差距、哪個路口影響最大，還能只改一個選擇重算。</div></li>
  </ul>
  <p class="mut" style="margin:10px 0 0">${ic('hourglass')} 全程大約 10 到 15 分鐘；只想快速走一遍約 5 分鐘。這是簡化的模擬，數字只供參考，不是理財或投資建議。</p></details></div>
@@ -867,7 +914,7 @@ function newGame(m,sd){
   const ok=t=>(!t.max||age<=t.max)&&(!t.need||t.need(S));
   const PRI=age<40?['career','money','family','home','habit','event','retage','aged','old','retire']:age<55?['career','family','money','home','habit','event','retage','aged','old','retire']:['family','home','event','retire','retage','old','aged','money','habit'];
   const keep=PRI.filter(k=>ok(STAGES.find(x=>x.k==k))).slice(0,age<55?9:8);
-  list=STAGES.filter(t=>ok(t)&&(keep.includes(t.k)||t.k=='inherit')).map(t=>({...t}));
+  list=STAGES.filter(t=>ok(t)&&(keep.includes(t.k)||t.k=='inherit'||t.k=='event2'&&age<=38)).map(t=>({...t}));
   /* 要不要結婚、成家，是第一個路口；25 歲前起步先走職涯，家庭安排放到 25 歲左右 */
   const young=age<25;
   list.sort((a,b)=>(b.k=='family')-(a.k=='family'));
@@ -924,13 +971,14 @@ function stage(){
  seedRng((S.seed+idx*7919)>>>0);
  S.age=st.at;Y=st.y;
  let intro='',opts;
- if(st.k=='event'){
-  const w=[['layoff',S.age>=S.ret?0:S.civ?.3:1+(S.unst||0)],['sick',1+(S.h<50?1:0)+(S.h<30?1:0)+(S.chr?1:0)+(S.bmiC==3?1:0)+(S.ill==2?1:0)],['parent',1+(S.care?1:0)+(S.sib?0:1)],['widow',S.mar?.05:0]];
+ if(st.k=='event'||st.k=='event2'){
+  const W=st.k=='event2'?[['promo',S.age<S.ret&&!S.fire?2:0],['poach',S.age<S.ret&&S.age<58&&!S.free&&!S.fire&&!S.civ?1.5:0],['windfall',1.2],['scam',1],['crash',1],['evict',S.rent&&!S.own?1:0]]:[['layoff',S.age>=S.ret?0:S.civ?.3:1+(S.unst||0)],['sick',1+(S.h<50?1:0)+(S.h<30?1:0)+(S.chr?1:0)+(S.bmiC==3?1:0)+(S.ill==2?1:0)],['parent',1+(S.care?1:0)+(S.sib?0:1)],['widow',S.mar?.05:0],['scam',.5],['crash',.5],['evict',S.rent&&!S.own?.6:0]];
+  const w=W.filter(x=>!(S.evDone||[]).includes(x[0]));
   let r=rnd()*w.reduce((a,b)=>a+b[1],0),key='layoff';
   for(const [k,v] of w){if((r-=v)<0){key=k;break}}
-  const ev=EVENTS[key],pre=ev.pre(S);EVK=key;
+  const ev=EVENTS[key],pre=ev.pre(S);EVK=key;(S.evDone=S.evDone||[]).push(key);
   const m=pre.abs!=null?pre.abs:(pre.m||0)*S.inc/4;S.cash+=m;S.h=cl(S.h+(pre.h||0));jAdd(S,ev.t,pre.j||0);if(pre.w){S.mar=0;S.wid=1}
-  cur={t:ev.t,o:ev.o};
+  cur={t:ev.t,o:ev.o.filter(o=>!o.show||o.show(S)).map(o=>o.dyn?o.dyn(S,o):o)};
   intro=`<div class="tip" style="margin:8px 0"><b>${ev.t}</b><span class="sm">　${one(pre.x)}</span><span class="dt"><br>${pre.x}${ev.why(S)}</span><div class="dl dt"><span class="${m>0?'up':'dn'}">資產 ${m>0?'+':''}${fmt(m)}</span>${pre.h?`<span class="dn">健康 ${pre.h}</span>`:''}${pre.j?`<span class="dn">幸福 ${pre.j}</span>`:''}</div></div><p>你會怎麼應對？</p>`;
  }else if(st.k=='aged'){
   const a=agedOpts(S),e=a.e;if(e.w){S.mar=0;S.wid=1}S.cash+=e.m||0;S.h=cl(S.h+(e.h||0));jAdd(S,e.t,e.j||0);
@@ -942,7 +990,7 @@ function stage(){
  if(SIL){const q=SILQ[idx]||{},k=cur.o.findIndex(o=>o.t==q.t);return pick(k>=0?k:Math.min(q.i||0,cur.o.length-1))}
  let bub='',rest=intro;{const m1=rest.match(/^<p>([\s\S]*?)<\/p>/);if(m1){bub=m1[1];rest=rest.slice(m1[0].length)}else{const m2=rest.match(/<p>([^<]*)<\/p>$/);if(m2){bub=m2[1];rest=rest.slice(0,-m2[0].length)}}}
  if(bub&&one(bub)!==bub)bub=`<span class="dt">${bub}</span><span class="sm">${one(bub)}</span>`;
- app.innerHTML=scene(st.k,st.k=='event'?'zap':STI[st.k]||'signpost',phase(S.age),bub,cur.t,'',st.k=='event'?(EIMG[EVK]||''):undefined).replace('class="scene"','class="scene q"')+hud()+(rest.trim()?`<div class="card${st.k=='event'||st.k=='aged'?'':' dt'}">${rest}</div>`:'')+`<p class="sec">${ic('signpost')}你會怎麼選？</p><div class="og">${cur.o.map((o,i)=>{const x=o.x&&o.x(S);return `<button class="opt" data-i="${i}"><span class="oh">${(m=>m?`<span class="oi pic">${pic(m,'oi',1)}</span>`:`<span class="oi"${oiS(st.k)}>${ic(optIcon(o.t,st.k))}</span>`)(optImg(o.t))}<b>${o.t}</b></span><span class="od dt">${o.d}</span>${x?`<span class="xs dt">・${x}</span>`:''}${o.p?`<span class="od sm">好處：${short(o.p)}<br>代價：${short(o.r)}</span>`:''}</button>`}).join('')}</div>${diary()}`;
+ app.innerHTML=scene(st.k=='event2'?'event':st.k,/^event/.test(st.k)?'zap':STI[st.k]||'signpost',phase(S.age),bub,cur.t,'',/^event/.test(st.k)?(EIMG[EVK]||''):undefined).replace('class="scene"','class="scene q"')+hud()+(rest.trim()?`<div class="card${/^event/.test(st.k)||st.k=='aged'?'':' dt'}">${rest}</div>`:'')+`<p class="sec">${ic('signpost')}你會怎麼選？</p><div class="og">${cur.o.map((o,i)=>{const x=o.x&&o.x(S);return `<button class="opt" data-i="${i}"><span class="oh">${(m=>m?`<span class="oi pic">${pic(m,'oi',1)}</span>`:`<span class="oi"${oiS(st.k)}>${ic(optIcon(o.t,st.k))}</span>`)(optImg(o.t))}<b>${o.t}</b></span><span class="od dt">${o.d}</span>${x?`<span class="xs dt">・${x}</span>`:''}${o.p?`<span class="od sm">好處：${short(o.p)}<br>代價：${short(o.r)}</span>`:''}</button>`}).join('')}</div>${diary()}`;
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
  window.scrollTo(0,0);
  preloadNext();
