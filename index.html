@@ -211,7 +211,7 @@ html.simple .dt:not(.all .dt),html:not(.simple) .sm,.all .sm{display:none!import
 <main id="app"><p class="mut">載入中…</p></main>
 <p id="live" class="sr" role="status" aria-live="polite"></p>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.75 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.76 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -285,7 +285,10 @@ const careCost=(mo,yrs,ahead)=>Math.round(mo*12*yrs*careMul(ahead));
 const parCare=(s,mo)=>Math.round(careCost(mo,LTC.avg,careAhead(s))/(1+(s.sib||0)));
 const careNote=(mo,yrs,s,share)=>`照顧約 ${yrs} 年，加上照護成本每年多漲 1.5%（約 ×${careMul(careAhead(s)).toFixed(2)}），${share?'和手足分攤後':''}你要出約 ${fmt(share?parCare(s,mo):careCost(mo,yrs,careAhead(s)))}。`;
 /* 儲蓄率校準：2025 年每戶可支配所得平均 121 萬（中位數 101.8 萬）、消費 92 萬、儲蓄 29 萬，儲蓄率 23.96%。遊戲預設取 24%，錢的路口各選擇以它為中心上下調整，疊加後最高 35%（去掉極端值）。收入成長和投資報酬都是實質（不另算物價），數字公開在假設頁。 */
-const SAVE={base:.24,max:.35};
+const SAVE={base:.24,max:.35,fix:1.25,ref:5};
+/* 固定生活成本：每月約 1.25 萬的基本開銷（房租、吃飯、交通）不會跟著收入變少，只有超過它的部分照存錢比例存，再換算成月收入 5 萬（114 年全體年薪中位數 60.2 萬）時剛好等於存錢比例。結果收入低的人實際存得比例較低、收入高的較高。
+   校準：富達 2021 台灣調查女性收入約男性 83%、存款約 78%；(0.83M−F)/(M−F)=0.78 得 F≈0.23M，以男性月薪約 5.5 萬算 F≈1.25 萬。性別本身不進公式，差距全來自收入。 */
+const saveMo=s=>s.rate*Math.max(0,s.inc-SAVE.fix)*SAVE.ref/(SAVE.ref-SAVE.fix);
 /* 婚育窗口：平均初婚年齡男 33.1、女 31.1 歲（內政部 113 年／2024 年），一人戶約占 40.5%（內政部 2025 年）；2025 年總生育率 0.695。窗口只是參考，不是保證或判定：和平均差 3 歲內算「接近平均」。 */
 const MARR={m:33.1,f:31.1,w:3},TFR=.695,ONE=40.5;
 const marrWin=s=>{const avg=s.sex?MARR.f:MARR.m,d=Math.round((s.age-avg)*10)/10,a=Math.abs(d);
@@ -329,6 +332,7 @@ function srcHTML(){return `${scene('start','book-open',['sparkles','資料來源
  <div class="card"><div class="ph"><span class="oi">${ic('wallet')}</span><div><p class="mut" style="margin:0">遊戲的假設</p><h2 style="margin:0;font-size:19px">儲蓄率和成長率怎麼設定</h2></div></div>
   <p>2025 年每戶可支配所得平均 121 萬（中位數 101.8 萬），消費 92 萬，儲蓄 29 萬，儲蓄率 23.96%。遊戲的每月存錢比例預設取 ${Math.round(SAVE.base*100)}%，「錢和保障」路口的各個選擇以它為中心上下調整（例如月光族 5%、先存預備金 25%、儲蓄險 28%），多個選擇疊加後最高算 ${Math.round(SAVE.max*100)}%，不讓極端值把結果拉偏。</p>
   <p><b>成長和報酬也公開在這裡：</b>收入每年成長 1.3 到 2.5%（穩定正職 1.5%、跳槽 2.5%）；存款報酬約 1 到 1.5%、基金和投資型保單約 3%、定期定額 ETF 約 5%、重壓高風險投資平均 3% 但波動很大。這些都當成扣掉物價之後的數字，遊戲不另算一般物價上漲。</p>
+  <p><b>固定生活成本：</b>每月約 ${SAVE.fix} 萬的基本開銷不會跟著收入變少，所以存錢比例是以月收入 ${SAVE.ref} 萬為準；收入比這低，實際存下的比例會低一些（月收入 3 萬約存到設定的 ${Math.round((3-SAVE.fix)/3*SAVE.ref/(SAVE.ref-SAVE.fix)*100)}%），收入高則多一些。同樣的選擇，收入少的人存得慢，是因為收入和固定開銷，不是因為性別。</p>
   <p class="mut" style="margin:0">家庭儲蓄率是兩人以上家庭的平均，個人的存錢比例差很多，這裡只拿來當預設的中心。</p></div>
  <div class="card"><div class="ph"><span class="oi">${ic('piggy-bank')}</span><div><p class="mut" style="margin:0">遊戲的假設</p><h2 style="margin:0;font-size:19px">退休金地板怎麼設定</h2></div></div>
   <p>勞保老年年金平均月領約 19,312 元（65 歲起全額）、新制勞退平均月領約 6,332 元（60 歲起），合計約 ${penMo.toFixed(2)} 萬。退休後的生活費先用它補，剩下的缺口才由個人資產提領，所以願景的「退休目標」，是扣掉勞保勞退後要自己準備的錢。遊戲裡退休後每年的生活缺口會逐年從存款扣掉，退休後的錢也改成保守配置（報酬每年最多 4%），所以結局看的是 80 歲時還剩多少：至少要留 300 萬醫療和長照準備，再加上之後幾年的生活缺口。</p>
@@ -1142,7 +1146,7 @@ function pick(i){
  if(!work&&S.fireAt&&S.age<60&&!S.fr){S.j=cl(S.j-.8*Math.min(Y,60-S.age));if(!S.fireN){S.fireN=1;S.note=(S.note?S.note+' ':'')+'不用上班的新鮮感過了，沒有工作也沒有固定的朋友圈，日子開始有點空。'}}
  /* 退休後：生活水準見 livMo（租屋多 3 成），勞退 60 歲、勞保 65 歲起補上，不夠的從存款扣 */
  if(!work){const pm=((S.age>=60?PEN.rp+(S.civ?PEN.civ:0):0)+(S.age>=65?PEN.lab:0))*(S.penK||1);S.cash-=Math.max(0,livMo(S)-pm)*12*Y}
- if(work){S.cash+=S.inc*12*Y*S.rate;S.spIn=(S.spIn||0)+S.inc*12*Y*(S.spR||0);S.spGr=(S.spGr||0)+(S.spR?S.inc*12*Y*(S.sex?65.6/55.3:55.3/65.6):0)}
+ if(work){S.cash+=saveMo(S)*12*Y;S.spIn=(S.spIn||0)+S.inc*12*Y*(S.spR||0);S.spGr=(S.spGr||0)+(S.spR?S.inc*12*Y*(S.sex?65.6/55.3:55.3/65.6):0)}
  /* 起點待業中：找工作的這段時間靠存款和失業給付（約薪水 6 成，最多 6 個月）；年紀越大越久、重回職場的薪水也越容易打折，學歷和專業能縮短 */
  if(S.jobless==1){S.jobless=2;const mo=Math.max(2,(S.age0<35?3:S.age0<45?6:9)-(S.edu==2?2:S.edu==1?1:0)),cut=S.age0<35?.97:S.age0<45?.92:.88;S.joblessMo=mo;S.joblessCut=cut;
   S.cash-=S.inc*mo*.45;S.inc=Math.round(S.inc*cut*10)/10;S.j=cl(S.j-3);if(S.jobT===3)S.jobT=0;
