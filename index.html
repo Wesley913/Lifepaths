@@ -211,7 +211,7 @@ html.simple .dt:not(.all .dt),html:not(.simple) .sm,.all .sm{display:none!import
 <main id="app"><p class="mut">載入中…</p></main>
 <p id="live" class="sr" role="status" aria-live="polite"></p>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.73 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.74 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -257,8 +257,9 @@ const gapNeed=(gross,ret,hz)=>Math.max(30,Math.round(gross-penTotal(ret,hz))); /
 const HZ=s=>Math.round(LIFE[s.sex?1:0])+5; /* 退休金準備到平均壽命再多 5 年，因為約一半的人活得比平均久 */
 const PAY=[[25,'未滿 25 歲',45.8],[30,'25 到 29 歲',55.3],[40,'30 到 39 歲',62.5],[50,'40 到 49 歲',66.0],[65,'50 到 64 歲',61.6],[999,'65 歲以上',46.3]]; /* 主計總處 114 年全時受僱員工年薪中位數（萬） */
 /* 孩子養到大學畢業約 500 萬，兩人依男女年薪中位數（114 年：男 65.6、女 55.3 萬）比例分攤；願景、理財卡、家庭路口、結局差額都用這一組 */
-const KIDC=500,KID_CARE=60,kidCost=s=>s.hm?KIDC-KID_CARE:Math.round(KIDC*(s.sex?55.3:65.6)/(65.6+55.3));
-/* 一方全職在家（hm=1 玩家在家、hm=2 配偶在家）：只有一份薪水，養育費由這份薪水全付，但孩子小時候不用托育費（約 60 萬，作者估計：托育每月約 1.5 到 2 萬、約 3 年） */
+/* 一方全職在家：托嬰、幼兒園前後和課後照顧、外食和家務外包都省下來，約 150 萬 */
+const KIDC=500,KID_CARE=150,kidCost=s=>s.hm?KIDC-KID_CARE:Math.round(KIDC*(s.sex?55.3:65.6)/(65.6+55.3));
+/* 一方全職在家（hm=1 玩家在家、hm=2 配偶在家）：只有一份薪水，養育費由這份薪水全付，但托育、課後照顧和外食家務可以省下約 150 萬（作者估計：托嬰每月約 1.5 到 2 萬約 3 年，加上課後照顧和家務外包） */
 const spInc=s=>Math.round(s.inc*(s.sex?65.6/55.3:55.3/65.6)*10)/10;
 /* 房產粗算：總價 HP（買房 1000 萬、小坪數或中古屋 600 萬），頭期 2 成，其餘房貸 30 年平均還本；不計利息和房價漲跌。結局資產加回「房價 − 剩餘房貸」；存款低於 DEBT_FLOOR 就賣房或債務協商，不再往下滾 */
 const HP={big:1000,small:600},DEBT_FLOOR=-200,HFLOOR=10,homeNet=s=>s.hp?Math.round(s.hp-s.hp*.8*(s.mY||0)/30):0,
@@ -657,8 +658,8 @@ const STAGES=[
  {t:'結婚，不生小孩',d:'兩人生活',show:s=>!s.mar,x:s=>(s.age>=45?LATE_MAR:'')+(s.sex?'女性平均壽命 84.75 歲，比男性多約 7 年，就算結婚，晚年也可能獨居一段時間。':''),p:'有伴互相照顧，雙薪分攤生活費，沒有教養支出，退休準備相對寬裕。',r:'價值觀和財務觀念不合會吵架，離婚時財產要重新分配；老後一方先走，另一方仍會獨居。',tip:'婚前就談好家用分攤方式和共同的存錢目標。',lv:0,fx:{j:10},f:s=>{s.mar=1;s.rate+=.04;s.spR=(s.spR||0)+.04}},
  {t:'結婚，先談好婚前財產',d:'有感情，也有界線',show:s=>!s.mar&&rich(s),x:()=>'依民法，婚前財產本來就不列入離婚時的剩餘財產分配，但婚後混在一起用、或婚前財產產生的收益，常常說不清楚。也可以到法院登記「分別財產制」，連婚後各自賺的錢都分開算。',p:'錢的界線一開始就清楚，之後比較不會因為錢吵架，也不怕有人衝著你的錢來。',r:'談錢可能傷感情，對方會覺得不被信任；分別財產制下，收入較少的一方保障比較少。',tip:'婚前財產的帳戶分開、留好紀錄；要不要登記分別財產制，兩個人一起決定。',lv:0,fx:{j:7},f:s=>{s.mar=1;s.pnup=1;s.rate+=.04;s.spR=(s.spR||0)+.04}},
  {t:'結婚並生小孩',d:'組成家庭',show:s=>!s.kid&&s.age<=(s.sex?43:50),x:s=>babyNote(s)+`2025 年總生育率 ${TFR}，平均每位女性一生約生 ${TFR} 個孩子，生不生、什麼時候生都不一定能如願，也不必當成一定要做的事。`+(s.sex?'女性生育後常面臨職涯中斷或薪資下降，育兒和家務也常多落在女性身上，要先和伴侶談好分工。':'育兒和家務需要兩個人一起分擔，不只是負責賺錢。'),p:'家庭的成就感與陪伴，老後比較可能有家人關心、協助處理醫療和財務大事。',r:'教養支出長達 20 年以上，會排擠退休準備；孩子長大可能在外地，不一定能照顧你。',tip:'孩子出生後檢查壽險額度，教育費用和退休金分開存。',lv:1,fx:{j:12,h:-3},f:s=>{s.mar=1;s.kid=1;s.rate+=.04;s.spR=(s.spR||0)+.04;s.kidY=20}},
- {t:'我全職在家顧家，另一半負責賺錢',d:'家裡只靠另一半的薪水',show:s=>!s.hm&&s.age<=50&&s.age<s.ret&&(s.kid||s.age<=(s.sex?43:50)),x:s=>`另一半的收入依男女收入中位數比例粗估，約每月 ${spInc(s)} 萬，之後家裡的存錢都靠這份薪水。`+(s.kid?'':'這個選擇也包含生小孩。')+(s.mar?'':'這也代表要先找到願意一起這樣安排的伴侶。'),p:'孩子小時候自己帶，不用付托育費（約省 60 萬），陪伴孩子和家人的時間多，家裡的步調比較從容。',r:'自己的勞保和勞退中斷，只剩國民年金，老年給付會少很多；全家收入只靠另一半，對方失業、生病或過世時衝擊最大。離婚時可以請求剩餘財產分配，但自己名下的積蓄少；離開職場多年，想再回去也比較難。',tip:'請另一半保足壽險和失能險；兩人約定每月撥一筆錢，存在你自己名下；國民年金按時繳，在家期間保留一點進修或兼職，回職場比較容易。',lv:1,fx:{j:10},f:s=>{if(s.mar&&s.spR){s.rate-=s.spR;s.spR=0}s.mar=1;if(!s.kid){s.kid=1;s.kidY=20}s.hm=1;s.incOwn=s.inc;s.inc=spInc(s);s.penK=.6}},
- {t:'另一半全職在家顧家，我負責賺錢',d:'家裡只靠我的薪水',show:s=>!s.hm&&s.age<s.ret&&(s.kid||s.age<=(s.sex?43:50)),x:s=>(s.kid?'':'這個選擇也包含生小孩。')+(s.mar?'':'這也代表要先找到願意一起這樣安排的伴侶。')+'你的薪水要養兩個大人'+(s.kid?'和孩子':'，加上之後的孩子')+'，存錢比例會比雙薪家庭低。',p:'孩子小時候由另一半帶，不用付托育費（約省 60 萬），家人相處的時間多，回家有人照應。',r:'你是家裡唯一的收入，失業、生病或意外時全家一起受影響；另一半的勞保和勞退中斷，老後給付少，兩人的退休都要靠你準備。',tip:'自己保足壽險和失能險，預備金存到 6 到 12 個月；每月撥一筆錢存在另一半名下，讓對方也有自己的退休準備。',lv:1,fx:{j:10},f:s=>{if(s.mar&&s.spR){s.rate-=s.spR;s.spR=0}s.mar=1;if(!s.kid){s.kid=1;s.kidY=20}s.hm=2;s.rate-=.01}},
+ {t:'我全職在家顧家，另一半負責賺錢',d:'家裡只靠另一半的薪水',show:s=>!s.hm&&s.age<=50&&s.age<s.ret&&(s.kid||s.age<=(s.sex?43:50)),x:s=>`另一半的收入依男女收入中位數比例粗估，約每月 ${spInc(s)} 萬，之後家裡的存錢都靠這份薪水。`+(s.kid?'':'這個選擇也包含生小孩。')+(s.mar?'':'這也代表要先找到願意一起這樣安排的伴侶。'),p:'孩子小時候自己帶，不用付托育、課後照顧和外食家務的錢（約省 150 萬），陪伴孩子和家人的時間多，家裡的步調比較從容。',r:'自己的勞保和勞退中斷，只剩國民年金，老年給付會少很多；全家收入只靠另一半，對方失業、生病或過世時衝擊最大。離婚時可以請求剩餘財產分配，但自己名下的積蓄少；離開職場多年，想再回去也比較難。',tip:'請另一半保足壽險和失能險；兩人約定每月撥一筆錢，存在你自己名下；國民年金按時繳，在家期間保留一點進修或兼職，回職場比較容易。',lv:1,fx:{j:12},f:s=>{if(s.mar&&s.spR){s.rate-=s.spR;s.spR=0}s.mar=1;if(!s.kid){s.kid=1;s.kidY=20}s.hm=1;s.rate+=.01;s.incOwn=s.inc;s.inc=spInc(s);s.penK=.6}},
+ {t:'另一半全職在家顧家，我負責賺錢',d:'家裡只靠我的薪水',show:s=>!s.hm&&s.age<s.ret&&(s.kid||s.age<=(s.sex?43:50)),x:s=>(s.kid?'':'這個選擇也包含生小孩。')+(s.mar?'':'這也代表要先找到願意一起這樣安排的伴侶。')+'你的薪水要養兩個大人'+(s.kid?'和孩子':'，加上之後的孩子')+'，存錢比例會比雙薪家庭低。',p:'孩子小時候由另一半帶，不用付托育、課後照顧和外食家務的錢（約省 150 萬），家人相處的時間多，回家有人照應。',r:'你是家裡唯一的收入，失業、生病或意外時全家一起受影響；另一半的勞保和勞退中斷，老後給付少，兩人的退休都要靠你準備。',tip:'自己保足壽險和失能險，預備金存到 6 到 12 個月；每月撥一筆錢存在另一半名下，讓對方也有自己的退休準備。',lv:1,fx:{j:12},f:s=>{if(s.mar&&s.spR){s.rate-=s.spR;s.spR=0}s.mar=1;if(!s.kid){s.kid=1;s.kidY=20}s.hm=2;s.rate+=.01}},
  {t:'孩子的教育全力投入',d:'補習才藝都安排',show:s=>s.kid&&s.age<56,p:'孩子資源多，選擇比較多元。',r:'教育費用排擠自己的退休金，未來可能反而要靠孩子養。',tip:'先顧好自己的退休金，再決定教育預算。',lv:2,fx:{m:-60,j:4},f:s=>{s.rate-=.05}},
  {t:'適度花費，教孩子理財',d:'把錢用在刀口上',show:s=>s.kid&&s.age<56,p:'家庭財務平衡，孩子從小學會管理金錢。',r:'可能被親友比較，需要堅持自己的步調。',tip:'讓孩子有固定零用錢，從小練習記帳和儲蓄。',lv:0,fx:{m:-20,j:6}},
  {t:'開始照顧年邁父母',d:'回頭陪伴家人',x:s=>s.sib?`你有${s.sib>1?'兩位以上':'一位'}手足，費用和時間可以分攤，但要先講好怎麼分，否則容易吵架。`:'你是獨生，照顧責任和費用幾乎都落在你身上。',p:'陪伴家人的時間多，少一點遺憾。',r:'照顧費用和時間會壓縮工作與存錢，長期照顧容易身心疲累。',tip:'先撥 1966 長照專線了解可申請的服務，和手足講好分工。',lv:1,fx:{m:-20,j:5,h:-4},f:s=>{s.care=1}},
@@ -890,6 +891,20 @@ const PRESETS=[
  {n:'單身租屋族',v:{'#age':40,'#inc':4.5,'#ast':250,'#mar':0,'#kid':0,'#sib':1,'#inh':1,'#hp':1,'#par':0,'#rr-jobT':0,'#rr-insT':2,'#rr-live':0}},
  {n:'準退休',v:{'#age':57,'#inc':6,'#ast':1200,'#mar':1,'#kid':1,'#sib':2,'#inh':0,'#hp':1,'#par':0,'#rr-jobT':0,'#rr-insT':3,'#rr-live':1}},
  {n:'隨機人生',r:1}];
+/* 挑戰模式：每個情境一個固定目標，起點數字可以微調，目標不變；達成會留一枚徽章（只存在這台裝置） */
+const LS_BADGE='lrk-badge';
+const CHALS=[
+ {id:'fresh',n:'新鮮人',t:'人生規劃分數 75 分以上',chk:R=>({ok:R.score>=75,gap:`還差 ${75-R.score} 分`})},
+ {id:'lost25',n:'25 歲迷茫',t:'找到方向：財務和幸福都到 70 分以上',chk:R=>({ok:R.fin>=70&&R.j>=70,gap:[R.fin<70?`財務差 ${70-R.fin} 分`:'',R.j<70?`幸福差 ${70-R.j} 分`:''].filter(Boolean).join('、')})},
+ {id:'single35',n:'35 歲單身',t:'一個人也安心到老：老後照顧 60 分以上，最後資產 500 萬以上',chk:R=>({ok:R.care>=60&&R.cash>=500,gap:[R.care<60?`老後照顧差 ${60-R.care} 分`:'',R.cash<500?`資產差 ${fmt(500-R.cash)}`:''].filter(Boolean).join('、')})},
+ {id:'jobless43',n:'43 歲失業',t:'重新站穩：最後資產 800 萬以上，抗風險 60 分以上',chk:R=>({ok:R.cash>=800&&(R.res==null||R.res>=60),gap:[R.cash<800?`資產差 ${fmt(800-R.cash)}`:'',R.res!=null&&R.res<60?`抗風險差 ${60-R.res} 分`:''].filter(Boolean).join('、')})},
+ {id:'debt30',n:'月薪 3 萬負債',t:'翻身：還清負債，最後資產 500 萬以上',chk:R=>({ok:R.cash>=500&&!(R.S.dYrs>0),gap:[R.S.dYrs>0?'負債還沒還完':'',R.cash<500?`資產差 ${fmt(500-R.cash)}`:''].filter(Boolean).join('、')})},
+ {id:'dual',n:'雙薪家庭',t:'孩子養大，最後資產 800 萬以上',chk:R=>({ok:R.cash>=800,gap:`資產差 ${fmt(800-R.cash)}`})},
+ {id:'rent40',n:'單身租屋族',t:'租屋到老也安心：居住安全 60 分以上，最後資產 500 萬以上',chk:R=>({ok:(R.home==null||R.home>=60)&&R.cash>=500,gap:[R.home!=null&&R.home<60?`居住安全差 ${60-R.home} 分`:'',R.cash<500?`資產差 ${fmt(500-R.cash)}`:''].filter(Boolean).join('、')})},
+ {id:'preret',n:'準退休',t:'退休後過得安穩：最後資產 600 萬以上，健康 60 分以上',chk:R=>({ok:R.cash>=600&&R.h>=60,gap:[R.cash<600?`資產差 ${fmt(600-R.cash)}`:'',R.h<60?`健康差 ${60-R.h} 分`:''].filter(Boolean).join('、')})}];
+const chalOf=id=>CHALS.find(c=>c.id==id);
+const badges=()=>{try{return JSON.parse(localStorage.getItem(LS_BADGE)||'{}')||{}}catch(e){return {}}};
+let CHAL=null;
 function presetVals(p){if(!p.r)return p.v;const R=(a,b)=>a+Math.random()*(b-a),age=Math.round(R(22,60)),inc=Math.round(R(2.8,7.5)*2)/2,
  ast=Math.round((Math.random()<.12?-R(20,300):inc*12*(age-22)*R(.05,.45))/10)*10;
  return {'#age':age,'#inc':inc,'#ast':ast,'#mar':+(Math.random()<(age<30?.25:.6)),'#kid':+(Math.random()<(age<30?.15:.5)),'#sib':Math.floor(R(0,3)),'#inh':Math.floor(R(0,4)),'#hp':Math.random()<.15?2:Math.floor(R(0,2)),'#par':Math.random()<.6?0:Math.floor(R(1,3)),'#sex':Math.floor(R(0,2)),'#rr-jobT':Math.floor(R(0,3)),'#rr-insT':Math.floor(R(0,4)),'#rr-live':Math.floor(R(0,4))}}
@@ -913,6 +928,11 @@ function start(){
   <p class="mut" style="margin:0 0 6px">懶得填？先選一個常見的人生處境，數字會自動帶入，之後還可以改。</p>
   <div role="group" aria-label="快速開局" style="margin-bottom:6px">${PRESETS.map((p,i)=>`<button class="chip" data-ps="${i}">${p.n}</button>`).join('')}</div>
   <p class="mut" id="ps-m" role="status" style="margin:0 0 8px"></p>
+  <details id="chw" style="margin:0 0 10px"${CHAL?' open':''}><summary><b>${ic('trophy')}挑戰模式</b>${(n=>n?`<span class="mut">（已拿到 ${n} 枚徽章）</span>`:'')(Object.keys(badges()).filter(k=>chalOf(k)).length)}</summary>
+   <p class="mut" style="margin:4px 0 6px">每個情境有一個固定目標。起點數字會自動帶入，可以微調，目標不變；走到結局會看到達成了沒，達成就拿到一枚徽章。</p>
+   <ul class="chl" style="list-style:none;padding:0;margin:0">${CHALS.map(c=>{const b=badges()[c.id];return `<li style="display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--ln)"><div><b>${c.n}</b>${b?` <span class="up">${ic('trophy')}已達成</span>`:''}<br><span class="mut" style="font-size:14px">目標：${c.t}</span></div><button class="act" data-ch="${c.id}" style="flex:none">${CHAL==c.id?'挑戰中':'接受挑戰'}</button></li>`}).join('')}</ul>
+   <p class="mut" id="ch-m" role="status" style="margin:6px 0 0">${CHAL?`挑戰中：「${chalOf(CHAL).n}」，目標是${chalOf(CHAL).t}。<button class="lnk" id="ch-x">取消挑戰</button>`:''}</p>
+  </details>
   <div class="row">
    <div><label for="age">目前年齡</label><input id="age" type="number" inputmode="numeric" min="18" max="65" value="30"></div>
    <div><label for="inc">月收入（萬）</label><input id="inc" type="number" inputmode="decimal" min="0" step="0.5" value="4"></div>
@@ -948,7 +968,11 @@ function start(){
   <button class="lnk" id="gshare" style="display:block;margin:10px auto 0">分享遊戲</button><p class="mut" id="gshare-m" role="status" style="text-align:center;margin:0"></p>
  </div>`;
  {const u=location.origin+location.pathname,t='人生路口：看清現在的位置，再選下一步。',gm=$('#gshare-m');$('#gshare').onclick=()=>{if(navigator.share)navigator.share({title:'人生路口',text:t,url:u}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(t+' '+u):Promise.reject()).then(()=>gm.textContent='已複製連結',()=>gm.textContent='請手動複製網址列的連結')}}
- app.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{const P=PRESETS[+b.dataset.ps],v=presetVals(P);
+ const fill=v=>{app.querySelectorAll('[id^="p-"],[id^="rr-"]').forEach(e=>e.value='');['#ht','#wt'].forEach(k=>{const e=$(k);if(e)e.value=''});Object.keys(v).forEach(k=>{const e=$(k);if(e)e.value=v[k]})};
+ const chUI=()=>{app.querySelectorAll('[data-ch]').forEach(x=>x.textContent=CHAL==x.dataset.ch?'挑戰中':'接受挑戰');const c=CHAL&&chalOf(CHAL);$('#ch-m').innerHTML=c?`挑戰中：「${c.n}」，目標是${c.t}。數字可以微調，準備好就按最下面的按鈕。<button class="lnk" id="ch-x">取消挑戰</button>`:'';const x=$('#ch-x');if(x)x.onclick=()=>{CHAL=null;chUI()}};
+ app.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const c=chalOf(b.dataset.ch),P=PRESETS.find(p=>p.n==c.n);if(P)fill(presetVals(P));CHAL=c.id;$('#ps-m').textContent='';chUI()});
+ {const x=$('#ch-x');if(x)x.onclick=()=>{CHAL=null;chUI()}}
+ app.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{const P=PRESETS[+b.dataset.ps],v=presetVals(P);CHAL=null;chUI();
   app.querySelectorAll('[id^="p-"],[id^="rr-"]').forEach(e=>e.value='');['#ht','#wt'].forEach(k=>{const e=$(k);if(e)e.value=''});
   Object.keys(v).forEach(k=>{const e=$(k);if(e)e.value=v[k]});$('#ps-m').textContent=`已帶入「${P.n}」${P.d?`（${P.d}）`:''}：${v['#age']} 歲、月收入 ${v['#inc']} 萬、淨資產 ${fmt(v['#ast'])}。可以再改，準備好就按最下面的按鈕。`});
  $('#go').onclick=()=>{
@@ -958,7 +982,7 @@ function start(){
    if(!(ic0>=.5))er.push(['#inc','月收入請填 0.5 萬以上。目前沒有固定收入的話，填平均每月能運用的錢。']);
    const ve=$('#verr');ve.hidden=!er.length;ve.textContent=er.map(x=>x[1]).join('');
    if(er.length){$(er[0][0]).focus();ve.scrollIntoView&&ve.scrollIntoView({block:'center'});return}}
-  const m={};FIELDS.concat(RR?RR.EXTRA_FIELDS.map(f=>'#rr-'+f.id):[],PAST_F).forEach(k=>{const e=$(k);m[k]=e?e.value:''});
+  const m={};FIELDS.concat(RR?RR.EXTRA_FIELDS.map(f=>'#rr-'+f.id):[],PAST_F).forEach(k=>{const e=$(k);m[k]=e?e.value:''});m['#chal']=CHAL||'';
   try{localStorage.setItem(LS_START,JSON.stringify(m))}catch(e){}
   newGame(m,Math.floor(Math.random()*2**31));
   check();
@@ -1014,7 +1038,7 @@ function newGame(m,sd){
   if(rg&&rg.at>54){if(age<55){gap=1;lay()}
    if(list.find(t=>t.k=='retage').at>54){const mv=list.filter(t=>t.k=='retire'||t.k=='retage'),rest=list.filter(t=>!mv.includes(t));early=1;
     for(let pos=rest.length;pos>=1;pos--){list=rest.slice(0,pos).concat(mv,rest.slice(pos));lay();if(list.find(t=>t.k=='retage').at<=54)break}}}
-  S.map=m;S.seed=sd;S.picks=[];
+  S.map=m;S.seed=sd;S.picks=[];if(chalOf(m['#chal']))S.chal=m['#chal'];
 }
 
 /* 現況檢查：當前建議方向＋抗風險能力 */
@@ -1376,6 +1400,8 @@ function result(){
  const score=Math.round(cl(wavg!=null?wavg-pen:r1?fin*.3+S.h*.2+S.j*.15+care*.2+r1.score*.15-pen:fin*.35+S.h*.25+S.j*.2+care*.2-pen));
  const scoreNote=wavg!=null?`總分怎麼算：${Object.keys(SW).map(k=>`${SWN[k]} ${SW[k]}%`).join('、')}，加權平均 ${Math.round(wavg)} 分；存款多時（可動用資產 300 萬起，1,500 萬補滿）會替抗風險、居住安全、老後照顧補回缺口的一部分，最多 8 成，但健康和幸福本身買不到；老後照顧有上限，錢補不過這條線：有伴侶 100、有子女 92、有手足 88、只有朋友或照顧安排 85、都沒有 65；每個高風險選擇扣 ${HI_PEN} 分，最多扣 ${HI_CAP} 分${hi.length?`，這一輪有 ${hi.length} 個，扣 ${pen} 分`:'，這一輪沒有'}。等級只看總分：80 分以上 S、65 到 79 A、50 到 64 B、35 到 49 C、34 以下 D。`:'';
  S._fin=fin;S._care=care;
+ /* 挑戰模式：依情境的固定目標判斷達成沒有 */
+ let CR=null;try{const c=S.chal&&chalOf(S.chal);if(c){const ax={};if(RA)RA.axes.forEach(a=>ax[a.id]=a.s);const R={S,score,fin:Math.round(fin),h:Math.round(S.h),j:Math.round(S.j),care:Math.round(care),cash:Math.round(S.cash),res:ax.res!=null?Math.round(ax.res):null,home:ax.home!=null?Math.round(ax.home):null};CR={c,...c.chk(R)};S._chalR=CR}}catch(e){CR=null}
  if(SIL){SILR={score,fin:Math.round(fin),h:Math.round(S.h),j:Math.round(S.j),care:Math.round(care),res:RA?RA.axes.find(a=>a.id=='res').s:null,home:RA?RA.axes.find(a=>a.id=='home').s:null,wavg:wavg!=null?Math.round(wavg):null,pen,cash:S.cash,spIn:Math.round(S.spIn||0),spGr:Math.round(S.spGr||0),kidPaid:Math.round(S.kidPaid||0),jl:S.jl||[],j0:S.j,hv:S._hv||0,hn:(S.hl||[]).filter(x=>/買房|賣掉房子/.test(x)).length};return}
  let famH='';try{const FR=famReturn(S,fin,care);S._famR=FR;if(FR)famH=`<div class="card"><h2>家庭這筆投資的回報</h2><p>你在家庭安排選了「${FR.stage}」。${FR.line}。</p><p class="mut" style="margin:6px 0 0">其他選擇、報酬和意外都照這一輪，只換家庭這一個路口。</p><p style="margin:6px 0 0">${FR.txt}</p>${FR.det}${FR.jdet}</div>`}catch(e){}
  let visH='';try{visH=visEnd(S,fin,care)}catch(e){visH=''}
@@ -1390,6 +1416,8 @@ function result(){
   const ax=now.ax.map(a=>{const q=prev.ax.find(x=>x[0]==a[0]);return q?`<li>${a[0]} ${q[1]} → ${a[1]}（${sg(a[1]-q[1])}）</li>`:''}).join('');
   cmpH=`<div class="card"><h2>和上一輪比較</h2><p>人生規劃分數 ${prev.score} → <b>${score}</b>（${sg(score-prev.score)}）</p>${prev.set!=now.set?'<p class="mut">上一輪的起點條件不同，比較僅供參考。</p>':''}<ul class="cmp">${ax}</ul>${diff.length?`<p style="margin-top:10px"><b>這一輪改走的路</b></p><ul class="cmp">${diff.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="mut">兩輪的選擇一樣，差異來自隨機的報酬和意外。</p>'}</div>`}
  const G=score>=80?['S','從容自在的人生','錢、健康和家人都顧到了，每一步都走得從容。']:score>=65?['A','穩健前進的人生','大方向穩，只剩幾個小地方值得再補強。']:score>=50?['B','小有缺口的人生','路走得下去，但有幾個缺口要早點補。']:score>=35?['C','風險偏高的人生','風險累積得不少，換個路口也許會不一樣。']:['D','需要重新規劃的人生','這一輪走得辛苦，再選一次，看看哪裡能改。'];
+ let chH='';if(CR){let nb=0;if(CR.ok){const B=badges();if(!B[CR.c.id]){nb=1;B[CR.c.id]={d:new Date().toISOString().slice(0,10),score}};try{localStorage.setItem(LS_BADGE,JSON.stringify(B))}catch(e){}}
+  chH=`<div class="tip" style="margin:12px 0 0;${CR.ok?'':'background:#fff1e0'}"><b>${ic('trophy')}挑戰「${CR.c.n}」：${CR.ok?'達成':'未達成'}</b><br><span class="sm">目標：${CR.c.t}。${CR.ok?(nb?'拿到這個情境的徽章了！':'這個情境的徽章你之前就拿到了。'):`${CR.gap}。可以按「再玩一次」用同樣的起點再挑戰。`}</span></div>`}
  /* 最佳紀錄（同一個起點）和收集到的結局等級，只存在這台裝置 */
  let rec='';try{const B=JSON.parse(localStorage.getItem('lrk-best')||'{}')||{},E=JSON.parse(localStorage.getItem('lrk-ends')||'[]')||[],k=S.set.join(','),ob=B[k];
   const nb=!ob||score>ob.s;if(nb){B[k]={s:score,g:G[0],t:Date.now()};const ks=Object.keys(B).sort((a,b)=>B[b].t-B[a].t);ks.slice(20).forEach(x=>delete B[x])}
@@ -1442,7 +1470,7 @@ function result(){
  app.innerHTML=`<div id="endw"><div class="card"><p class="mut">${Math.round(S.age)} 歲回顧・從 ${S.age0} 歲出發・${S.ret} 歲退休</p>
  <div class="grade"><div class="g">${G[0]}</div><div><p class="mut dt" style="margin:0">人生規劃分數</p><div class="big dt">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2><p class="sm" style="margin:6px 0 0">${G[2]}</p>${priH}${rec}</div>${pic('stat-score').replace('<img ','<img class="gimg" ').replace(/width="120" height="120"/,'width="84" height="84"')}</div>${scoreNote?`<details class="mut dt" style="margin:8px 2px 0"><summary>總分和等級怎麼算</summary>${scoreNote}</details>`:''}
  <p class="mut dt" style="margin:10px 0 0">最後資產 ${fmt(S.cash)}${S._hv?`（含房屋淨值約 ${fmt(S._hv)}，房價扣掉剩餘房貸）`:''}，財務等級「${finTier(S.cash,need)}」。退休後每年的生活費抓起薪和最高月薪平均的 7 成（約 ${livMo(S).toFixed(1)} 萬／月${rentAll?'，租屋多 3 成':''}），勞退 60 歲、勞保年金 65 歲起補上（合計約 ${penMo.toFixed(2)} 萬／月）${S.penK<1?`，你在家顧家的那幾年勞保勞退中斷，這裡只算 ${Math.round(S.penK*100)}%`:''}，不夠的部分已經逐年從存款扣掉；退休後的錢改成保守配置，報酬每年最多 4%。80 歲時要留的錢約 ${fmt(need)}：${HZ(S)>END?`到 ${HZ(S)} 歲的生活缺口，`:''}加上 300 萬醫療和長照準備。財務分依最後資產是這個目標的幾倍分級：不到一半是不足、一半到 1 倍勉強、1 到 2 倍夠用、2 到 4 倍寬裕、4 到 10 倍富裕，10 倍以上才是富足（滿分）。${S.hl&&S.hl.length?`<br><b>房屋帳目</b>：${S.hl.join('；')}。`:rentAll?'<br><b>房屋帳目</b>：全程租屋，沒有買房，所以沒有房屋淨值。':''}${S.visNeed?`你在願景定的目標約 ${fmt(S.visNeed)}，只用來對照，不影響分數，也不影響「只改一個路口」的結果。`:''}</p>
- <div class="dt">${rrEnd}</div>
+ <div class="dt">${rrEnd}</div>${chH}
  </div>
  <button class="act sm" id="more" style="width:100%;margin-bottom:12px">${ic('scroll-text')}看詳細：分數、資產和每個路口的分析</button>
  <div class="tabs dt" role="tablist" style="--n:${TB.length}">${TB.map((t,i)=>`<button class="tab${i?'':' on'}" role="tab" aria-selected="${!i}" data-t="${i}">${ic(t[0])}${t[1]}</button>`).join('')}</div>
@@ -1460,10 +1488,10 @@ function result(){
  {const pn=$('#shrp'),ta=$('#shrt'),m=$('#shr-m'),im=$('#shr-img'),url=location.origin+location.pathname;let card=null;
  const TY='謝謝你來玩我的遊戲，願妳/你每天快樂，找到自己的幸福';
  const mkCard=async()=>{const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),F='"Noto Sans TC",sans-serif',col=G[0]<'C'?'#1f9d55':G[0]=='B'?'#c98500':'#e0443a';
-  try{await document.fonts.load('700 40px "Noto Sans TC"',G[1]+G[2]+'人生路口你會怎麼走'+TY)}catch(e){}
+  try{await document.fonts.load('700 40px "Noto Sans TC"',G[1]+G[2]+'人生路口你會怎麼走挑戰達成未'+(CR?CR.c.n:'')+TY)}catch(e){}
   x.fillStyle='#fff7e8';x.fillRect(0,0,W,H);x.fillStyle='#ff7a1a';x.fillRect(0,0,W,16);
   x.textAlign='center';x.fillStyle='#2a2118';x.font='700 56px '+F;x.fillText('人生路口',W/2,120);
-  x.fillStyle='#7a6a55';x.font='400 30px '+F;x.fillText('看清現在的位置，再選下一步',W/2,172);
+  x.fillStyle='#7a6a55';x.font='400 30px '+F;x.fillText(CR?`挑戰：${CR.c.n}・${CR.ok?'達成':'未達成'}`:'看清現在的位置，再選下一步',W/2,172);
   await new Promise(r=>{const g=new Image();g.onload=()=>{x.drawImage(g,W/2-190,230,380,380);r()};g.onerror=r;g.src='img/ending-retired-life.webp'});
   x.fillStyle=col;x.font='700 230px '+F;x.fillText(G[0],W/2,880);
   x.fillStyle='#2a2118';x.font='700 66px '+F;x.fillText(G[1],W/2,990);
@@ -1472,7 +1500,7 @@ function result(){
   x.fillStyle='#7a6a55';x.font='400 28px '+F;x.fillText(url.replace(/^https?:\/\//,'').replace(/index\.html$/,''),W/2,1240);
   x.font='400 26px '+F;x.fillText(TY,W/2,1306);
   return new Promise(r=>{try{c.toBlob(b=>r(b?new File([b],'lifepaths.png',{type:'image/png'}):null),'image/png')}catch(e){r(null)}})};
- $('#shr').onclick=async()=>{ta.value=`我的人生路口結局：${G[1]}。你會怎麼走？ ${url}`;pn.classList.toggle('hide');m.textContent='';if(pn.classList.contains('hide'))return;ta.focus();if(!card){card=await mkCard();if(card)im.src=URL.createObjectURL(card)}im.hidden=!card};
+ $('#shr').onclick=async()=>{ta.value=`${CR?`我挑戰人生路口的「${CR.c.n}」，${CR.ok?'達成了！':'還沒達成。'}`:''}我的人生路口結局：${G[1]}。你會怎麼走？ ${url}`;pn.classList.toggle('hide');m.textContent='';if(pn.classList.contains('hide'))return;ta.focus();if(!card){card=await mkCard();if(card)im.src=URL.createObjectURL(card)}im.hidden=!card};
  const cp=(ok)=>{(navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>m.textContent=ok,()=>{ta.select();m.textContent='請手動複製上面的文字'})};
  $('#shr-cp').onclick=()=>cp('已複製');
  $('#shr-sv').onclick=$('#shr-img-sv').onclick=async()=>{if(!card){card=await mkCard();if(card)im.src=URL.createObjectURL(card)}if(!card){m.textContent='這個瀏覽器無法產生圖卡';pn.classList.remove('hide');return}const a=document.createElement('a');a.href=URL.createObjectURL(card);a.download='lifepaths.png';a.click();m.textContent='已存成 lifepaths.png，請到下載資料夾查看'};
