@@ -21,7 +21,7 @@
 | `stat-happiness.webp` | 第 2 張 第 3 格（第 1 列第 3 欄） | 數值與結局：幸福感 |
 | `stat-family.webp` | 第 2 張 第 4 格（第 2 列第 1 欄） | 數值與結局：家人關係 |
 | `stat-eldercare.webp` | 第 2 張 第 5 格（第 2 列第 2 欄） | 數值與結局：老後照顧 |
-| `stat-resilience.webp` | 第 2 張 第 6 格（第 2 列第 3 欄） | 數值與結局：抗風險能力 |
+| `stat-resilience.webp` | 第 2 張 第 6 格（第 2 列第 3 欄） | 數值與結局：安定度 |
 | `stat-time.webp` | 第 2 張 第 7 格（第 3 列第 1 欄） | 數值與結局：時間與年齡 |
 | `stat-score.webp` | 第 2 張 第 8 格（第 3 列第 2 欄） | 數值與結局：總分 |
 | `ending-retired-life.webp` | 第 2 張 第 9 格（第 3 列第 3 欄） | 數值與結局：退休後的日子 |

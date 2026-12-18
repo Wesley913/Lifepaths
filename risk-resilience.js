@@ -1,6 +1,6 @@
-/* 抗風險能力模組（人生選擇模擬器用）
+/* 安定度模組（人生選擇模擬器用）
  * 單獨一個檔案，不改動 index.html。讀取遊戲的狀態物件 S（欄位見下），
- * 算出 0–100 的抗風險能力、7 個面向、最短板、強項與弱點、壓力測試，並提供畫面 HTML。
+ * 算出 0–100 的安定度、7 個面向、最短板、強項與弱點、壓力測試，並提供畫面 HTML。
  *
  * 用到的 S 欄位（皆為遊戲原有，單位：萬）
  *   age, age0, inc(月收入), cash(資產), rate(儲蓄率), r, vol(波動), ef, ins(0無 1儲蓄險 2團保 3保障型),
@@ -199,17 +199,17 @@ const bc = v => v >= 65 ? 'var(--ok)' : v >= 40 ? 'var(--mid)' : 'var(--bad)';
 const ST = [['撐得住', 'var(--ok)', '✓'], ['吃力', 'var(--mid)', '!'], ['撐不住', 'var(--bad)', '✕']];
 
 function hudHTML(R) {
-  return `<div class="st rr-hud"><span>抗風險</span><b style="color:${R.lv.c}">${R.score}</b><span>${R.lv.t}</span></div>`;
+  return `<div class="st rr-hud"><span>安定度</span><b style="color:${R.lv.c}">${R.score}</b><span>${R.lv.t}</span></div>`;
 }
 
 function panelHTML(R, opt = {}) {
-  const title = opt.title || '抗風險能力';
+  const title = opt.title || '安定度';
   return `<div class="card rr">
   <div class="rr-top"><div class="rr-ring" style="--v:${R.score};--c:${R.lv.c}"><b>${R.score}</b></div>
    <div><p class="mut" style="margin:0">${title}</p><h2 style="margin:2px 0">${R.lv.t}</h2><p class="mut" style="margin:0">${R.lv.d}</p></div></div>
   <div class="rr-short"><b>最短的一塊板子：${R.weakest.n}（${R.weakest.s}）</b><br>${R.weakest.why}</div>
   ${R.dims.map(d => `<details class="rr-d"><summary><span>${d.n}${d.guess ? '<em>推估</em>' : ''}</span><i class="bar"><i style="width:${d.s}%;background:${bc(d.s)}"></i></i><b>${d.s}</b></summary><p>${d.why}</p><p class="${d.s >= 75 ? 'up' : d.s < 45 ? 'dn' : ''}">${d.s >= 75 ? d.good : d.s >= 45 ? d.mid : d.weak}</p></details>`).join('')}
-  <p class="mut" style="margin:6px 0 0">點各項可以看原因和建議。${R.guess ? '標「推估」的項目還沒做選擇，先用一般情況估算。' : ''}</p>
+  <p class="mut" style="margin:6px 0 0">安定度是遇到失業、生病、意外或股災時撐不撐得住，分數越高越穩。點各項可以看原因和建議。${R.guess ? '標「推估」的項目還沒做選擇，先用一般情況估算。' : ''}</p>
  </div>
  <div class="card"><h2>你的優勢</h2>${R.strengths.length ? `<ul>${R.strengths.map(d => `<li><b>${d.n}</b>：${d.good}</li>`).join('')}</ul>` : '<p class="mut">目前還沒有特別穩固的一塊，先從最短的板子補起。</p>'}
   <h2 style="margin-top:14px">你的弱點</h2>${R.weakSpots.length ? `<ul>${R.weakSpots.map(d => `<li><b>${d.n}</b>：${d.weak}</li>`).join('')}</ul>` : '<p class="mut">沒有明顯偏低的項目。</p>'}</div>
@@ -221,7 +221,7 @@ function panelHTML(R, opt = {}) {
 function deltaHTML(A, B) {
   const x = delta(A, B);
   if (!x.d && !x.ch.length) return '';
-  return `<div class="rr-delta"><b>抗風險能力 ${A.score} → ${B.score}</b>${x.d ? `<span class="${x.d > 0 ? 'up' : 'dn'}">（${x.d > 0 ? '+' : ''}${x.d}）</span>` : ''}
+  return `<div class="rr-delta"><b>安定度 ${A.score} → ${B.score}</b>${x.d ? `<span class="${x.d > 0 ? 'up' : 'dn'}">（${x.d > 0 ? '+' : ''}${x.d}）</span>` : ''}
   <div class="dl">${x.ch.slice(0, 4).map(c => `<span class="${c.d > 0 ? 'up' : 'dn'}">${c.n} ${c.from}→${c.to}</span>`).join('')}</div></div>`;
 }
 

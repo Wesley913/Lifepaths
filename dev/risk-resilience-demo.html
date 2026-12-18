@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>抗風險能力示範</title>
-<meta name="claude:search" content="人生選擇模擬器的抗風險能力示範頁。輸入年齡、收入、資產、家庭、保險、居住與負債，立即算出 0 到 100 的抗風險分數、七個面向、最短的一塊板子、優勢與弱點，以及失業、重病、父母照顧、股市大跌、老後住院等壓力測試。可以點選幾個常見選擇，看分數怎麼變化。明亮暖色、手機直式，類似財務健檢或風險評估測驗。">
+<title>安定度示範</title>
+<meta name="claude:search" content="人生選擇模擬器的安定度示範頁。輸入年齡、收入、資產、家庭、保險、居住與負債，立即算出 0 到 100 的安定度分數、七個面向、最短的一塊板子、優勢與弱點，以及失業、重病、父母照顧、股市大跌、老後住院等壓力測試。可以點選幾個常見選擇，看分數怎麼變化。明亮暖色、手機直式，類似財務健檢或風險評估測驗。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -44,7 +44,7 @@ ul{margin:6px 0;padding-left:20px}li{margin:4px 0;font-size:15px}
 </head>
 <body>
 <main>
-<h1>抗風險能力</h1>
+<h1>安定度</h1>
 <p class="mut">人生選擇模擬器的新指標：遇到失業、生病、家人需要照顧這些意外時，你撐不撐得住。改動下面的起點或點幾個選擇，分數會立刻變化。</p>
 
 <div class="card">
@@ -118,7 +118,7 @@ function draw() {
  const S = withPicks(), f = v => Math.round(v).toLocaleString('zh-TW') + ' 萬';
  $('#hud').innerHTML = `<div class="st"><span>年齡</span><b>${Math.round(S.age)} 歲</b></div><div class="st"><span>資產</span><b class="${S.cash < 0 ? 'dn' : ''}">${f(S.cash)}</b></div>` + RR.hudHTML(R);
  $('#panel').innerHTML = RR.panelHTML(R);
- $('#delta').innerHTML = on.size ? RR.deltaHTML(R0, R) || '<p class="mut" style="margin:10px 0 0">這些選擇對抗風險能力沒有明顯影響。</p>' : '';
+ $('#delta').innerHTML = on.size ? RR.deltaHTML(R0, R) || '<p class="mut" style="margin:10px 0 0">這些選擇對安定度沒有明顯影響。</p>' : '';
 }
 document.querySelectorAll('input,select').forEach(e => e.addEventListener('input', () => draw()));
 $('#picks').addEventListener('click', e => {
