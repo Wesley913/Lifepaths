@@ -256,7 +256,7 @@ html[data-theme=dark] .opt .oi.pic,html[data-theme=dark] .ph .oi.pic,html[data-t
 <main id="app"><p class="mut">載入中…</p></main>
 <p id="live" class="sr" role="status" aria-live="polite"></p>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.79 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.80 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -1107,6 +1107,8 @@ function newGame(m,sd){
   if(rg&&rg.at>54){if(age<55){gap=1;lay()}
    if(list.find(t=>t.k=='retage').at>54){const mv=list.filter(t=>t.k=='retire'||t.k=='retage'),rest=list.filter(t=>!mv.includes(t));early=1;
     for(let pos=rest.length;pos>=1;pos--){list=rest.slice(0,pos).concat(mv,rest.slice(pos));lay();if(list.find(t=>t.k=='retage').at<=54)break}}}
+  /* 64、65 歲出發時，退休路口會排在 65 歲以後：還沒選退休年齡前照常上班領薪水 */
+  {const r=list.find(t=>t.k=='retage');if(r&&r.at>S.ret)S.ret=r.at}
   S.map=m;S.seed=sd;S.picks=[];if(chalOf(m['#chal']))S.chal=m['#chal'];
 }
 
