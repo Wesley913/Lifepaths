@@ -193,6 +193,7 @@
 
   const lineOf = (S, h) => {
     if (/^現在就退休/.test(h.t)) return `${h.age} 歲，你決定不再上班，鬧鐘從此只是一個鐘。`;
+    if (/^再做兩年/.test(h.t)) return `${h.age} 歲，你說再做兩年，桌上的日曆又換了兩本。`;
     const l = LINE[h.t];
     return l ? (typeof l === 'function' ? l(S) : l) : `你選了「${h.t}」。`;
   };
@@ -255,7 +256,7 @@
       const p = part[h.age >= S.ret || h.stage === '什麼時候退休' ? 2 : i < 4 ? 0 : 1];
       let t = h.stage === '高齡生活' ? lineOfAged(S) + lineOf(S, h) : (OPEN[h.stage] || '') + lineOf(S, h);
       /* 段落開頭和意外標上年紀；退休的句子自己有年紀 */
-      if (h.stage !== '什麼時候退休' && !/^現在就退休/.test(h.t) && (!p.length || OPEN[h.stage] || h.stage === '高齡生活' || /^爸媽(留下|走後|的房子)/.test(t))) t = `${h.age} 歲那年，${t}`;
+      if (h.stage !== '什麼時候退休' && !/^(現在就退休|再做兩年)/.test(h.t) && (!p.length || OPEN[h.stage] || h.stage === '高齡生活' || /^爸媽(留下|走後|的房子)/.test(t))) t = `${h.age} 歲那年，${t}`;
       p.push(t);
       if (mis && mis.age === h.age) p.push(`也是那陣子，${mis.t}`);
     });
