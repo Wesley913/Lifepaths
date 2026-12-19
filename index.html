@@ -246,6 +246,7 @@ details summary{border-radius:8px}
 html[data-theme=dark] .scene .pill{background:#ffffffe6}
 html[data-theme=dark] .opt .oi.pic,html[data-theme=dark] .ph .oi.pic,html[data-theme=dark] .gimg{background:#fff3ea}
 @media (prefers-reduced-motion:reduce){#app>*,.rpl{animation:none!important}.rpl{display:none}}
+.story p{line-height:1.9;margin:0 0 14px}.story .epi{margin:22px 0 4px;padding:18px 8px 4px;border-top:1px solid var(--ln);text-align:center;font-size:20px;font-weight:700;line-height:1.6;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -255,10 +256,11 @@ html[data-theme=dark] .opt .oi.pic,html[data-theme=dark] .ph .oi.pic,html[data-t
 <main id="app"><p class="mut">載入中…</p></main>
 <p id="live" class="sr" role="status" aria-live="polite"></p>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.77 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.78 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
+<script src="ending-story.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -269,7 +271,7 @@ if(KOFI){$('#ft-kofi').href=KOFI;$('#ft-kofi-w').hidden=false}
 /* 不是在官方網址（或本機開發）執行時，頁面最下方提示原版位置 */
 const HOME='https://wesley913.github.io/Lifepaths/';
 if(location.protocol!='file:'&&!/^(wesley913\.github\.io|localhost|127\.0\.0\.1)$/i.test(location.hostname)){const d=document.createElement('div');d.setAttribute('role','alert');d.style.cssText='color:var(--bad);text-align:center;padding:4px 16px max(16px,env(safe-area-inset-bottom));font-size:13px;line-height:1.5';d.innerHTML=`這是未經授權的轉載版本。原版「人生路口」在 <a href="${HOME}" style="color:inherit;font-weight:700">${HOME.replace('https://','')}</a>`;document.body.append(d)}
-const AN=window.AdviceNow,RR=window.RiskResilience,ER=window.EndingRadar;
+const AN=window.AdviceNow,RR=window.RiskResilience,ER=window.EndingRadar,ES=window.EndingStory;
 if(RR&&RR.CSS)document.head.insertAdjacentHTML('beforeend','<style>'+RR.CSS+'</style>');
 if(ER&&ER.CSS)document.head.insertAdjacentHTML('beforeend','<style>'+ER.CSS+'</style>');
 const cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
@@ -1147,7 +1149,7 @@ function stage(){
   cur={t:ev.t,o:ev.o.filter(o=>!o.show||o.show(S)).map(o=>o.dyn?o.dyn(S,o):o)};
   intro=`<div class="tip" style="margin:8px 0"><b>${ev.t}</b><span class="sm">　${one(pre.x)}</span><span class="dt"><br>${pre.x}${ev.why(S)}</span><div class="dl dt"><span class="${m>0?'up':'dn'}">資產 ${m>0?'+':''}${fmt(m)}</span>${pre.h?`<span class="dn">健康 ${pre.h}</span>`:''}${pre.j?`<span class="dn">幸福 ${pre.j}</span>`:''}</div></div><p>你會怎麼應對？</p>`;
  }else if(st.k=='aged'){
-  const a=agedOpts(S),e=a.e;if(e.w){S.mar=0;S.wid=1}S.cash+=e.m||0;S.h=cl(S.h+(e.h||0));jAdd(S,e.t,e.j||0);
+  const a=agedOpts(S),e=a.e;S.agedEv=e.t;if(e.w){S.mar=0;S.wid=1}S.cash+=e.m||0;S.h=cl(S.h+(e.h||0));jAdd(S,e.t,e.j||0);
   cur={t:st.t,o:a.o};
   intro=`<div class="tip" style="margin:8px 0"><b>${e.t}</b><span class="sm">　${one(e.x)}</span><span class="dt"><br>${e.x}</span><div class="dl dt">${e.m?`<span class="${e.m>0?'up':'dn'}">資產 ${e.m>0?'+':''}${fmt(e.m)}</span>`:''}${e.h?`<span class="dn">健康 ${e.h}</span>`:''}${e.j?`<span class="dn">幸福 ${e.j}</span>`:''}</div></div><div class="ctx dt">${eldLine(S,END)}</div><p>接下來的日子，你打算怎麼安排？</p>`;
  }else if(st.k=='retage'){const ro=retOpts(S);cur={t:st.t,o:ro.o};intro=`<p>${ro.q}</p><div class="ctx">勞保局統計，114 年底領勞保老年年金的人，平均從 61.51 歲開始請領（男性 61.69 歲、女性 61.35 歲）。115 年起要 65 歲才能全額請領，比過去的平均晚了 3 年多。</div>`+visHint(S,'retage')}
@@ -1447,7 +1449,7 @@ function result(){
  /* 退休生活費已經逐年從存款扣掉，這裡的目標是 80 歲時還要留的錢：之後到平均壽命多 5 年的生活缺口，加 300 萬醫療和長照準備 */
  const rentAll=S.rent&&!S.home2,need=Math.round(Math.max(0,livMo(S)-penMo-(S.civ?PEN.civ:0))*12*Math.max(0,HZ(S)-END)+300);
  const fin=finScore(S.cash,need);
- const hi=S.hist.filter(h=>h.lv==2),lo=S.hist.filter(h=>h.lv==0);
+ const hi=S.hist.filter(h=>h.lv==2);
  const sup=(S.mar?2:0)+(S.kid?2:0)+(S.sib?1:0)+(S.fr?2:0);
  const care0=cl(15+sup*10+(S.cb||0)+(S.cash>0?10:0)+(S.home2||S.own?5:0)),mc=RR&&RR.cover?RR.cover(S):0,care=Math.min(careCap(S),cl(care0+(100-care0)*mc*.8));
  let r1=null;try{if(RR)r1=RR.assess(S)}catch(e){}
@@ -1486,47 +1488,18 @@ function result(){
   priH=`<p class="mut" style="margin:6px 0 0">依你最重視的「${VQ.find(q=>q.id=='pri').o[pr]}」加倍計算：${ps} 分（只供參考，不影響上面的分數）</p>`}}catch(e){}
  const bc=v=>v>=65?'var(--ok)':v>=40?'var(--mid)':'var(--bad)';
  const meter=(n,v,x)=>`<div class="meter"><div><span>${n}</span><b>${Math.round(v)}</b></div><div class="bar"><i style="width:${v}%;background:${bc(v)}"></i></div><p class="mut" style="margin:4px 0 0">${x}</p></div>`;
- const good=[],bad=[];
- /* 很早就退休的人沒有薪水可以存，建議要換成退休後做得到的事 */
- const early=S.fireAt||S.ret<=S.age0+1;
- fin>=65?good.push('退休資金大致足夠，老後的生活選擇比較多。'):bad.push(early?`退休資金約差 ${fmt(Math.max(0,need-S.cash))}：你很早就不再上班，沒有薪水可以補，比較做得到的是把每年提領壓在資產的 3% 左右、生活費抓簡單一點，或做幾年喜歡的兼職，讓存款少動用幾年。`:`退休資金約差 ${fmt(Math.max(0,need-S.cash))}：建議先留 6 個月預備金，再把收入的 15–20% 定期定額投入低成本指數型 ETF，並考慮勞退自提 6%。`);
- S.h>=60?good.push('健康維持得不錯，醫療支出和照顧壓力相對低。'):bad.push('健康分數偏低：每週累積 150 分鐘中等強度運動，固定作息，40 歲後定期使用國健署免費成人健檢。');
- S.j>=60?good.push(S.fr||S.mar||S.kid||S.sib?'生活有重心和人際支持，幸福感穩定。':'心情還不錯，但身邊支持你的人不多，要多經營人際。'):bad.push('幸福感偏低：維持兩三段穩定的人際關係，培養不太花錢、可以長期做的興趣。');
- if(S.ins==3)good.push('保障型保險把大額醫療風險轉嫁出去了。');else bad.push('保險保障不足：先補實支實付和意外險，有家人要養再加定期壽險。');
- if(S.ef&&S.cash>0)good.push('有緊急預備金，遇到失業或意外不用借錢。');else bad.push(S.ef?(early?'原本有預備金，但退休後資產用完了，遇到生病或意外只能借錢：生活費先降到勞保勞退付得起的範圍，再看能不能做點兼職。':'原本有預備金，但資產已經是負的，遇到失業或意外只能借錢：先還債、重建預備金，目標 6 個月生活費。'):'缺少緊急預備金：先存到 6 個月生活費，接案或收入不穩的人存到 12 個月。')
- if(rentAll)bad.push('長期租屋要把終身房租算進退休目標，並提早了解社會住宅或長租方案。');
- if(S.home2)good.push('老後住進繼承的房子，不用再付房租，退休壓力小很多。');
- if(S.coown)bad.push('繼承的房子仍是共同持有：趁大家都還健在時談好分割或買賣，避免持分傳到下一代越分越細。');
- if(S.spend)bad.push(S.spend==2?'每年出國旅遊讓存錢比例大幅下降：開旅遊專戶先存再玩，挑淡季，不刷卡分期，就能兼顧玩樂和存款。':'嗜好和旅遊的開銷會一路跟到退休：每年設上限，換新前先賣舊的，並把退休後的旅遊預算算進退休目標。');
- if(S.bmiC>=2)bad.push(`體重${BMI_T[S.bmiC]}（BMI ${S.bmi.toFixed(1)}）：持續運動、定期追蹤三高，需要時找家醫科或營養師一起規劃。`);else if(S.bmiC==0)bad.push(`體重過輕（BMI ${S.bmi.toFixed(1)}）：加入肌力訓練，請醫師評估營養和骨質，降低老後跌倒骨折的風險。`);
- if(S.chr)bad.push('你有慢性病：固定回診追蹤，退休預算多留一筆醫療費，保險要確認哪些項目被除外。');
- if(S.sib)good.push('有兄弟姊妹可以一起分擔父母照顧和家中大事。');
- if(S.dtyp){if(S.dRate>=.07&&S.debt===0)good.push(`提早還清了${PAST_O('dtyp')[S.dtyp]}，少付不少利息。`);else if(S.dRate>=.07)bad.push(`${PAST_O('dtyp')[S.dtyp]}一共付了約 ${fmt(S.dInt)} 利息：下次遇到高利率負債，先還清再投資。`)}
- if(S.lend){if(S.lRes==2)good.push(`借出去的 ${fmt(S.lAmt)} 收回來了。這次運氣不錯，以後借錢仍要寫借據、只借收不回來也不影響生活的金額。`);else bad.push(`借出去的 ${fmt(S.lAmt)} ${S.lRes?'只收回一半':'沒能收回'}：以後只借收不回來也不影響生活的金額，並寫借據或約定。`)}
- if(S.loss===2){if(S.vol>=.08)bad.push('你大賠過，這一輪又選了高波動的投資：先訂好資產配置和停損規則，退休前逐步降低風險。');else good.push('大賠過之後選了比較穩的方式理財，資產沒有再受到大波動。')}
- if(S.loss===0&&S.r<.02)bad.push('錢大多放存款或儲蓄險，長期會被通膨吃掉：可以從小額定期定額 ETF 開始。');
- if(S.ill)bad.push('你有重大疾病的經歷：保單別隨意解約，退休預算多留一筆醫療費，定期回診追蹤。');
- if(S.love==3&&!S.mar&&!S.wid)bad.push('離過婚、現在單身：記得更新保單受益人和遺囑，老後照顧也要自己先安排。');
- if(care>=60)good.push(S.mar?'老後有伴侶和家人支援，加上照顧安排，生病或意外時有人幫忙。':(S.wid?'配偶已過世，但你有':'雖然單身，但你有')+'朋友圈、手足或照顧安排，老後的風險控制得不錯。');
- else bad.push(S.mar?'結婚不等於老後一定有人照顧：配偶可能先走、孩子可能在外地，還是要預留照顧費用、了解長照資源。2025 年總生育率只有 0.695，'+eldLine(S,END):(S.sib?'':S.wid?'你是獨生，配偶也已過世，':'你是獨生又單身，')+'政府 2026 到 2027 年要把獨居長者的關懷服務從 7 萬人擴大到 35 萬人，'+(S.wid?'配偶過世後':'單身')+'老後最大的風險是生病、跌倒或做醫療決定時身邊沒人：提早辦意定監護和預立醫療決定，經營可以互相照應的朋友，並預留看護或安養費用。'+eldLine(S,END));
- if(!S.mar&&S.sex)bad.push('女性平均壽命 84.75 歲，比男性多約 7 年，獨居的時間可能更久，看護和安養費用要多估幾年。');
  S.cb=S.cb||0;
- let rrEnd='',planEnd='';
+ let rrEnd='';
  try{if(RR&&S.rr0&&r1){rrEnd=`<div class="dl"><span>安定度：出發時 ${S.rr0.score}（${S.rr0.lv.t}）</span><span class="${r1.score>=S.rr0.score?'up':'dn'}">最後 ${r1.score}（${r1.lv.t}）</span></div>`}}catch(e){}
- try{if(AN){const t=AN.topPlan({...S.prof,mar:S.mar?1:0,kid:S.kid?1:0},3);if(t.length)planEnd=`<div class="card"><h2>最該先做的三件事</h2><ol class="plan3">${t.map(x=>`<li><b>${x.t}</b>：${x.d}</li>`).join('')}</ol><p class="mut">這三件依你現在的婚姻和子女狀況，加上起點的其他條件整理，現實中可以從這裡開始。</p></div>`}}catch(e){}
- const P1=`<div class="card"><h2>做得好的地方</h2>${good.length?`<ul>${good.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="mut">這一輪沒有特別突出的強項。</p>'}
- ${lo.length?`<p class="mut">穩健的選擇：${lo.map(h=>h.t).join('、')}</p>`:''}${(z=>z.length?`<p style="margin-top:10px"><b>穩健的路也要留意</b></p><ul>${z.slice(0,3).map(h=>`<li><b>${h.t}</b>：${HZN[h.t]}</li>`).join('')}</ul>`:'')(S.hist.filter(h=>HZN[h.t]))}</div>
- ${S.misLog&&S.misLog.length?`<div class="card"><h2>得過且過的小代價</h2><ul>${S.misLog.map(m=>`<li><b>${m.age} 歲</b>：${m.t}<br><span class="mut">因為${m.st}選了「${m.src}」</span></li>`).join('')}</ul><p class="mut">都是小意外，但累積起來會拖慢存錢和健康。換個習慣，就能少掉這些代價。</p></div>`:''}
- <div class="card"><h2>要注意的地方與建議</h2>${bad.length?`<ul>${bad.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="mut">沒有明顯缺口，維持現在的方向就好。</p>'}
- ${hi.length?`<p style="margin-top:10px"><b>高風險選擇的補救方式</b></p><ul>${hi.map(h=>`<li><b>${h.t}</b>：${h.tip}</li>`).join('')}</ul>`:''}</div>
- <div id="radar-slot">${radar}</div>`,P2=`${visH}
+ const P1=`<div id="radar-slot">${radar}</div>`,P2=`${visH}
  ${famH}
  ${cmpH}`,P3=`<div class="card" id="wi"><h2>只改一個路口</h2><p class="mut">點一個路口，換成別的選擇。其他選擇、報酬和意外都照這一輪，馬上看分數差多少。</p>${S.hist.map((h,k)=>`<button class="chip" data-k="${k}">${h.age} 歲・${h.stage}</button>`).join('')}<div id="wi-o"></div><div id="wi-r"></div></div>`,P4=`${pastEnd(S)}
  ${riskMap(S,0)}
- ${planEnd}
  <div class="card"><h2>你走過的路口</h2><ul class="tl">${S.hist.map(h=>`<li><em>${h.age} 歲</em>${lvDot(h.lv)}<div><b>${h.stage}</b>：${h.t}<br><span class="mut">${LV[h.lv]}</span></div></li>`).join('')}</ul></div>`;
- const TB=[['sparkles','總覽',P1],['target','願景差距',P2],['git-compare','只改一個路口',P3],['map-pin','下一步',P4]].filter(t=>t[2].trim());
- app.innerHTML=`<div id="endw"><div class="card"><p class="mut">${Math.round(S.age)} 歲回顧・從 ${S.age0} 歲出發・${S.ret} 歲退休</p>
+ const TB=[['sparkles','總覽',P1],['target','願景差距',P2],['git-compare','只改一個路口',P3],['map-pin','回顧',P4]].filter(t=>t[2].trim());
+ const ST=ES.tell(S,{score,fin,care});
+ app.innerHTML=`<div id="endw"><div class="card story"><h2>你的一生</h2>${ST.ps.map(p=>`<p>${p}</p>`).join('')}<p class="epi">${ST.epi}</p></div>
+ <div class="card"><p class="mut">${Math.round(S.age)} 歲回顧・從 ${S.age0} 歲出發・${S.ret} 歲退休</p>
  <div class="grade"><div class="g">${G[0]}</div><div><p class="mut dt" style="margin:0">人生規劃分數</p><div class="big dt">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2><p class="sm" style="margin:6px 0 0">${G[2]}</p>${priH}${rec}</div>${pic('stat-score').replace('<img ','<img class="gimg" ').replace(/width="120" height="120"/,'width="84" height="84"')}</div>${scoreNote?`<details class="mut dt" style="margin:8px 2px 0"><summary>總分和等級怎麼算</summary>${scoreNote}</details>`:''}
  <p class="mut dt" style="margin:10px 0 0">最後資產 ${fmt(S.cash)}${S._hv?`（含房屋淨值約 ${fmt(S._hv)}，房價扣掉剩餘房貸）`:''}，財務等級「${finTier(S.cash,need)}」。退休後每月生活費照「${LIVN[livLv(S)]}」的水準抓約 ${livMo(S).toFixed(1)} 萬（起薪和最高月薪平均的 ${Math.round(LIVR[livLv(S)][0]*100)}%，上限是國人平均每人消費約 ${LIVP} 萬的 ${LIVR[livLv(S)][2]} 倍${rentAll?'，租屋多 3 成':''}${S.vis&&S.vis.life!=null&&S.vis.life!==''?'':'；沒填願景就看你的休閒選擇：花費少的宅在家算簡單過日子，每年出國算常出國，其他算和現在差不多'}），勞退 60 歲、勞保年金 65 歲起補上（合計約 ${penMo.toFixed(2)} 萬／月）${S.penK<1?`，你在家顧家的那幾年勞保勞退中斷，這裡只算 ${Math.round(S.penK*100)}%`:''}，不夠的部分已經逐年從存款扣掉；退休後的錢改成保守配置，報酬每年最多 4%。80 歲時要留的錢約 ${fmt(need)}：${HZ(S)>END?`到 ${HZ(S)} 歲的生活缺口，`:''}加上 300 萬醫療和長照準備。財務分依最後資產是這個目標的幾倍分級：不到一半是不足、一半到 1 倍勉強、1 到 2 倍夠用、2 到 4 倍寬裕、4 到 10 倍富裕，10 倍以上才是富足（滿分）。${S.hl&&S.hl.length?`<br><b>房屋帳目</b>：${S.hl.join('；')}。`:rentAll?'<br><b>房屋帳目</b>：全程租屋，沒有買房，所以沒有房屋淨值。':''}${S.visNeed?`你在願景定的目標約 ${fmt(S.visNeed)}，只用來對照，不影響分數，也不影響「只改一個路口」的結果。`:''}</p>
  <div class="dt">${rrEnd}</div>${chH}
