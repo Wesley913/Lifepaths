@@ -256,7 +256,7 @@ html[data-theme=dark] .opt .oi.pic,html[data-theme=dark] .ph .oi.pic,html[data-t
 <main id="app"><p class="mut">載入中…</p></main>
 <p id="live" class="sr" role="status" aria-live="polite"></p>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.82 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.83 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -383,7 +383,7 @@ function srcHTML(){return `${scene('start','book-open',['sparkles','資料來源
  ${SRC.map(x=>`<div class="card"><div class="ph"><span class="oi">${ic(x.ic)}</span><div><p class="mut" style="margin:0">${x.org}・${/^20\d\d 年 \d/.test(x.d)?'公布於 ':''}${x.d}</p><h2 style="margin:0;font-size:19px">${x.t}</h2></div></div><p>${x.k}</p><p class="mut" style="margin:0 0 8px"><b>用在：</b>${x.use}</p>${x.u?`<a class="lnk" style="margin:0;padding:6px 0;display:inline-block" href="${x.u}" target="_blank" rel="noopener">${ic('book-open')} 看原始資料</a>`:''}</div>`).join('')}
  <div class="card"><div class="ph"><span class="oi">${ic('heart-handshake')}</span><div><p class="mut" style="margin:0">內政部・遊戲的假設</p><h2 style="margin:0;font-size:19px">婚育窗口怎麼設定</h2></div></div>
   <p>平均初婚年齡男 ${MARR.m} 歲、女 ${MARR.f} 歲（內政部 2024 年），一人戶約占 ${ONE}%（內政部 2025 年）；2025 年總生育率 ${TFR}。遊戲拿平均初婚年齡當「窗口」：和平均差 ${MARR.w} 歲內算接近平均，更早算時間充裕，更晚算要多點耐心。找到對象的機會分成較高、普通、較低，由交往經驗、年齡、體重、收入資產等估出來。</p>
-  <p><b>成家不一定如願：</b>適合的年齡抓女性 ${FAM_BEST({sex:1})} 歲前、男性 ${FAM_BEST({})} 歲前，在這之前是順風，幸福多 2 分，也不用額外花錢；之後是逆風，離得越遠越難。遇到對象：評估較高 95%、普通 85%、較低 65%，每晚一年少約 4.5%（最多打到 3.5 折）。有孩子：女性直接跟年齡掛鉤，${BABY[0].filter(x=>x[0]!=33&&x[0]!=48).map(x=>`${x[0]} 歲 ${Math.round(x[1]*100)}%`).join('、')}；男性看伴侶，${BABY[1].slice(0,4).map(x=>`${x[0]} 歲 ${Math.round(x[1]*100)}%`).join('、')}。檢查和療程的錢也越晚越多：女性 35 歲約 ${famCost({sex:1,age:35})} 萬、42 歲約 ${famCost({sex:1,age:42})} 萬，男性 42 歲約 ${famCost({age:42})} 萬；錢不夠時，有孩子的機會最多再打 6 折。這些是為了遊戲粗估的數字，沒有官方統計可以直接對應，不是醫學或統計預測。</p>
+  <p><b>成家不一定如願：</b>適合的年齡抓女性 ${FAM_BEST({sex:1})} 歲前、男性 ${FAM_BEST({})} 歲前，在這之前是順風，幸福多 2 分，也不用額外花錢；之後是逆風，離得越遠越難。遇到對象：照交往經驗、年齡、體重、收入資產和外貌自評的分數取，條件普通約 ${Math.round(byAge(55,MEET)*100)}%、較好約 ${Math.round(byAge(65,MEET)*100)}%、較差約 ${Math.round(byAge(40,MEET)*100)}%。結婚的人越來越少，所以底抓得比較低；肥胖、經濟吃緊（月收入不到 3 萬或淨資產 0 以下）、外貌自評偏低，同時有兩項再打 7 折、三項打 5 折。過了適合的年齡，每晚一年少約 4.5%（最多打到 3.5 折）。有孩子：女性直接跟年齡掛鉤，${BABY[0].filter(x=>x[0]!=33&&x[0]!=48).map(x=>`${x[0]} 歲 ${Math.round(x[1]*100)}%`).join('、')}；男性看伴侶，${BABY[1].slice(0,4).map(x=>`${x[0]} 歲 ${Math.round(x[1]*100)}%`).join('、')}。檢查和療程的錢也越晚越多：女性 35 歲約 ${famCost({sex:1,age:35})} 萬、42 歲約 ${famCost({sex:1,age:42})} 萬，男性 42 歲約 ${famCost({age:42})} 萬；錢不夠時，有孩子的機會最多再打 6 折。這些是為了遊戲粗估的數字，沒有官方統計可以直接對應，不是醫學或統計預測。</p>
   <p class="mut" style="margin:0">窗口和機會都只是參考，不是保證，也不是判定：每個人的情況差很多，不結婚、不生孩子也是很常見的選擇。</p></div>
  <div class="card"><div class="ph"><span class="oi">${ic('wallet')}</span><div><p class="mut" style="margin:0">遊戲的假設</p><h2 style="margin:0;font-size:19px">儲蓄率和成長率怎麼設定</h2></div></div>
   <p>2025 年每戶可支配所得平均 121 萬（中位數 101.8 萬），消費 92 萬，儲蓄 29 萬，儲蓄率 23.96%。遊戲的每月存錢比例預設取 ${Math.round(SAVE.base*100)}%，「錢和保障」路口的各個選擇以它為中心上下調整（例如月光族 5%、先存預備金 25%、儲蓄險 28%），多個選擇疊加後最高算 ${Math.round(SAVE.max*100)}%，不讓極端值把結果拉偏。</p>
@@ -644,17 +644,21 @@ const BABY=[[[30,.95],[33,.9],[35,.84],[38,.68],[40,.5],[42,.28],[43,.2],[45,.05
 const byAge=(a,t)=>{if(a<=t[0][0])return t[0][1];for(let i=1;i<t.length;i++)if(a<=t[i][0]){const [x,p]=t[i-1],[y,q]=t[i];return Math.max(0,p+(q-p)*(a-x)/(y-x))}return t[t.length-1][1]};
 const famCost=(s,a=s.age)=>{const l=famLate(s,a);return l?(s.sex?10+8*l:5*l):0};
 const famOdds=(s,a=s.age)=>{const c=famCost(s,a),lack=c?1-cl(s.cash/c,0,1):0;
- return {meet:s.mar||s.ptn?1:[.95,.85,.65][dateR(s).lv]*Math.max(.35,1-.045*famLate(s,a)),baby:byAge(Math.round(a),BABY[s.sex?0:1])*(1-.4*lack),cost:c,lack}};
+ return {meet:s.mar||s.ptn?1:byAge(dateR(s).sc,MEET)*famStack(famHard(s).length)*Math.max(.35,1-.045*famLate(s,a)),baby:byAge(Math.round(a),BABY[s.sex?0:1])*(1-.4*lack),cost:c,lack}};
+/* 遇到對象的底：照 dateR 的分數取直線。現在結婚的人少，想結婚也常遇不到，所以普通條件也只有六成多 */
+const MEET=[[25,.15],[35,.3],[45,.47],[55,.64],[65,.77],[80,.88]];
+/* 擇偶的不利條件：單一項已經算在 dateR，兩項以上疊在一起再打折 */
+const famHard=s=>[s.bmiC==3?'體重':'',s.inc<3||s.cash<=0?'經濟':'',(s.past||{}).look==2?'外貌':''].filter(Boolean),famStack=n=>n>2?.5:n>1?.7:1;
 const famWant=(s,t)=>({meet:!s.mar&&!s.ptn&&/^(結婚|和伴侶同居|我全職在家|另一半全職)/.test(t),baby:!s.kid&&/^(結婚並生小孩|我全職在家|另一半全職)/.test(t)});
 const pct5=v=>v<.03?'不到 5':Math.round(v*20)*5;
-function oddsTxt(s,t){const w=famWant(s,t),O=famOdds(s),l=famLate(s);if(!w.meet&&!w.baby)return '';
- return `${l?`逆風，比適合的年齡晚 ${l} 年`:'順風，年齡正適合'}。粗估${[w.meet?`遇到合適的對象約 ${pct5(O.meet)}%`:'',w.baby?`${w.meet?'結婚後':''}有孩子約 ${pct5(O.baby)}%`:''].filter(Boolean).join('，')}${w.baby&&O.cost?`；檢查和療程要準備約 ${O.cost} 萬${O.lack>0?'，你的錢不夠，機會已經打折':''}`:''}`}
+function oddsTxt(s,t){const w=famWant(s,t),O=famOdds(s),l=famLate(s),hd=famHard(s);if(!w.meet&&!w.baby)return '';
+ return `${l?`逆風，比適合的年齡晚 ${l} 年`:w.meet&&hd.length>1?'年齡正適合，但其他條件逆風':'順風，年齡正適合'}。粗估${[w.meet?`遇到合適的對象約 ${pct5(O.meet)}%${hd.length>1?`（${hd.join('、')}條件都不利，疊在一起更難）`:''}`:'',w.baby?`${w.meet?'結婚後':''}有孩子約 ${pct5(O.baby)}%`:''].filter(Boolean).join('，')}${w.baby&&O.cost?`；檢查和療程要準備約 ${O.cost} 萬${O.lack>0?'，你的錢不夠，機會已經打折':''}`:''}`}
 /* 選了成家不一定如願：s.luck 開局就決定，「只改一個路口」重算時運氣相同。回傳要蓋掉選項的效果，沒有要改的就回傳原選項 */
 function famTry(s,o){const w=famWant(s,o.t),O=famOdds(s),a=Math.round(s.age),pay=Math.round(Math.min(O.cost,Math.max(0,s.cash))),paid=pay?`檢查和療程花了約 ${pay} 萬，`:'';
  if(!w.meet&&!w.baby)return o;
  if(w.meet&&s.luck[0]>=O.meet)return {...o,miss:'single',fx:{j:-4},nt:`從 ${a} 歲開始找，見了不少人，也認真過，最後沒有遇到能一起走下去的人。交友的時間和開銷花掉了，你還是單身。`,f:z=>{z.cash-=z.inc*2;z.famMiss='single'}};
  if(w.baby&&s.luck[1]>=O.baby)return {...o,miss:'kid',fx:{j:w.meet?5:-5,h:-2},nt:`${w.meet?'你結了婚，但':''}孩子一直沒有來。${paid}最後你們決定就兩個人過${/全職/.test(o.t)?'，也都繼續上班':''}。`,f:z=>{z.cash-=pay;z.famMiss='kid';if(w.meet){z.mar=1;z.rate+=.04;z.spR=(z.spR||0)+.04}}};
- if(!famLate(s))return {...o,fx:{...o.fx,j:(o.fx.j||0)+2},nt:'在適合的年齡做了這個決定，一路順風。'};
+ if(!famLate(s))return {...o,fx:{...o.fx,j:(o.fx.j||0)+2},nt:w.meet&&famHard(s).length>1?'條件不算有利，但你還是遇到了願意一起走的人。':'在適合的年齡做了這個決定，一路順風。'};
  return w.baby&&pay?{...o,nt:`比較晚才開始，等了一段時間，${paid}孩子終於來了。`,f:z=>{o.f(z);z.cash-=pay}}:o}
 function famHint(s){return famHint0(s)+(s.mar?'':` 國人平均初婚年齡男性 33.1 歲、女性 31.1 歲（2024 年）；結婚的人當中，男性以 31 到 35 歲最多，女性以 26 到 30 歲最多。114 年全年結婚 10.4 萬對，比前一年少了一成半。`)}
 function famHint0(s){const a=s.age;
