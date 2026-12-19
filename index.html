@@ -100,7 +100,7 @@ input:focus,select:focus{outline:none;border-bottom-color:var(--md-primary);box-
 .band li .tag{margin-right:6px;font-size:12px;padding:1px 8px}
 .big{font-size:56px;font-weight:700;line-height:1;color:var(--md-brand)}
 .cmp li{font-size:14px;margin:4px 0}
-.chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;text-align:left;margin:8px 8px 0 0;padding:6px 16px;min-height:40px;border:1px solid var(--md-outline);border-radius:8px;background:transparent;color:var(--md-on-surface-variant);font-size:14px;font-weight:700;line-height:1.35}
+.chip{display:inline-flex;align-items:center;vertical-align:top;gap:6px;max-width:100%;text-align:left;margin:8px 8px 0 0;padding:6px 16px;min-height:40px;border:1px solid var(--md-outline);border-radius:8px;background:transparent;color:var(--md-on-surface-variant);font-size:14px;font-weight:700;line-height:1.35}
 .chip.on{border-color:transparent;background:var(--md-secondary-container);color:var(--md-on-secondary-container);padding-left:10px}
 .chip.on:before{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:var(--md-check) center/contain no-repeat;mask:var(--md-check) center/contain no-repeat}
 .chip:disabled{opacity:.55}
@@ -256,7 +256,7 @@ html[data-theme=dark] .opt .oi.pic,html[data-theme=dark] .ph .oi.pic,html[data-t
 <main id="app"><p class="mut">載入中…</p></main>
 <p id="live" class="sr" role="status" aria-live="polite"></p>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.80 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.81 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -992,14 +992,9 @@ function start(){
  <div class="card"><h3 class="h3">${ic('sliders-horizontal')}顯示方式</h3><div class="acts" role="group" aria-label="顯示方式" style="margin-top:8px"><button class="act" id="md-s">簡單版</button><button class="act" id="md-d">詳細版</button></div><p class="mut" style="margin:8px 0 0">簡單版只留一句好處、代價和建議，詳細版多了統計、數字和建議。兩種的模擬完全一樣，隨時可以回首頁切換。</p></div>
  <div class="card">
   <h2>你的起點</h2>
-  <p class="mut" style="margin:0 0 6px">懶得填？先選一個常見的人生處境，數字會自動帶入，之後還可以改。</p>
-  <div role="group" aria-label="快速開局" style="margin-bottom:6px">${PRESETS.map((p,i)=>`<button class="chip" data-ps="${i}">${p.n}</button>`).join('')}</div>
-  <p class="mut" id="ps-m" role="status" style="margin:0 0 8px"></p>
-  <details id="chw" style="margin:0 0 10px"${CHAL?' open':''}><summary><b>${ic('trophy')}挑戰模式</b>${(n=>n?`<span class="mut">（已拿到 ${n} 枚徽章）</span>`:'')(Object.keys(badges()).filter(k=>chalOf(k)).length)}</summary>
-   <p class="mut" style="margin:4px 0 6px">每個情境有一個固定目標。起點數字會自動帶入，可以微調，目標不變；走到結局會看到達成了沒，達成就拿到一枚徽章。</p>
-   <ul class="chl" style="list-style:none;padding:0;margin:0">${CHALS.map(c=>{const b=badges()[c.id];return `<li style="display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--ln)"><div><b>${c.n}</b>${b?` <span class="up">${ic('trophy')}已達成</span>`:''}<br><span class="mut" style="font-size:14px">目標：${c.t}</span></div><button class="act" data-ch="${c.id}" style="flex:none">${CHAL==c.id?'挑戰中':'接受挑戰'}</button></li>`}).join('')}</ul>
-   <p class="mut" id="ch-m" role="status" style="margin:6px 0 0">${CHAL?`挑戰中：「${chalOf(CHAL).n}」，目標是${chalOf(CHAL).t}。<button class="lnk" id="ch-x">取消挑戰</button>`:''}</p>
-  </details>
+  <p class="mut" style="margin:0 0 6px">懶得填？先選一個常見的人生處境，數字會自動帶入，之後還可以改。每個處境有一個挑戰目標，結局達成就拿到徽章${(n=>n?`（已拿到 ${n} 枚）`:'')(Object.keys(badges()).filter(k=>chalOf(k)).length)}。</p>
+  <div role="group" aria-label="快速開局" style="margin-bottom:6px">${PRESETS.map((p,i)=>`<button class="chip" data-ps="${i}">${p.n}${(c=>c&&badges()[c.id]?`${ic('trophy')}<span class="sr">已達成</span>`:'')(CHALS.find(c=>c.n==p.n))}</button>`).join('')}</div>
+  <div id="ps-m" role="status" style="margin:0 0 8px"></div>
   <div class="row">
    <div><label for="age">目前年齡</label><input id="age" type="number" inputmode="numeric" min="18" max="65" value="30"></div>
    <div><label for="inc">月收入（萬）</label><input id="inc" type="number" inputmode="decimal" min="0" step="0.5" value="4"></div>
@@ -1037,12 +1032,13 @@ function start(){
  </div>`;
  {const u=location.origin+location.pathname,t='人生路口：看清現在的位置，再選下一步。',gm=$('#gshare-m');$('#gshare').onclick=()=>{if(navigator.share)navigator.share({title:'人生路口',text:t,url:u}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(t+' '+u):Promise.reject()).then(()=>gm.textContent='已複製連結',()=>gm.textContent='請手動複製網址列的連結')}}
  const fill=v=>{app.querySelectorAll('[id^="p-"],[id^="rr-"]').forEach(e=>e.value='');['#ht','#wt','#exp'].forEach(k=>{const e=$(k);if(e)e.value=''});Object.keys(v).forEach(k=>{const e=$(k);if(e)e.value=v[k]})};
- const chUI=()=>{app.querySelectorAll('[data-ch]').forEach(x=>x.textContent=CHAL==x.dataset.ch?'挑戰中':'接受挑戰');const c=CHAL&&chalOf(CHAL);$('#ch-m').innerHTML=c?`挑戰中：「${c.n}」，目標是${c.t}。數字可以微調，準備好就按最下面的按鈕。<button class="lnk" id="ch-x">取消挑戰</button>`:'';const x=$('#ch-x');if(x)x.onclick=()=>{CHAL=null;chUI()}};
- app.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const c=chalOf(b.dataset.ch),P=PRESETS.find(p=>p.n==c.n);if(P)fill(presetVals(P));CHAL=c.id;$('#ps-m').textContent='';chUI()});
- {const x=$('#ch-x');if(x)x.onclick=()=>{CHAL=null;chUI()}}
- app.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{const P=PRESETS[+b.dataset.ps],v=presetVals(P);CHAL=null;chUI();
-  app.querySelectorAll('[id^="p-"],[id^="rr-"]').forEach(e=>e.value='');['#ht','#wt','#exp'].forEach(k=>{const e=$(k);if(e)e.value=''});
-  Object.keys(v).forEach(k=>{const e=$(k);if(e)e.value=v[k]});$('#ps-m').textContent=`已帶入「${P.n}」${P.d?`（${P.d}）`:''}：${v['#age']} 歲、月收入 ${v['#inc']} 萬、淨資產 ${fmt(v['#ast'])}。可以再改，準備好就按最下面的按鈕。`});
+ /* 選情境：帶入數字，同時接下那個情境的挑戰目標（隨機人生沒有目標） */
+ const psUI=(n,msg)=>{const c=CHAL&&chalOf(CHAL);app.querySelectorAll('[data-ps]').forEach(b=>{const on=PRESETS[+b.dataset.ps].n==n;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  $('#ps-m').innerHTML=(msg?`<p class="mut" style="margin:8px 0 0">${msg}</p>`:'')+(c?`<div class="tip" style="margin:8px 0 0"><b>${ic('trophy')}挑戰目標</b><br>${c.t}<br><button class="lnk" id="ch-x" style="margin:0;padding:6px 0">不挑戰，只用這組數字</button></div>`:'');
+  const x=$('#ch-x');if(x)x.onclick=()=>{CHAL=null;psUI(n,msg)}};
+ if(CHAL)psUI(chalOf(CHAL).n);
+ app.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{const P=PRESETS[+b.dataset.ps],v=presetVals(P),c=CHALS.find(c=>c.n==P.n);CHAL=c?c.id:null;fill(v);
+  psUI(P.n,`已帶入「${P.n}」${P.d?`（${P.d}）`:''}：${v['#age']} 歲、月收入 ${v['#inc']} 萬、淨資產 ${fmt(v['#ast'])}。可以再改，準備好就按最下面的按鈕。`)});
  $('#go').onclick=()=>{
   /* 年齡和月收入超出範圍時要明講，不偷偷改成別的數字 */
   {const ag=parseFloat($('#age').value),ic0=parseFloat($('#inc').value),er=[];
