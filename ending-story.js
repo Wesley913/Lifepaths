@@ -192,6 +192,8 @@
   };
 
   const lineOf = (S, h) => {
+    if (h.miss === 'single') return '你想找個人一起過，見了很多面，喝了很多杯咖啡，最後還是自己走回家。';
+    if (h.miss === 'kid') return '你們盼過孩子，診間的椅子坐了很多回，後來那個房間改成了書房，家裡一直是兩個人。';
     if (/^現在就退休/.test(h.t)) return `${h.age} 歲，你決定不再上班，鬧鐘從此只是一個鐘。`;
     if (/^再做兩年/.test(h.t)) return `${h.age} 歲，你說再做兩年，桌上的日曆又換了兩本。`;
     const l = LINE[h.t];

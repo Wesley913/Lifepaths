@@ -256,7 +256,7 @@ html[data-theme=dark] .opt .oi.pic,html[data-theme=dark] .ph .oi.pic,html[data-t
 <main id="app"><p class="mut">載入中…</p></main>
 <p id="live" class="sr" role="status" aria-live="polite"></p>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.81 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.82 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>圖示：Lucide（ISC 授權）<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -383,6 +383,7 @@ function srcHTML(){return `${scene('start','book-open',['sparkles','資料來源
  ${SRC.map(x=>`<div class="card"><div class="ph"><span class="oi">${ic(x.ic)}</span><div><p class="mut" style="margin:0">${x.org}・${/^20\d\d 年 \d/.test(x.d)?'公布於 ':''}${x.d}</p><h2 style="margin:0;font-size:19px">${x.t}</h2></div></div><p>${x.k}</p><p class="mut" style="margin:0 0 8px"><b>用在：</b>${x.use}</p>${x.u?`<a class="lnk" style="margin:0;padding:6px 0;display:inline-block" href="${x.u}" target="_blank" rel="noopener">${ic('book-open')} 看原始資料</a>`:''}</div>`).join('')}
  <div class="card"><div class="ph"><span class="oi">${ic('heart-handshake')}</span><div><p class="mut" style="margin:0">內政部・遊戲的假設</p><h2 style="margin:0;font-size:19px">婚育窗口怎麼設定</h2></div></div>
   <p>平均初婚年齡男 ${MARR.m} 歲、女 ${MARR.f} 歲（內政部 2024 年），一人戶約占 ${ONE}%（內政部 2025 年）；2025 年總生育率 ${TFR}。遊戲拿平均初婚年齡當「窗口」：和平均差 ${MARR.w} 歲內算接近平均，更早算時間充裕，更晚算要多點耐心。找到對象的機會分成較高、普通、較低，由交往經驗、年齡、體重、收入資產等估出來。</p>
+  <p><b>成家不一定如願：</b>適合的年齡抓女性 ${FAM_BEST({sex:1})} 歲前、男性 ${FAM_BEST({})} 歲前，在這之前是順風，幸福多 2 分，也不用額外花錢；之後是逆風，離得越遠越難。遇到對象：評估較高 95%、普通 85%、較低 65%，每晚一年少約 4.5%（最多打到 3.5 折）。有孩子：女性直接跟年齡掛鉤，${BABY[0].filter(x=>x[0]!=33&&x[0]!=48).map(x=>`${x[0]} 歲 ${Math.round(x[1]*100)}%`).join('、')}；男性看伴侶，${BABY[1].slice(0,4).map(x=>`${x[0]} 歲 ${Math.round(x[1]*100)}%`).join('、')}。檢查和療程的錢也越晚越多：女性 35 歲約 ${famCost({sex:1,age:35})} 萬、42 歲約 ${famCost({sex:1,age:42})} 萬，男性 42 歲約 ${famCost({age:42})} 萬；錢不夠時，有孩子的機會最多再打 6 折。這些是為了遊戲粗估的數字，沒有官方統計可以直接對應，不是醫學或統計預測。</p>
   <p class="mut" style="margin:0">窗口和機會都只是參考，不是保證，也不是判定：每個人的情況差很多，不結婚、不生孩子也是很常見的選擇。</p></div>
  <div class="card"><div class="ph"><span class="oi">${ic('wallet')}</span><div><p class="mut" style="margin:0">遊戲的假設</p><h2 style="margin:0;font-size:19px">儲蓄率和成長率怎麼設定</h2></div></div>
   <p>2025 年每戶可支配所得平均 121 萬（中位數 101.8 萬），消費 92 萬，儲蓄 29 萬，儲蓄率 23.96%。遊戲的每月存錢比例預設取 ${Math.round(SAVE.base*100)}%，「錢和保障」路口的各個選擇以它為中心上下調整（例如月光族 5%、先存預備金 25%、儲蓄險 28%），多個選擇疊加後最高算 ${Math.round(SAVE.max*100)}%，不讓極端值把結果拉偏。</p>
@@ -637,6 +638,24 @@ const LATE_MAR='這個年紀結婚，雙方可能各有財產、子女或要照�
 function babyNote(s){const a=Math.round(s.age);
  if(s.sex)return a>=40?`你 ${a} 歲，自然受孕的機率已經很低，常要靠試管等人工生殖，費用和身體負擔都高，懷孕風險也明顯增加。`:a>=35?`你 ${a} 歲，屬於高齡妊娠，受孕機率下降、懷孕風險較高，可以先做生育力檢查再決定。`:'';
  return a>=45?`孩子成年時你已經 ${a+20} 歲左右，教養費和退休準備會重疊，伴侶的年齡也會影響能不能生。`:a>=38?'男性年紀增長，精子品質也會下降，伴侶的年齡更是關鍵。':'';}
+/* 成家的機會（遊戲粗估，不是醫學或統計預測）：適合的年齡內是順風；過了以後每晚一年，遇到對象和有孩子的機會都下降，要準備的錢也越多，錢不夠再打折 */
+const FAM_BEST=s=>s.sex?33:35,famLate=(s,a=s.age)=>Math.max(0,Math.round(a)-FAM_BEST(s));
+const BABY=[[[30,.95],[33,.9],[35,.84],[38,.68],[40,.5],[42,.28],[43,.2],[45,.05],[48,0]],[[35,.93],[40,.82],[45,.65],[50,.45],[60,.2]]]; /* 女性直接跟年齡掛鉤；男性用伴侶年齡相近或小幾歲粗估。年齡之間取直線 */
+const byAge=(a,t)=>{if(a<=t[0][0])return t[0][1];for(let i=1;i<t.length;i++)if(a<=t[i][0]){const [x,p]=t[i-1],[y,q]=t[i];return Math.max(0,p+(q-p)*(a-x)/(y-x))}return t[t.length-1][1]};
+const famCost=(s,a=s.age)=>{const l=famLate(s,a);return l?(s.sex?10+8*l:5*l):0};
+const famOdds=(s,a=s.age)=>{const c=famCost(s,a),lack=c?1-cl(s.cash/c,0,1):0;
+ return {meet:s.mar||s.ptn?1:[.95,.85,.65][dateR(s).lv]*Math.max(.35,1-.045*famLate(s,a)),baby:byAge(Math.round(a),BABY[s.sex?0:1])*(1-.4*lack),cost:c,lack}};
+const famWant=(s,t)=>({meet:!s.mar&&!s.ptn&&/^(結婚|和伴侶同居|我全職在家|另一半全職)/.test(t),baby:!s.kid&&/^(結婚並生小孩|我全職在家|另一半全職)/.test(t)});
+const pct5=v=>v<.03?'不到 5':Math.round(v*20)*5;
+function oddsTxt(s,t){const w=famWant(s,t),O=famOdds(s),l=famLate(s);if(!w.meet&&!w.baby)return '';
+ return `${l?`逆風，比適合的年齡晚 ${l} 年`:'順風，年齡正適合'}。粗估${[w.meet?`遇到合適的對象約 ${pct5(O.meet)}%`:'',w.baby?`${w.meet?'結婚後':''}有孩子約 ${pct5(O.baby)}%`:''].filter(Boolean).join('，')}${w.baby&&O.cost?`；檢查和療程要準備約 ${O.cost} 萬${O.lack>0?'，你的錢不夠，機會已經打折':''}`:''}`}
+/* 選了成家不一定如願：s.luck 開局就決定，「只改一個路口」重算時運氣相同。回傳要蓋掉選項的效果，沒有要改的就回傳原選項 */
+function famTry(s,o){const w=famWant(s,o.t),O=famOdds(s),a=Math.round(s.age),pay=Math.round(Math.min(O.cost,Math.max(0,s.cash))),paid=pay?`檢查和療程花了約 ${pay} 萬，`:'';
+ if(!w.meet&&!w.baby)return o;
+ if(w.meet&&s.luck[0]>=O.meet)return {...o,miss:'single',fx:{j:-4},nt:`從 ${a} 歲開始找，見了不少人，也認真過，最後沒有遇到能一起走下去的人。交友的時間和開銷花掉了，你還是單身。`,f:z=>{z.cash-=z.inc*2;z.famMiss='single'}};
+ if(w.baby&&s.luck[1]>=O.baby)return {...o,miss:'kid',fx:{j:w.meet?5:-5,h:-2},nt:`${w.meet?'你結了婚，但':''}孩子一直沒有來。${paid}最後你們決定就兩個人過${/全職/.test(o.t)?'，也都繼續上班':''}。`,f:z=>{z.cash-=pay;z.famMiss='kid';if(w.meet){z.mar=1;z.rate+=.04;z.spR=(z.spR||0)+.04}}};
+ if(!famLate(s))return {...o,fx:{...o.fx,j:(o.fx.j||0)+2},nt:'在適合的年齡做了這個決定，一路順風。'};
+ return w.baby&&pay?{...o,nt:`比較晚才開始，等了一段時間，${paid}孩子終於來了。`,f:z=>{o.f(z);z.cash-=pay}}:o}
 function famHint(s){return famHint0(s)+(s.mar?'':` 國人平均初婚年齡男性 33.1 歲、女性 31.1 歲（2024 年）；結婚的人當中，男性以 31 到 35 歲最多，女性以 26 到 30 歲最多。114 年全年結婚 10.4 萬對，比前一年少了一成半。`)}
 function famHint0(s){const a=s.age;
  if(a<30)return '你還年輕，時間比較多，重點在價值觀和金錢觀合不合。';
@@ -1105,6 +1124,7 @@ function newGame(m,sd){
     for(let pos=rest.length;pos>=1;pos--){list=rest.slice(0,pos).concat(mv,rest.slice(pos));lay();if(list.find(t=>t.k=='retage').at<=54)break}}}
   /* 64、65 歲出發時，退休路口會排在 65 歲以後：還沒選退休年齡前照常上班領薪水 */
   {const r=list.find(t=>t.k=='retage');if(r&&r.at>S.ret)S.ret=r.at}
+  {const r=rnd;seedRng((sd^0x5bd1e995)>>>0);S.luck=[rnd(),rnd()];rnd=r} /* 成家的緣分，不動用其他亂數 */
   S.map=m;S.seed=sd;S.picks=[];if(chalOf(m['#chal']))S.chal=m['#chal'];
 }
 
@@ -1171,15 +1191,15 @@ function stage(){
  if(SIL){const q=SILQ.find(x=>x.k==st.k)||(SILQ[idx]&&SILQ[idx].k==null?SILQ[idx]:null),k=q?cur.o.findIndex(o=>o.t==q.t):-1;return pick(k>=0?k:q?Math.min(q.i||0,cur.o.length-1):Math.max(0,cur.o.findIndex(o=>o.lv==0)))}
  let bub='',rest=intro;{const m1=rest.match(/^<p>([\s\S]*?)<\/p>/);if(m1){bub=m1[1];rest=rest.slice(m1[0].length)}else{const m2=rest.match(/<p>([^<]*)<\/p>$/);if(m2){bub=m2[1];rest=rest.slice(0,-m2[0].length)}}}
  if(bub&&one(bub)!==bub)bub=`<span class="dt">${bub}</span><span class="sm">${one(bub)}</span>`;
- app.innerHTML=scene(st.k=='event2'?'event':st.k,/^event/.test(st.k)?'zap':STI[st.k]||'signpost',phase(S.age),bub,cur.t,'',/^event/.test(st.k)?(EIMG[EVK]||''):undefined).replace('class="scene"','class="scene q"')+hud()+(rest.trim()?`<div class="card${/^event/.test(st.k)||st.k=='aged'?'':' dt'}">${rest}</div>`:'')+`<p class="sec">${ic('signpost')}你會怎麼選？</p><div class="og">${cur.o.map((o,i)=>{const x=o.x&&o.x(S);return `<button class="opt" data-i="${i}"><span class="oh">${(m=>m?`<span class="oi pic">${pic(m,'oi',1)}</span>`:`<span class="oi"${oiS(st.k)}>${ic(optIcon(o.t,st.k))}</span>`)(optImg(o.t))}<b>${o.t}</b></span><span class="od dt">${o.d}</span>${x?`<span class="xs dt">・${x}</span>`:''}${o.p?`<span class="od sm">好處：${short(o.p)}<br>代價：${short(o.r)}</span>`:''}</button>`}).join('')}</div>${diary()}`;
+ app.innerHTML=scene(st.k=='event2'?'event':st.k,/^event/.test(st.k)?'zap':STI[st.k]||'signpost',phase(S.age),bub,cur.t,'',/^event/.test(st.k)?(EIMG[EVK]||''):undefined).replace('class="scene"','class="scene q"')+hud()+(rest.trim()?`<div class="card${/^event/.test(st.k)||st.k=='aged'?'':' dt'}">${rest}</div>`:'')+`<p class="sec">${ic('signpost')}你會怎麼選？</p><div class="og">${cur.o.map((o,i)=>{const x=o.x&&o.x(S);return `<button class="opt" data-i="${i}"><span class="oh">${(m=>m?`<span class="oi pic">${pic(m,'oi',1)}</span>`:`<span class="oi"${oiS(st.k)}>${ic(optIcon(o.t,st.k))}</span>`)(optImg(o.t))}<b>${o.t}</b></span><span class="od dt">${o.d}</span>${x?`<span class="xs dt">・${x}</span>`:''}${(q=>q?`<span class="xs">・${q}</span>`:'')(st.k=='family'?oddsTxt(S,o.t):'')}${o.p?`<span class="od sm">好處：${short(o.p)}<br>代價：${short(o.r)}</span>`:''}</button>`}).join('')}</div>${diary()}`;
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
  window.scrollTo(0,0);
  preloadNext();
 }
 
 function pick(i){
- const o=cur.o[i],b={cash:S.cash,h:S.h,j:S.j,mar:S.mar,ptn:S.ptn},xc=o.x&&o.x(S),r0=RR?RR.assess(S):null;
- S.note='';
+ const o=list[idx].k=='family'?famTry(S,cur.o[i]):cur.o[i],b={cash:S.cash,h:S.h,j:S.j,mar:S.mar,ptn:S.ptn},xc=o.x&&o.x(S),r0=RR?RR.assess(S):null;
+ S.note=o.nt||'';
  const fx=o.fx||{};
  S.cash+=(fx.m||0)*S.inc/4;S.h=cl(S.h+(fx.h||0)*(S.chr&&fx.h<0?1.15:1));jAdd(S,cur.t,fx.j||0);
  if(S.h>b.h)S.h=Math.max(b.h,Math.min(S.h,S.hcap0-.35*Math.max(0,S.age-40)));
@@ -1233,16 +1253,16 @@ function pick(i){
   if(nt)S.note=(S.note?S.note+' ':'')+nt}
  if(work){S.inc*=Math.pow(1+S.g+(S.gAdj||0),Y);if(!S.fire)S.incPk=Math.max(S.incPk||0,S.inc)}
  S.h=cl(S.h-Y*(S.age<50?.12:S.age<70?.25:.4)*(S.chr?1.1:1)*(S.bmiC==3?1.25:S.bmiC==2?1.1:S.bmiC==0&&S.age>=60?1.15:1));S.age+=Y;
- S.hist.push({stage:cur.t,t:o.t,lv:o.lv,p:o.p,r:o.r,tip:o.tip,age:Math.round(S.age-Y),opts:cur.o.map(x=>x.t),olv:cur.o.map(x=>x.lv)});S.picks.push({t:o.t,i,k:list[idx].k});
+ S.hist.push({stage:cur.t,t:o.t,miss:o.miss,lv:o.lv,p:o.p,r:o.r,tip:o.tip,age:Math.round(S.age-Y),opts:cur.o.map(x=>x.t),olv:cur.o.map(x=>x.lv)});S.picks.push({t:o.t,i,k:list[idx].k});
  if(SIL){idx++;return stage()}
  const d=(v,n,u='')=>{const x=Math.round(v);return x?`<span class="${x>0?'up':'dn'}">${n} ${x>0?'+':''}${u?fmt(v):x}</span>`:''};
  app.innerHTML=hud(1)+`<div class="card"><div class="ph">${(m=>m?`<span class="oi pic">${pic(m,'oi')}</span>`:`<span class="oi"${oiS(list[idx].k)}>${ic(optIcon(o.t,list[idx].k))}</span>`)(optImg(o.t))}<div><p class="mut" style="margin:0">${cur.t}・你選了</p><h2 style="margin:0">${o.t}</h2></div></div>
  <span class="tag lv${o.lv}">${LV[o.lv]}</span>
  ${S.note?`<p><b>${S.note}</b></p>`:''}
  ${xc?`<div class="ctx dt"><b>你的情況</b>　${xc}</div>`:''}
- <div class="two dt"><div class="pro"><b>${ic('circle-check')}優點</b>${o.p}</div><div class="con"><b>${ic('triangle-alert')}風險</b>${o.r}</div></div>
+ ${o.miss?'':`<div class="two dt"><div class="pro"><b>${ic('circle-check')}優點</b>${o.p}</div><div class="con"><b>${ic('triangle-alert')}風險</b>${o.r}</div></div>`}
  ${HZN[o.t]?`<div class="ctx dt"><b>就算選得好，也要留意</b>　${HZN[o.t]}</div>`:''}
- <div class="tip"><b>${ic('sparkles')}建議</b>　${o.tip}</div>
+ ${o.miss?'':`<div class="tip"><b>${ic('sparkles')}建議</b>　${o.tip}</div>`}
  <p class="mut" style="margin:12px 0 0">接下來約 ${Math.round(Y)} 年的變化</p>
  <div class="dl">${d(S.cash-b.cash,'資產',1)}${d(S.h-b.h,'健康')}${d(S.j-b.j,'幸福')}</div>
  <div class="dt">${RR?RR.deltaHTML(r0,RR.assess(S)):''}</div>
@@ -1330,6 +1350,8 @@ function visCheck(S,V){
     else why=`養一個孩子到大學畢業，費用大約 ${KIDC} 萬，兩人依收入中位數分攤，你這邊約 ${kidCost(S)} 萬，已經算進退休的錢。`}
    if(!S.mar&&R&&R.lv==2){lv=Math.max(lv,1);why+=(why?' ':'')+'以你的交往經驗和條件，找到對象的機會較低，要多花時間經營，也不是做不到。';fix=fix||'先從有興趣的社團或課程認識人，累積相處經驗。'}
    if(!why)why=R&&R.lv==0?'以你的條件，找到對象的機會較高，重點是價值觀合不合。':'找到合得來的對象需要時間，及早開始經營社交圈。'}
+  if(fm>0&&(!S.mar||fm==2&&!S.kid)){const O=famOdds(S),q=O.meet*(fm==2&&!S.kid?O.baby:1);lv=Math.max(lv,q<.25?2:q<.6?1:0);
+   why+=`以 ${a} 歲開始算，遊戲粗估${S.mar?'':`遇到合適的對象約 ${pct5(O.meet)}%`}${fm==2&&!S.kid?`${S.mar?'':'，結婚後'}有孩子約 ${pct5(O.baby)}%${O.cost?`，檢查和療程要準備約 ${O.cost} 萬${O.lack>0?'（你目前的錢不夠）':''}`:''}`:''}，走到家庭路口時不一定如願。`;if(lv)fix=fix||'越早開始機會越大，也先想好沒有如願時的生活和老後安排。'}
   if(fm>0&&!S.mar)why='結婚是對未來的投資：前面投入錢和時間，回報是老後有人分擔和照應。'+why;
   it.push({k:'fam',t:'家庭',v:visTxt(V,'fam'),lv,why,fix})}
  if(V.pri!=null&&V.pri!==''){const p=+V.pri;let lv=0,why='',fix='';
@@ -1373,11 +1395,12 @@ function visHint(S,k){
  if(k=='habit'&&+V.pri===1&&V.pri!=='')x.push('你最重視健康長壽，這一關的選擇影響最大。');
  return x.length?`<div class="ctx"><b>你的願景</b>　${x.join('')}</div>`:'';
 }
+const MISS_T={single:'這一輪的緣分下，選這條路也沒有遇到合適的對象，還是單身。',kid:'這一輪的緣分下，選這條路會有伴侶，但沒有孩子。'};
 /* 結局：家庭這筆投資的回報（和另一條路相比，其他選擇和隨機都一樣） */
 function famReturn(S,fin,care){
  const k=S.hist.findIndex(h=>h.stage=='家庭安排');if(k<0)return null;
  const h=S.hist[k],o=h.opts||[],inv=S.mar||S.ptn||S.wid;
- const alt=inv?['維持單身','單身，提早規劃老後'].find(t=>o.includes(t)&&t!=h.t):['結婚並生小孩','結婚，不生小孩'].find(t=>o.includes(t)&&t!=h.t);
+ const none=S.famMiss=='single',alt=inv||none?['維持單身','單身，提早規劃老後'].find(t=>o.includes(t)&&t!=h.t):['結婚並生小孩','結婚，不生小孩'].find(t=>o.includes(t)&&t!=h.t);
  if(!alt)return null;const r=whatIf(k,alt);if(!r)return null;
  const me={cash:S.cash,care:Math.round(care),j:Math.round(S.j),fin:Math.round(fin)};
  const d=x=>Math.round(me[x]-r[x]),sg=(v,u)=>`<span class="${v>0?'up':v<0?'dn':''}">${v>0?'+':''}${u?fmt(v):v}</span>`;
@@ -1388,8 +1411,8 @@ function famReturn(S,fin,care){
  const jm=a=>{const m={};a.forEach(([k,v])=>m[k]=(m[k]||0)+v);return m},ma=jm(M.jl),mb=jm(r.jl),ks=[...new Set([...Object.keys(ma),...Object.keys(mb)])];
  const jr=ks.map(k=>({k,v:Math.round(((ma[k]||0)-(mb[k]||0))*10)/10})).filter(x=>Math.abs(x.v)>=1).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)).slice(0,4),jt=d('j'),js=Math.round(jr.reduce((t,x)=>t+x.v,0));
  const jdet=jt||jr.length?`<p style="margin:10px 0 4px"><b>幸福差 ${sg(jt)} 的來源</b></p><ul class="cmp">${jr.map(x=>`<li>${x.k} ${sg(x.v)}</li>`).join('')}${jt-js?`<li>其他（小事件加總、分數上下限） ${sg(jt-js)}</li>`:''}</ul>`:'';
- const txt=inv?(d('care')>0||d('j')>0?`這筆投資有回報：${d('care')>0?'老後多了有人照應':''}${d('care')>0&&d('j')>0?'，':''}${d('j')>0?'生活的滿足感也比較高':''}${me.cash<r.cash?`，代價是資產少了 ${fmt(r.cash-me.cash)}。`:'，資產也沒有比較少。'}`:'這一輪的回報不明顯，錢和時間投入了，照顧和幸福沒有拉開。')+'風險也要記得：離婚時財產要分，伴侶可能比你先需要照顧，孩子不一定能在身邊。'
-  :`你沒有做結婚這筆投資，${me.cash>r.cash?`資產多了 ${fmt(me.cash-r.cash)}`:'資產差不多'}${d('care')<0?`，但老後照顧少了 ${-d('care')} 分`:''}。單身要把省下的錢和時間，換成朋友圈、照顧安排和意定監護，老後才有人接得住。`;
+ const txt=none?'你想成家，但這一輪沒有遇到合適的對象，花掉的時間和錢沒有換到回報。這不是做錯了什麼，緣分本來就有一部分不在自己手上。':inv?(d('care')>0||d('j')>0?`這筆投資有回報：${d('care')>0?'老後多了有人照應':''}${d('care')>0&&d('j')>0?'，':''}${d('j')>0?'生活的滿足感也比較高':''}${me.cash<r.cash?`，代價是資產少了 ${fmt(r.cash-me.cash)}。`:'，資產也沒有比較少。'}`:'這一輪的回報不明顯，錢和時間投入了，照顧和幸福沒有拉開。')+'風險也要記得：離婚時財產要分，伴侶可能比你先需要照顧，孩子不一定能在身邊。'
+  :`你沒有做結婚這筆投資，${me.cash>r.cash?`資產多了 ${fmt(me.cash-r.cash)}`:'資產差不多'}${d('care')<0?`，但老後照顧少了 ${-d('care')} 分`:''}。單身要把省下的錢和時間，換成朋友圈、照顧安排和意定監護，老後才有人接得住。${r.miss?MISS_T[r.miss]:''}`;
  return {stage:h.t,alt,line,txt,det,jdet};
 }
 /* 結局：願景和結果逐項比對，找出差最多的路口 */
@@ -1409,8 +1432,8 @@ function visEnd(S,fin,care){
  if(V.fam!==''&&+V.fam!==3){const fm=+V.fam,act=S.kid?'結婚生小孩':S.mar?'有伴侶':S.ptn?'有伴侶（同居）':S.wid?'結過婚，配偶已過世':'單身';
   const hit=fm==0?!S.mar&&!S.ptn&&!S.wid:fm==1?(S.mar||S.ptn||S.wid)&&!(S.kid&&S.kid0==null&&0):S.kid;const h=byStage('家庭安排');
   const FR=S._famR;
-  rows.push({t:'家庭',v:visTxt(V,'fam'),a:act,lv:hit?0:2,why:(hit?'家庭的樣子和願景一致。':'家庭的樣子和願景不同。')+(S.wid&&fm!=0?'你照願景結了婚，但配偶先走了，這是無法控制的風險。':'')+(FR?` 這筆投資${FR.line.replace(/<[^>]+>/g,'')}。`:''),cause:!hit&&h?`在「家庭安排」選了「${h.t}」。`:!hit?'這一輪沒有經過家庭的路口。':'',
-   tip:hit?'':fm==2?'想生小孩的話，生育有時間限制，越早決定選擇越多。':fm==1?'想有伴侶，先從擴大社交圈開始，不一定要結婚。':'想維持單身，就要提早經營朋友圈和老後照顧安排。'})}
+  rows.push({t:'家庭',v:visTxt(V,'fam'),a:act,lv:hit?0:2,why:(hit?'家庭的樣子和願景一致。':S.famMiss=='single'?'你試過了，但沒有遇到合適的對象。':S.famMiss=='kid'&&fm==2?'你試過了，但孩子沒有來。':'家庭的樣子和願景不同。')+(S.wid&&fm!=0?'你照願景結了婚，但配偶先走了，這是無法控制的風險。':'')+(FR?` 這筆投資${FR.line.replace(/<[^>]+>/g,'')}。`:''),cause:!hit&&h?`在「家庭安排」選了「${h.t}」。`:!hit?'這一輪沒有經過家庭的路口。':'',
+   tip:hit||S.famMiss&&fm!=0?'':fm==2?'想生小孩的話，生育有時間限制，越早決定選擇越多。':fm==1?'想有伴侶，先從擴大社交圈開始，不一定要結婚。':'想維持單身，就要提早經營朋友圈和老後照顧安排。'})}
  if(V.home!==''){const hm=+V.home,act=S.home2?'住繼承的房子':S.own?'住自己的房子':S.rent?'租屋':'和家人或老家同住';
   const hit=hm==0?S.rent&&!S.home2&&!S.own:hm==1?S.own:hm==2?S.home2||(!S.rent&&!S.own):S.cash>=24*12*Math.max(5,HZ(S)-S.ret)/12;
   const h=byStage('住在哪裡')||byStage('繼承的房子');
@@ -1450,7 +1473,7 @@ function wiUI(){
    const ev=/意外|生病|失業|父母需要|高齡/.test(H.slice(k+1).map(x=>x.stage).join(''));
    $('#wi-r').innerHTML=`<div class="wi-r"><p style="margin:0">改成「${t}」：人生規劃分數 <b>${a.score} → ${z.score}</b>（${sg(z.score-a.score)}）</p>
     <ul class="cmp">${row('財務',a.fin,z.fin)}${row('健康',a.h,z.h)}${row('幸福',a.j,z.j)}${row('老後照顧',a.care,z.care)}${a.res!=null?row('安定度',a.res,z.res)+row('居住安全',a.home,z.home):''}${a.wavg!=null?`<li class="mut">六項加權平均 ${a.wavg} → ${z.wavg}，高風險扣分 ${a.pen} → ${z.pen}，所以總分 ${a.score} → ${z.score}</li>`:''}<li>最後資產 ${fmt(a.cash)} → ${fmt(z.cash)}</li>${a.hv!==z.hv?`<li>其中房屋淨值 ${fmt(a.hv)} → ${fmt(z.hv)}；不含房屋的存款 ${fmt(a.cash-a.hv)} → ${fmt(z.cash-z.hv)}（${sg((z.cash-z.hv)-(a.cash-a.hv))}）</li>`:''}</ul>${a.hn!==z.hn||a.hv!==z.hv?'<p class="mut" style="margin:6px 0 0">買房和租屋的差額怎麼來：買房那邊付掉頭期款（兩成）和每年還本，這些錢沒買房時留在存款裡，跟著這一輪的投資報酬率一起滾，時間越長越多；房價這裡不計增值，也不計貸款利息和房租（兩者當作互相抵銷）。所以租屋那邊的存款會比較多，但少了一間房。</p>':''}
-    <p class="mut" style="margin:6px 0 0">其他路口照你原本的選擇，報酬和意外的隨機結果也一樣。${ev?'不過前面的選擇會影響後面遇到哪一種意外或高齡狀況，所以後面的情節可能跟著不同。':''}</p></div>`;
+    ${h.stage=='家庭安排'&&z.miss?`<p style="margin:6px 0 0">${MISS_T[z.miss]}</p>`:''}<p class="mut" style="margin:6px 0 0">其他路口照你原本的選擇，報酬和意外的隨機結果也一樣。${ev?'不過前面的選擇會影響後面遇到哪一種意外或高齡狀況，所以後面的情節可能跟著不同。':''}</p></div>`;
   });
  });
 }
@@ -1473,7 +1496,7 @@ function result(){
  S._fin=fin;S._care=care;
  /* 挑戰模式：依情境的固定目標判斷達成沒有 */
  let CR=null;try{const c=S.chal&&chalOf(S.chal);if(c){const ax={};if(RA)RA.axes.forEach(a=>ax[a.id]=a.s);const R={S,score,fin:Math.round(fin),h:Math.round(S.h),j:Math.round(S.j),care:Math.round(care),cash:Math.round(S.cash),res:ax.res!=null?Math.round(ax.res):null,home:ax.home!=null?Math.round(ax.home):null};CR={c,...c.chk(R)};S._chalR=CR}}catch(e){CR=null}
- if(SIL){SILR={score,fin:Math.round(fin),h:Math.round(S.h),j:Math.round(S.j),care:Math.round(care),res:RA?RA.axes.find(a=>a.id=='res').s:null,home:RA?RA.axes.find(a=>a.id=='home').s:null,wavg:wavg!=null?Math.round(wavg):null,pen,cash:S.cash,spIn:Math.round(S.spIn||0),spGr:Math.round(S.spGr||0),kidPaid:Math.round(S.kidPaid||0),jl:S.jl||[],j0:S.j,hv:S._hv||0,hn:(S.hl||[]).filter(x=>/買房|賣掉房子/.test(x)).length};return}
+ if(SIL){SILR={miss:S.famMiss,score,fin:Math.round(fin),h:Math.round(S.h),j:Math.round(S.j),care:Math.round(care),res:RA?RA.axes.find(a=>a.id=='res').s:null,home:RA?RA.axes.find(a=>a.id=='home').s:null,wavg:wavg!=null?Math.round(wavg):null,pen,cash:S.cash,spIn:Math.round(S.spIn||0),spGr:Math.round(S.spGr||0),kidPaid:Math.round(S.kidPaid||0),jl:S.jl||[],j0:S.j,hv:S._hv||0,hn:(S.hl||[]).filter(x=>/買房|賣掉房子/.test(x)).length};return}
  let famH='';try{const FR=famReturn(S,fin,care);S._famR=FR;if(FR)famH=`<div class="card"><h2>家庭這筆投資的回報</h2><p>你在家庭安排選了「${FR.stage}」。${FR.line}。</p><p class="mut" style="margin:6px 0 0">其他選擇、報酬和意外都照這一輪，只換家庭這一個路口。</p><p style="margin:6px 0 0">${FR.txt}</p>${FR.det}${FR.jdet}</div>`}catch(e){}
  let visH='';try{visH=visEnd(S,fin,care)}catch(e){visH=''}
  let radar='';try{if(ER&&RA)radar=ER.panelHTML(RA,{title:'人生規劃分數的細項'})}catch(e){}
