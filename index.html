@@ -222,7 +222,13 @@ html[data-theme=dark]{color-scheme:dark;
 --md-elev1:0 1px 2px #0000004d,0 1px 3px 1px #00000026;--md-elev2:0 1px 2px #0000004d,0 2px 6px 2px #00000026;--md-elev3:0 1px 3px #0000004d,0 4px 8px 3px #00000026;
 --sf:var(--md-sc);--sf2:var(--md-sc-highest);--ok:#4fd18b;--mid:#f5bd45;--bad:#ff7b72;--sky:#6cc4ff}
 html[data-theme=dark] body{background:var(--bg)}
-html[data-theme=dark] .scene{filter:brightness(.92)}
+/* v0.90 深色情境大卡：漸層換成同色系深色版，圓盤和插圖維持奶油色 */
+html[data-theme=dark] .scene{background:linear-gradient(160deg,color-mix(in srgb,var(--sc) 16%,#1d1410),color-mix(in srgb,var(--sc) 34%,#1d1410));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 30%,transparent);color:var(--md-on-surface)}
+html[data-theme=dark] .scene h2{color:var(--md-on-surface)}
+html[data-theme=dark] .scene .deco{opacity:.35}
+html[data-theme=dark] .scene .art{background:#fff3ea;box-shadow:0 4px 12px #00000040}
+html[data-theme=dark] .scene .bubble{background:color-mix(in srgb,var(--sc) 18%,#2a1e17);color:var(--md-on-surface);box-shadow:none}
+html[data-theme=dark] .scene .bubble:before{border-bottom-color:color-mix(in srgb,var(--sc) 18%,#2a1e17)}
 html[data-theme=dark] .c-h{color:#ff8a80}html[data-theme=dark] .c-j{color:#ffc857}html[data-theme=dark] .c-r{color:#6cc4ff}html[data-theme=dark] .c-x{color:#ff8a80}
 html[data-theme=dark] .er-dot{stroke:var(--sf)}
 html.simple .dt:not(.all .dt),html:not(.simple) .sm,.all .sm{display:none!important}
@@ -248,7 +254,7 @@ details summary{border-radius:8px}
 @keyframes m3in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* 起點表單：主要按鈕固定在畫面下方，填到一半也按得到 */
 #go{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;box-shadow:var(--md-elev3)}
-html[data-theme=dark] .scene .pill{background:#ffffffe6}
+html[data-theme=dark] .scene .pill{background:color-mix(in srgb,var(--sc) 18%,#2a1e17);color:var(--md-on-surface);--icl:color-mix(in srgb,var(--s1) 70%,#fff);--icfo:.3}
 html[data-theme=dark] .opt .oi,html[data-theme=dark] .ph .oi,html[data-theme=dark] .gimg{background:#fff3ea}
 @media (prefers-reduced-motion:reduce){#app>*,.rpl{animation:none!important}.rpl{display:none}}
 .story p{line-height:1.9;margin:0 0 14px}.story .epi{margin:22px 0 4px;padding:18px 8px 4px;border-top:1px solid var(--ln);text-align:center;font-size:20px;font-weight:700;line-height:1.6;text-wrap:balance}
@@ -261,7 +267,7 @@ html[data-theme=dark] .opt .oi,html[data-theme=dark] .ph .oi,html[data-theme=dar
 <main id="app"><p class="mut">載入中…</p></main>
 <p id="live" class="sr" role="status" aria-live="polite"></p>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.89 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.90 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -326,7 +332,7 @@ const HP={big:1000,small:600},DEBT_FLOOR=-200,HFLOOR=10,homeNet=s=>s.hp?Math.rou
  /* 父母能支援頭期款：只在決定買房時才用到，出一半、最多 150 萬，不算進資產，租屋不受影響 */
  dpGift=(s,hp)=>s.par==1&&!s.dpGot?Math.round(Math.min(hp*.1,150)):0,dpPay=s=>{const g=dpGift(s,s.hp);if(g)s.dpGot=g;return s.hp*.2-g};
 /* 總分：六項加權平均（%），再扣高風險選擇的分數（每個 3 分，最多 9 分）。權重和扣分上限只在這裡改，結局頁的說明會跟著變 */
-const SW={fin:25,health:20,joy:15,care:15,res:15,home:10},SWN={fin:'財務',health:'健康',joy:'幸福',care:'老後照顧',res:'安定度',home:'居住安全'},HI_PEN=3,HI_CAP=9;
+const SW={fin:25,health:20,joy:15,care:15,res:15,home:10},SWN={fin:'財務',health:'健康',joy:'幸福',care:'老後照顧',res:'安定度',home:'居住安全'},SWI={fin:'wallet',health:'heart-pulse',joy:'smile',care:'hand-heart',res:'shield',home:'house'},HI_PEN=3,HI_CAP=9;
 /* 長照粗算（衛福部）：一生平均需要長照 7.3 年（男 6.4、女 8.2）；外籍看護自付每月 2.8–3 萬、住機構扣補助後每月 1.5–2.5 萬，看護取中間值，機構取上限 2.5 萬（需求增加、人力不足，預算抓高一點）。
    照護成本每年比一般物價多漲 1.5%（需求人數增加、照護人力減少），距離照顧 y 年乘 1.015^y（20 年約 1.35、40 年約 1.81）。金額單位萬，不另算一般物價上漲。 */
 const LTC={avg:7.3,yrs:[6.4,8.2],helper:2.9,inst:2.5,up:.015};window.LTC=LTC;
@@ -1522,7 +1528,7 @@ function result(){
  if(SIL){SILR={miss:S.famMiss,score,fin:Math.round(fin),h:Math.round(S.h),j:Math.round(S.j),care:Math.round(care),res:RA?RA.axes.find(a=>a.id=='res').s:null,home:RA?RA.axes.find(a=>a.id=='home').s:null,wavg:wavg!=null?Math.round(wavg):null,pen,cash:S.cash,spIn:Math.round(S.spIn||0),spGr:Math.round(S.spGr||0),kidPaid:Math.round(S.kidPaid||0),jl:S.jl||[],j0:S.j,hv:S._hv||0,hn:(S.hl||[]).filter(x=>/買房|賣掉房子/.test(x)).length};return}
  let famH='';try{const FR=famReturn(S,fin,care);S._famR=FR;if(FR)famH=`<div class="card"><h2>家庭這筆投資的回報</h2><p>你在家庭安排選了「${FR.stage}」。${FR.line}。</p><p class="mut" style="margin:6px 0 0">其他選擇、報酬和意外都照這一輪，只換家庭這一個路口。</p><p style="margin:6px 0 0">${FR.txt}</p>${FR.det}${FR.jdet}</div>`}catch(e){}
  let visH='';try{visH=visEnd(S,fin,care)}catch(e){visH=''}
- let radar='';try{if(ER&&RA)radar=ER.panelHTML(RA,{title:'人生規劃分數的細項'})}catch(e){}
+ let radar='';try{if(ER&&RA)radar=ER.panelHTML(RA,{title:'人生規劃分數的細項',icon:id=>ic(SWI[id])})}catch(e){}
  /* 重玩比較：和上一輪結果比 */
  const now={score,ax:RA?RA.axes.map(a=>[a.n,a.s]):[['財務',Math.round(fin)],['健康',Math.round(S.h)],['幸福',Math.round(S.j)],['老後照顧',Math.round(care)]],path:S.hist.map(h=>[h.stage,h.t]),set:S.set.join(','),ret:S.ret};
  let prev=null;try{prev=JSON.parse(localStorage.getItem('lrk-last')||'null')}catch(e){}

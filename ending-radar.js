@@ -262,8 +262,8 @@ function svg(axes, opt = {}) {
 }
 
 /* ---------- 畫面 ---------- */
-function rowHTML(a, open) {
-  return `<details class="er-d"${open ? ' open' : ''}><summary><span>${a.n}</span><i class="bar"><i style="width:${a.s}%;background:${a.band.c}"></i></i><b>${a.s}</b><em style="color:${a.band.c};background:color-mix(in srgb,${a.band.c} 14%,transparent)">${a.band.t}</em></summary>
+function rowHTML(a, open, icon) {
+  return `<details class="er-d"${open ? ' open' : ''}><summary><span class="er-n">${icon ? icon(a.id) || '' : ''}${a.n}</span><i class="bar"><i style="width:${a.s}%;background:${a.band.c}"></i></i><b>${a.s}</b><em style="color:${a.band.c};background:color-mix(in srgb,${a.band.c} 14%,transparent)">${a.band.t}</em></summary>
   <p class="mut">${a.why}</p>
   <div class="two"><div class="pro"><b>做得好的地方</b>${a.pro}</div><div class="con"><b>要加強的地方</b>${a.con}</div></div></details>`;
 }
@@ -280,7 +280,7 @@ function panelHTML(R, opt = {}) {
  </div>
  <div class="card er"><h2>六項評分與建議</h2>
   <p class="mut">分數越低的項目排越前面，點開可以看做得好與要加強的地方。</p>
-  ${[...R.axes].sort((a, b) => a.s - b.s).map(a => rowHTML(a, lowIds.includes(a.id))).join('')}
+  ${[...R.axes].sort((a, b) => a.s - b.s).map(a => rowHTML(a, lowIds.includes(a.id), opt.icon)).join('')}
   ${R.low[0].s < 65 ? `<div class="er-first"><b>先從這裡開始</b>${R.low.filter(a => a.s < 65).map(a => a.n).join('和')}的分數最低，先補這${R.low.filter(a => a.s < 65).length > 1 ? '兩' : '一'}項，整個六角形會撐得最開。</div>` : '<div class="er-first ok"><b>維持就好</b>六項都在穩定以上，每年回頭檢查一次就好。</div>'}
  </div>`;
 }
@@ -303,8 +303,10 @@ const CSS = `
 .er-k.b{border-top:3px dashed var(--sky)}
 .er-d{border-bottom:1px solid var(--ln)}
 .er-d:last-of-type{border:0}
-.er-d summary{display:grid;grid-template-columns:4.6em minmax(0,1fr) 2em 4.6em;gap:8px;align-items:center;padding:10px 0;cursor:pointer;list-style:none;font-size:15px;font-weight:700}
+.er-d summary{display:grid;grid-template-columns:6.3em minmax(0,1fr) 2em 4.6em;gap:8px;align-items:center;padding:10px 0;cursor:pointer;list-style:none;font-size:15px;font-weight:700}
 .er-d summary::-webkit-details-marker{display:none}
+.er-n{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.er-n .ic{width:22px;height:22px}
 .er-d summary b{text-align:right;font-variant-numeric:tabular-nums}
 .er-d summary .bar{display:block;margin:0;height:8px}
 .er-d summary em{font-style:normal;font-size:12px;text-align:center;border-radius:999px;padding:1px 0}
