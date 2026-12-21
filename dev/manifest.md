@@ -75,23 +75,29 @@
 
 `preview.webp`：全部 54 張的預覽，每格左邊是淺色底、右邊是深色底。
 
-## v0.88 預留的 18 張新圖
+## v0.89 新增的 18 張圖
 
-提示詞在「人生路口 美術風格審核（v0.87）」Doc 的第 7、8 張九宮格。切好後各放一張到 `img/`（256px）和 `img/sm/`（112px），再把 `index.html` 裡 `NEWIMG` 對應的那一行刪掉，就會換上新圖；選項對應（`OIMG`、`EIMG`）已經寫好，不用改。
+Wesley 用 Gemini 依「人生路口 美術風格審核（v0.87）」Doc 的第 7、8 張九宮格產生（1024×1024，原圖在共享資料夾 `img-src/sheet7-work-health.jpg`、`img-src/sheet8-invest-elder-ending.jpg`，不放進 repo）。
+切法和前 54 張相同：每格平均切出、奶油色背景去成透明（邊緣柔和），裁掉空白後置中，輸出 `img/`（256×256）與 `img/sm/`（112×112）webp。
+`index.html` 的 `NEWIMG` 已清空，選項對應（`OIMG`、`EIMG`）沒變。原本的 `opt-invest`（錢幣長芽）繼續給穩健的定期定額 ETF 用。
 
-| 檔名 | 九宮格 | 用在 | 現在暫代 |
-|---|---|---|---|
-| `opt-burnout` | 第 7 張 第 1 格 | 職涯：工作很累，先硬撐下去 | ui-reminder |
-| `opt-recharge` | 第 7 張 第 2 格 | 職涯：休息充電半年，再回職場 | ui-restart |
-| `opt-balance` | 第 7 張 第 3 格 | 職涯：換到步調比較適合的工作；升遷：也談好工作界線 | ui-compare |
-| `opt-late-night` | 第 7 張 第 4 格 | 生活：常熬夜加班，咖啡撐著 | 圖示 |
-| `opt-dinner` | 第 7 張 第 5 格 | 生活：菸酒應酬多 | 圖示 |
-| `opt-debt-payoff` | 第 7 張 第 6 格 | 錢和保障：先還清信貸和卡債 | stat-finance |
-| `opt-negotiate` | 第 7 張 第 7 格 | 被挖角：拿 offer 跟現在的公司談加薪 | ui-compare |
-| `event-scam` | 第 7 張 第 8 格 | 詐騙找上門（情境圖） | ui-reminder |
-| `event-grief` | 第 7 張 第 9 格 | 配偶過世（情境圖） | stat-eldercare |
-| `opt-invest-risky` | 第 8 張 第 1 格 | 錢和保障：重壓高風險投資 | ui-reminder |
-| `opt-invest-leverage` | 第 8 張 第 2 格 | 錢和保障：借錢投資 | care-subsidy |
-| `opt-invest-advisor` | 第 8 張 第 3 格 | 錢和保障：交給理專 | ui-advice |
-| `opt-elder-self` | 第 8 張 第 4 格 | 高齡生活：撐著自己來 | 圖示 |
-| `ending-s` ～ `ending-d` | 第 8 張 第 5～9 格 | 結局等級 S、A、B、C、D | stat-score（獎盃） |
+| 檔名 | 九宮格 | 用在 |
+|---|---|---|
+| `opt-burnout.webp` | 第 7 張 第 1 格（第 1 列第 1 欄） | 職涯：工作很累，先硬撐下去 |
+| `opt-recharge.webp` | 第 7 張 第 2 格（第 1 列第 2 欄） | 職涯：休息充電半年，再回職場 |
+| `opt-balance.webp` | 第 7 張 第 3 格（第 1 列第 3 欄） | 職涯：換到步調比較適合的工作；升遷：也談好工作界線 |
+| `opt-late-night.webp` | 第 7 張 第 4 格（第 2 列第 1 欄） | 生活：常熬夜加班，咖啡撐著 |
+| `opt-dinner.webp` | 第 7 張 第 5 格（第 2 列第 2 欄） | 生活：菸酒應酬多 |
+| `opt-debt-payoff.webp` | 第 7 張 第 6 格（第 2 列第 3 欄） | 錢和保障：先還清信貸和卡債 |
+| `opt-negotiate.webp` | 第 7 張 第 7 格（第 3 列第 1 欄） | 被挖角：拿 offer 跟現在的公司談加薪 |
+| `event-scam.webp` | 第 7 張 第 8 格（第 3 列第 2 欄） | 詐騙找上門（情境圖） |
+| `event-grief.webp` | 第 7 張 第 9 格（第 3 列第 3 欄） | 配偶過世（情境圖） |
+| `opt-invest-risky.webp` | 第 8 張 第 1 格（第 1 列第 1 欄） | 錢和保障：重壓高風險投資 |
+| `opt-invest-leverage.webp` | 第 8 張 第 2 格（第 1 列第 2 欄） | 錢和保障：借錢投資 |
+| `opt-invest-advisor.webp` | 第 8 張 第 3 格（第 1 列第 3 欄） | 錢和保障：交給理專 |
+| `opt-elder-self.webp` | 第 8 張 第 4 格（第 2 列第 1 欄） | 高齡生活：撐著自己來 |
+| `ending-s.webp` | 第 8 張 第 5 格（第 2 列第 2 欄） | 結局等級 S |
+| `ending-a.webp` | 第 8 張 第 6 格（第 2 列第 3 欄） | 結局等級 A |
+| `ending-b.webp` | 第 8 張 第 7 格（第 3 列第 1 欄） | 結局等級 B |
+| `ending-c.webp` | 第 8 張 第 8 格（第 3 列第 2 欄） | 結局等級 C |
+| `ending-d.webp` | 第 8 張 第 9 格（第 3 列第 3 欄） | 結局等級 D |

@@ -261,7 +261,7 @@ html[data-theme=dark] .opt .oi,html[data-theme=dark] .ph .oi,html[data-theme=dar
 <main id="app"><p class="mut">載入中…</p></main>
 <p id="live" class="sr" role="status" aria-live="polite"></p>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.88 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.89 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -419,24 +419,9 @@ const optIcon=(t,k)=>{for(const [r,n] of OIC)if(r.test(t))return n;return STI[k]
 const SIMG={career:'stage-career',money:'stage-finance',family:'stage-family',home:'stage-housing',habit:'stage-leisure',retire:'stage-retire-prep',inherit:'stage-inheritance',retage:'stat-time',old:'ending-retired-life',aged:'stage-elder',start:'ui-start',pos:'stat-resilience',vision:'ui-vision'};
 const EIMG={layoff:'ui-reminder',sick:'care-hospital',widow:'event-grief',parent:'care-family',promo:'ui-good-news',poach:'opt-change-job',windfall:'ui-good-news',scam:'event-scam',crash:'care-accident',evict:'stage-housing',explore:'ui-vision',nudge:'ui-compare',reset40:'stage-career'};
 let EVK='';
-/* 新圖預留位：key 是之後要上傳的檔名（img/ 放 256px、img/sm/ 放 112px，都是 .webp），value 是現在暫代的圖（'' 代表先用粉彩圖示）。
-   新圖上傳後，把那一行從 NEWIMG 刪掉就會換上新圖，對應規則（OIMG、EIMG）不用改。 */
-const NEWIMG={
- 'opt-burnout':'ui-reminder',      // 職涯：工作很累，先硬撐下去
- 'opt-recharge':'ui-restart',      // 職涯：休息充電半年，再回職場
- 'opt-balance':'ui-compare',       // 職涯：換到步調比較適合的工作／升遷：也談好工作界線
- 'opt-late-night':'',              // 生活：常熬夜加班，咖啡撐著
- 'opt-dinner':'',                  // 生活：菸酒應酬多
- 'opt-debt-payoff':'stat-finance', // 錢和保障：先還清信貸和卡債
- 'opt-negotiate':'ui-compare',     // 被挖角：拿 offer 跟現在的公司談加薪
- 'event-scam':'ui-reminder',       // 詐騙找上門（情境圖）
- 'event-grief':'stat-eldercare',   // 配偶過世（情境圖）
- 'opt-invest-risky':'ui-reminder', // 錢和保障：重壓高風險投資
- 'opt-invest-leverage':'care-subsidy', // 錢和保障：借錢投資
- 'opt-invest-advisor':'ui-advice', // 錢和保障：交給理專
- 'opt-elder-self':'',              // 高齡生活：撐著自己來
- 'ending-s':'stat-score','ending-a':'stat-score','ending-b':'stat-score','ending-c':'stat-score','ending-d':'stat-score' // 結局等級
-};
+/* 新圖預留位：key 是之後要上傳的檔名（img/ 放 256px、img/sm/ 放 112px，都是 .webp），value 是暫代的圖（'' 代表先用粉彩圖示）。
+   新圖上傳後，把那一行從 NEWIMG 刪掉就會換上新圖，對應規則（OIMG、EIMG）不用改。v0.89 起 18 張都已換上，目前沒有預留。 */
+const NEWIMG={};
 const IMG=n=>n&&n in NEWIMG?NEWIMG[n]:n||'';
 /* 選項配圖：由上往下比對，先對到的算數；同一個畫面不重複用圖，也不和上方情境圖重複。對到 '' 就用粉彩圖示 */
 const OIMG=[[/通報/,'ui-reminder'],[/月光/,'opt-small-joys'],[/住家裡|搬回家裡/,'stage-family'],[/外派/,'opt-travel'],
