@@ -154,9 +154,7 @@ details summary{cursor:pointer;padding:10px 0}
 .scene .art .ic{width:50px;height:50px}
 .scene .art.pic{width:136px;height:136px;margin:34px auto 6px;background:#fff8ec;padding:8px}
 .scene .art.pic img{width:120px;height:120px;object-fit:contain;display:block}
-.opt .oi.pic,.ph .oi.pic{width:56px;height:56px;border-radius:16px;background:var(--md-sc-low);padding:3px}
 .oi.pic img{width:50px;height:50px;object-fit:contain;display:block}
-.og .opt .oi{width:56px;height:56px;border-radius:16px}.og .opt .oi .ic{width:26px;height:26px}
 .gimg{width:84px;height:84px;margin-left:auto;flex:none;border-radius:20px;background:var(--md-sc-low);padding:4px}
 @media (max-width:360px){.gimg{display:none}}
 @media (max-width:440px){.scene.q{display:grid;grid-template-columns:96px 1fr;column-gap:12px;align-items:center;text-align:left;padding-top:56px;min-height:0}.scene.q .art,.scene.q .art.pic{grid-row:span 2;margin:0;width:96px;height:96px;padding:6px}.scene.q .art.pic img{width:84px;height:84px}.scene.q h2{margin:0}.scene.q .bubble{margin:6px 0 0;max-width:100%}.scene.q .bubble:before{display:none}.scene.q .d2{display:none}}
@@ -183,8 +181,9 @@ details summary{cursor:pointer;padding:10px 0}
 .og .opt{margin:0;padding:12px;border-radius:16px;background:var(--sf);border:1px solid var(--md-outline-variant);box-shadow:none;display:flex;flex-direction:column}
 @media (hover:hover) and (pointer:fine){.og .opt:hover{box-shadow:var(--md-elev1)}}.og .opt:focus-visible{border-color:var(--ac)}
 .opt .oh{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:16px}
-.opt .oi,.ph .oi{flex:none;width:36px;height:36px;border-radius:12px;background:var(--md-primary-container);color:var(--md-on-primary-container);display:grid;place-items:center}
-.oi .ic{width:20px;height:20px}
+/* 選項卡只有一種圖框：奶油底圓角方塊。有插圖放插圖，沒插圖放粉彩圖示，線色固定深棕，深色模式也一樣清楚 */
+.opt .oi,.ph .oi{flex:none;width:56px;height:56px;border-radius:16px;background:var(--md-sc-low);padding:3px;display:grid;place-items:center;--icl:#773300;--icfo:1}
+.oi .ic{width:32px;height:32px}
 .og .opt b{font-size:16px;line-height:1.35}
 .og .opt .od{margin-top:6px;font-size:13.5px;line-height:1.55}
 .og .opt .xs{font-size:13px;line-height:1.5}
@@ -250,7 +249,7 @@ details summary{border-radius:8px}
 /* 起點表單：主要按鈕固定在畫面下方，填到一半也按得到 */
 #go{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;box-shadow:var(--md-elev3)}
 html[data-theme=dark] .scene .pill{background:#ffffffe6}
-html[data-theme=dark] .opt .oi.pic,html[data-theme=dark] .ph .oi.pic,html[data-theme=dark] .gimg{background:#fff3ea}
+html[data-theme=dark] .opt .oi,html[data-theme=dark] .ph .oi,html[data-theme=dark] .gimg{background:#fff3ea}
 @media (prefers-reduced-motion:reduce){#app>*,.rpl{animation:none!important}.rpl{display:none}}
 .story p{line-height:1.9;margin:0 0 14px}.story .epi{margin:22px 0 4px;padding:18px 8px 4px;border-top:1px solid var(--ln);text-align:center;font-size:20px;font-weight:700;line-height:1.6;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -262,7 +261,7 @@ html[data-theme=dark] .opt .oi.pic,html[data-theme=dark] .ph .oi.pic,html[data-t
 <main id="app"><p class="mut">載入中…</p></main>
 <p id="live" class="sr" role="status" aria-live="polite"></p>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.87 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.88 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -415,18 +414,46 @@ const ic=(n,c='')=>PIC[n]?`<svg class="ic pc${c?' '+c:''}" viewBox="1 1 22 22" f
 const STI={career:'briefcase',money:'piggy-bank',family:'heart-handshake',home:'house',habit:'heart-pulse',event:'zap',retire:'hourglass',inherit:'scroll-text',retage:'calendar-clock',old:'tree-palm',aged:'armchair'};
 const SC={career:['#d7efff','#a9dcff','#1d7fc4'],money:['#dcf7e6','#a9e8c3','#1f9d55'],family:['#ffe1ec','#ffbfd5','#e0457b'],home:['#ffe9d2','#ffcf9f','#d9670a'],habit:['#eaf8d6','#cbeda0','#4f8f12'],event:['#ece6ff','#d2c6ff','#6b4fd8'],retire:['#fff2c9','#ffe08a','#b07800'],inherit:['#f6ecdb','#ead3ad','#8a5a1c'],retage:['#ffe6cf','#ffc38f','#d9670a'],old:['#fff6c7','#ffe27a','#b07800'],aged:['#efe6ff','#dccbff','#7a4fc4'],start:['#ffe9b8','#ffc46b','#e06a00'],pos:['#d7efff','#ffe1ec','#1d7fc4'],vision:['#fff6c7','#d7efff','#d9670a']};
 const OIC=[[/詐騙/,'phone-off'],[/跌倒|通報/,'siren'],[/拋棄/,'ban'],[/繼承|財產|共同持有/,'scroll-text'],[/出租/,'key'],[/照顧|看護|照服員|長照|陪/,'hand-heart'],[/安養|機構|老人住宅/,'building-2'],[/住院|醫|休養|偏方|保健|生病/,'stethoscope'],[/菸酒/,'wine'],[/熬夜|咖啡/,'coffee'],[/運動|健檢/,'dumbbell'],[/追劇|電動|在家/,'tv'],[/社團|球隊|讀書會|志工|社區|朋友|手足|互助|搭伴/,'users'],[/興趣|嗜好/,'palette'],[/旅|出國/,'plane'],[/換車/,'car'],[/生小孩|孩子/,'baby'],[/結婚|同居|伴侶|配偶/,'heart'],[/單身|獨居|自己/,'user'],[/買房|小坪數|自住/,'house'],[/租|社會住宅/,'key-round'],[/搬|老家/,'truck'],[/創業|副業|接案|顧問/,'rocket'],[/借/,'hand-coins'],[/還清/,'receipt'],[/月光|一次享受/,'wallet'],[/重壓|理專|基金|ETF|配息|投資/,'trending-up'],[/保險|保障|預備金/,'shield-check'],[/儲蓄險|定存|存|勞退|勞保|退休金/,'piggy-bank'],[/退休/,'tree-palm'],[/進修|轉職|公職|跑道|教育/,'graduation-cap'],[/跳槽|高薪/,'flame'],[/外派/,'globe'],[/正職|工作|兼職|短期/,'briefcase'],[/先顧眼前|還沒想/,'eye']];
-/* 沒有插圖的選項：圖示底色和線條色跟路口情境區塊同色系 */
-const oiS=k=>SC[k]?` style="background:${SC[k][0]};color:${SC[k][2]}"`:'';
 const optIcon=(t,k)=>{for(const [r,n] of OIC)if(r.test(t))return n;return STI[k]||'signpost'};
 /* 插圖（img/，小圖在 img/sm/）：情境區和選項卡片用插圖，小的介面圖示用自繪粉彩 SVG（PIC） */
 const SIMG={career:'stage-career',money:'stage-finance',family:'stage-family',home:'stage-housing',habit:'stage-leisure',retire:'stage-retire-prep',inherit:'stage-inheritance',retage:'stat-time',old:'ending-retired-life',aged:'stage-elder',start:'ui-start',pos:'stat-resilience',vision:'ui-vision'};
-const EIMG={layoff:'ui-reminder',sick:'care-hospital',parent:'care-family',promo:'ui-good-news',poach:'opt-change-job',windfall:'ui-good-news',scam:'ui-reminder',crash:'care-accident',evict:'opt-rent',explore:'opt-hobby',nudge:'opt-friends',reset40:'opt-study'};
+const EIMG={layoff:'ui-reminder',sick:'care-hospital',widow:'event-grief',parent:'care-family',promo:'ui-good-news',poach:'opt-change-job',windfall:'ui-good-news',scam:'event-scam',crash:'care-accident',evict:'stage-housing',explore:'ui-vision',nudge:'ui-compare',reset40:'stage-career'};
 let EVK='';
-const OIMG=[[/詐騙|跌倒/,'care-accident'],[/通報/,'ui-reminder'],[/月光/,'opt-small-joys'],[/住家裡/,'stage-family'],[/外派/,'opt-change-job'],[/兼職|短期工作/,'opt-stable-job'],[/運動/,'opt-exercise'],[/興趣|嗜好/,'opt-hobby'],[/看護/,'care-hired-helper'],[/全部交給家人/,'stat-eldercare'],[/安養|機構|老人住宅/,'care-facility'],[/長照|照服員/,'care-subsidy'],[/照顧|陪伴/,'care-family'],[/住院|醫|休養|偏方|保健/,'care-hospital'],[/健檢/,'care-checkup'],[/運動|健身/,'opt-exercise'],[/社團|球隊|讀書會|志工|社區|朋友|互助|搭伴/,'opt-friends'],[/旅遊基金|旅遊專款|旅遊先存專款/,'opt-travel-fund'],[/旅|出國/,'opt-travel'],[/追劇|電動|在家|小確幸/,'opt-small-joys'],[/不生/,'opt-married'],[/生小孩|孩子/,'opt-child'],[/同居/,'stage-family'],[/結婚|伴侶/,'opt-married'],[/提早規劃老後/,'stat-eldercare'],[/單身|獨居|撐著自己/,'opt-single'],[/租|社會住宅/,'opt-rent'],[/買房|小坪數|自住/,'opt-own-home'],[/老家|搬回|搬到/,'opt-hometown'],[/創業|副業|接案|顧問/,'opt-startup'],[/進修|轉職|公職|跑道/,'opt-study'],[/跳槽|高薪|外派|換工作/,'opt-change-job'],[/正職|穩定|待在|留在/,'opt-stable-job'],[/重壓|理專|基金|ETF|配息|投資/,'opt-invest'],[/保險|保障|預備金/,'stat-resilience'],[/儲蓄險|定存|存|勞退|勞保|退休金/,'opt-save'],[/退休/,'ending-retired-life']];
-const optImg=t=>{for(const [r,n] of OIMG)if(r.test(t))return n;return ''};
+/* 新圖預留位：key 是之後要上傳的檔名（img/ 放 256px、img/sm/ 放 112px，都是 .webp），value 是現在暫代的圖（'' 代表先用粉彩圖示）。
+   新圖上傳後，把那一行從 NEWIMG 刪掉就會換上新圖，對應規則（OIMG、EIMG）不用改。 */
+const NEWIMG={
+ 'opt-burnout':'ui-reminder',      // 職涯：工作很累，先硬撐下去
+ 'opt-recharge':'ui-restart',      // 職涯：休息充電半年，再回職場
+ 'opt-balance':'ui-compare',       // 職涯：換到步調比較適合的工作／升遷：也談好工作界線
+ 'opt-late-night':'',              // 生活：常熬夜加班，咖啡撐著
+ 'opt-dinner':'',                  // 生活：菸酒應酬多
+ 'opt-debt-payoff':'stat-finance', // 錢和保障：先還清信貸和卡債
+ 'opt-negotiate':'ui-compare',     // 被挖角：拿 offer 跟現在的公司談加薪
+ 'event-scam':'ui-reminder',       // 詐騙找上門（情境圖）
+ 'event-grief':'stat-eldercare',   // 配偶過世（情境圖）
+ 'opt-invest-risky':'ui-reminder', // 錢和保障：重壓高風險投資
+ 'opt-invest-leverage':'care-subsidy', // 錢和保障：借錢投資
+ 'opt-invest-advisor':'ui-advice', // 錢和保障：交給理專
+ 'opt-elder-self':'',              // 高齡生活：撐著自己來
+ 'ending-s':'stat-score','ending-a':'stat-score','ending-b':'stat-score','ending-c':'stat-score','ending-d':'stat-score' // 結局等級
+};
+const IMG=n=>n&&n in NEWIMG?NEWIMG[n]:n||'';
+/* 選項配圖：由上往下比對，先對到的算數；同一個畫面不重複用圖，也不和上方情境圖重複。對到 '' 就用粉彩圖示 */
+const OIMG=[[/通報/,'ui-reminder'],[/月光/,'opt-small-joys'],[/住家裡|搬回家裡/,'stage-family'],[/外派/,'opt-travel'],
+[/硬撐/,'opt-burnout'],[/休息充電/,'opt-recharge'],[/步調比較適合|工作界線/,'opt-balance'],[/熬夜/,'opt-late-night'],[/菸酒|應酬/,'opt-dinner'],[/還清/,'opt-debt-payoff'],[/談加薪/,'opt-negotiate'],[/重壓/,'opt-invest-risky'],[/借錢投資/,'opt-invest-leverage'],[/理專/,'opt-invest-advisor'],[/撐著自己/,'opt-elder-self'],
+[/現在就退休/,'ui-start'],[/提早退休/,'ending-retired-life'],[/^60 歲退休/,'stage-leisure'],[/^65 歲退休/,'stage-elder'],[/延後到|再做兩年/,'opt-stable-job'],[/原地退休/,'stage-housing'],
+[/照醫囑/,'care-doctor'],[/偏方|保健品/,'care-medicine'],[/休養|復健/,'stage-health'],[/回到原本工作|還沒好就回去上班|用工作把自己填滿/,'opt-stable-job'],[/補齊保險|和解|掛掉電話/,'stat-resilience'],
+[/諮商/,'ui-help'],[/親友和社群|社交圈/,'opt-friends'],[/自己辭職/,'stat-eldercare'],[/照顧年邁父母|看護|照服員/,'care-hired-helper'],[/全部交給家人|提早規劃老後/,'stat-eldercare'],[/安養|機構|老人住宅/,'care-facility'],[/長照|社會住宅|只靠勞保/,'care-subsidy'],
+[/^我全職在家/,'stat-family'],[/^另一半全職在家|借給/,'care-family'],[/兩個人一起賺|家庭財務計畫|跟家人商量|共同持有/,'stat-family'],[/婚前財產/,'ui-compare'],[/教育全力/,'opt-study'],[/教孩子理財|專心工作存錢/,'opt-save'],
+[/查清楚|問清楚/,'ui-sources'],[/賣掉/,'stat-finance'],[/出租/,'opt-rent'],[/自有資金創業|長住海外|旅居/,'ui-vision'],[/副業|馬上答應|高配息/,'stat-finance'],[/接案或顧問/,'ui-advice'],[/全力衝刺/,'ui-start'],[/全部拿去享受/,'stat-happiness'],[/什麼都想試|看起來跟得上/,'ui-good-news'],[/照自己的步調/,'stat-time'],[/急著接第一份/,'opt-change-job'],[/專業和人脈/,'ui-restart'],
+[/還沒想/,'opt-small-joys'],[/在家休息/,'stage-elder'],[/勞退自提.*保障/,'stage-retire-prep'],[/繼續住現在/,'opt-own-home'],[/趁機買/,'opt-own-home'],[/小坪數|中古屋/,'stat-resilience'],[/就近再找/,'opt-rent'],[/固定健檢/,'stat-health'],[/同居/,''],
+[/兼職|短期工作/,'opt-stable-job'],[/運動|健身/,'opt-exercise'],[/興趣|嗜好/,'opt-hobby'],[/照顧|陪伴/,'care-family'],[/健檢/,'care-checkup'],[/社團|球隊|讀書會|志工|社區|朋友|互助|搭伴/,'opt-friends'],[/旅遊基金|旅遊專款|旅遊先存專款/,'opt-travel-fund'],[/旅|出國|遊學/,'opt-travel'],[/追劇|電動|在家|小確幸/,'opt-small-joys'],[/不生/,'opt-married'],[/生小孩|孩子/,'opt-child'],[/結婚|伴侶/,'opt-married'],[/單身|獨居/,'opt-single'],[/老家|搬回去|搬到/,'opt-hometown'],[/租|社會住宅/,'opt-rent'],[/買房|小坪數|自住/,'opt-own-home'],[/創業|副業|接案|顧問/,'opt-startup'],[/進修|轉職|公職|跑道|職訓/,'opt-study'],[/跳槽|高薪|換工作/,'opt-change-job'],[/正職|穩定|待在|留在/,'opt-stable-job'],[/重壓|理專|基金|ETF|配息|投資/,'opt-invest'],[/保險|保障|預備金/,'stat-resilience'],[/儲蓄險|定存|存|勞退|勞保|退休金/,'opt-save'],[/退休/,'ending-retired-life']];
+const optImg=t=>{for(const [r,n] of OIMG)if(r.test(t))return IMG(n);return ''};
+/* 結果卡：選了結婚或生小孩但沒成，就照實際結果換圖 */
+const resImg=o=>o.miss=='single'?'opt-single':o.miss=='kid'?'opt-married':optImg(o.t);
 /* 預載：進入這個路口時，先把下一站的情境圖和本站選項的小圖載好，切換時不會閃空白 */
 const preload=u=>{if(u)new Image().src=u};
-const preloadNext=()=>{const n=list[idx+1];if(n)(/^event/.test(n.k)?Object.values(EIMG):[SIMG[n.k]]).forEach(x=>preload(x&&`img/${x}.webp`));cur.o.forEach(o=>{const m=optImg(o.t);preload(m&&`img/sm/${m}.webp`)})};
+const preloadNext=()=>{const n=list[idx+1];if(n)(/^event/.test(n.k)?Object.values(EIMG).map(IMG):[SIMG[n.k]]).forEach(x=>preload(x&&`img/${x}.webp`));cur.o.forEach(o=>{const m=optImg(o.t);preload(m&&`img/sm/${m}.webp`)})};
 const pic=(n,c,lazy)=>`<img src="img/${c=='oi'?'sm/':''}${n}.webp" alt="" width="${c=='oi'?50:120}" height="${c=='oi'?50:120}" decoding="async"${lazy?' loading="lazy"':''}>`;
 function scene(k,icon,pill,bub,h2,right,im){const t=SC[k]||SC.start;im=im===undefined?SIMG[k]:im;
  return `<div class="scene" style="--s1:${t[0]};--s2:${t[1]};--sc:${t[2]}"><span class="deco d1">${ic('sparkles')}</span><span class="deco d2">${ic('star')}</span><span class="pill">${ic(pill[0])}${pill[1]}</span>${right?`<span class="pill pr">${right}</span>`:''}${im?`<div class="art pic">${pic(im)}</div>`:`<div class="art">${ic(icon)}</div>`}${h2?`<h2>${h2}</h2>`:''}${bub?`<div class="bubble">${bub}</div>`:''}</div>`}
@@ -1202,7 +1229,7 @@ function stage(){
  if(SIL){const q=SILQ.find(x=>x.k==st.k)||(SILQ[idx]&&SILQ[idx].k==null?SILQ[idx]:null),k=q?cur.o.findIndex(o=>o.t==q.t):-1;return pick(k>=0?k:q?Math.min(q.i||0,cur.o.length-1):Math.max(0,cur.o.findIndex(o=>o.lv==0)))}
  let bub='',rest=intro;{const m1=rest.match(/^<p>([\s\S]*?)<\/p>/);if(m1){bub=m1[1];rest=rest.slice(m1[0].length)}else{const m2=rest.match(/<p>([^<]*)<\/p>$/);if(m2){bub=m2[1];rest=rest.slice(0,-m2[0].length)}}}
  if(bub&&one(bub)!==bub)bub=`<span class="dt">${bub}</span><span class="sm">${one(bub)}</span>`;
- app.innerHTML=scene(st.k=='event2'?'event':st.k,/^event/.test(st.k)?'zap':STI[st.k]||'signpost',phase(S.age),bub,cur.t,'',/^event/.test(st.k)?(EIMG[EVK]||''):undefined).replace('class="scene"','class="scene q"')+hud()+(rest.trim()?`<div class="card${/^event/.test(st.k)||st.k=='aged'?'':' dt'}">${rest}</div>`:'')+`<p class="sec">${ic('signpost')}你會怎麼選？</p><div class="og">${cur.o.map((o,i)=>{const x=o.x&&o.x(S);return `<button class="opt" data-i="${i}"><span class="oh">${(m=>m?`<span class="oi pic">${pic(m,'oi',1)}</span>`:`<span class="oi"${oiS(st.k)}>${ic(optIcon(o.t,st.k))}</span>`)(optImg(o.t))}<b>${o.t}</b></span><span class="od dt">${o.d}</span>${x?`<span class="xs dt">・${x}</span>`:''}${(q=>q?`<span class="xs">・${q}</span>`:'')(st.k=='family'?oddsTxt(S,o.t):'')}${o.p?`<span class="od sm">好處：${short(o.p)}<br>代價：${short(o.r)}</span>`:''}</button>`}).join('')}</div>${diary()}`;
+ app.innerHTML=scene(st.k=='event2'?'event':st.k,/^event/.test(st.k)?'zap':STI[st.k]||'signpost',phase(S.age),bub,cur.t,'',/^event/.test(st.k)?IMG(EIMG[EVK]):undefined).replace('class="scene"','class="scene q"')+hud()+(rest.trim()?`<div class="card${/^event/.test(st.k)||st.k=='aged'?'':' dt'}">${rest}</div>`:'')+`<p class="sec">${ic('signpost')}你會怎麼選？</p><div class="og">${cur.o.map((o,i)=>{const x=o.x&&o.x(S);return `<button class="opt" data-i="${i}"><span class="oh">${(m=>m?`<span class="oi pic">${pic(m,'oi',1)}</span>`:`<span class="oi">${ic(optIcon(o.t,st.k))}</span>`)(optImg(o.t))}<b>${o.t}</b></span><span class="od dt">${o.d}</span>${x?`<span class="xs dt">・${x}</span>`:''}${(q=>q?`<span class="xs">・${q}</span>`:'')(st.k=='family'?oddsTxt(S,o.t):'')}${o.p?`<span class="od sm">好處：${short(o.p)}<br>代價：${short(o.r)}</span>`:''}</button>`}).join('')}</div>${diary()}`;
  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
  window.scrollTo(0,0);
  preloadNext();
@@ -1267,7 +1294,7 @@ function pick(i){
  S.hist.push({stage:cur.t,t:o.t,miss:o.miss,lv:o.lv,p:o.p,r:o.r,tip:o.tip,age:Math.round(S.age-Y),opts:cur.o.map(x=>x.t),olv:cur.o.map(x=>x.lv)});S.picks.push({t:o.t,i,k:list[idx].k});
  if(SIL){idx++;return stage()}
  const d=(v,n,u='')=>{const x=Math.round(v);return x?`<span class="${x>0?'up':'dn'}">${n} ${x>0?'+':''}${u?fmt(v):x}</span>`:''};
- app.innerHTML=hud(1)+`<div class="card"><div class="ph">${(m=>m?`<span class="oi pic">${pic(m,'oi')}</span>`:`<span class="oi"${oiS(list[idx].k)}>${ic(optIcon(o.t,list[idx].k))}</span>`)(optImg(o.t))}<div><p class="mut" style="margin:0">${cur.t}・你選了</p><h2 style="margin:0">${o.t}</h2></div></div>
+ app.innerHTML=hud(1)+`<div class="card"><div class="ph">${(m=>m?`<span class="oi pic">${pic(m,'oi')}</span>`:`<span class="oi">${ic(optIcon(o.t,list[idx].k))}</span>`)(resImg(o))}<div><p class="mut" style="margin:0">${cur.t}・你選了</p><h2 style="margin:0">${o.t}</h2></div></div>
  <span class="tag lv${o.lv}">${LV[o.lv]}</span>
  ${S.note?`<p><b>${S.note}</b></p>`:''}
  ${xc?`<div class="ctx dt"><b>你的情況</b>　${xc}</div>`:''}
@@ -1546,7 +1573,7 @@ function result(){
  const ST=ES.tell(S,{score,fin,care});
  app.innerHTML=`<div id="endw"><div class="card story"><h2>你的一生</h2>${ST.ps.map(p=>`<p>${p}</p>`).join('')}<p class="epi">${ST.epi}</p></div>
  <div class="card"><p class="mut">${Math.round(S.age)} 歲回顧・從 ${S.age0} 歲出發・${S.ret} 歲退休</p>
- <div class="grade"><div class="g">${G[0]}</div><div><p class="mut dt" style="margin:0">人生規劃分數</p><div class="big dt">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2><p class="sm" style="margin:6px 0 0">${G[2]}</p>${priH}${rec}</div>${pic('stat-score').replace('<img ','<img class="gimg" ').replace(/width="120" height="120"/,'width="84" height="84"')}</div>${scoreNote?`<details class="mut dt" style="margin:8px 2px 0"><summary>總分和等級怎麼算</summary>${scoreNote}</details>`:''}
+ <div class="grade"><div class="g">${G[0]}</div><div><p class="mut dt" style="margin:0">人生規劃分數</p><div class="big dt">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2><p class="sm" style="margin:6px 0 0">${G[2]}</p>${priH}${rec}</div>${pic(IMG('ending-'+G[0].toLowerCase())||'stat-score').replace('<img ','<img class="gimg" ').replace(/width="120" height="120"/,'width="84" height="84"')}</div>${scoreNote?`<details class="mut dt" style="margin:8px 2px 0"><summary>總分和等級怎麼算</summary>${scoreNote}</details>`:''}
  <p class="mut dt" style="margin:10px 0 0">最後資產 ${fmt(S.cash)}${S._hv?`（含房屋淨值約 ${fmt(S._hv)}，房價扣掉剩餘房貸）`:''}，財務等級「${finTier(S.cash,need)}」。退休後每月生活費照「${LIVN[livLv(S)]}」的水準抓約 ${livMo(S).toFixed(1)} 萬（起薪和最高月薪平均的 ${Math.round(LIVR[livLv(S)][0]*100)}%，上限是國人平均每人消費約 ${LIVP} 萬的 ${LIVR[livLv(S)][2]} 倍${rentAll?'，租屋多 3 成':''}${S.vis&&S.vis.life!=null&&S.vis.life!==''?'':'；沒填願景就看你的休閒選擇：花費少的宅在家算簡單過日子，每年出國算常出國，其他算和現在差不多'}），勞退 60 歲、勞保年金 65 歲起補上（合計約 ${penMo.toFixed(2)} 萬／月）${S.penK<1?`，你在家顧家的那幾年勞保勞退中斷，這裡只算 ${Math.round(S.penK*100)}%`:''}，不夠的部分已經逐年從存款扣掉；退休後的錢改成保守配置，報酬每年最多 4%。80 歲時要留的錢約 ${fmt(need)}：${HZ(S)>END?`到 ${HZ(S)} 歲的生活缺口，`:''}加上 300 萬醫療和長照準備。財務分依最後資產是這個目標的幾倍分級：不到一半是不足、一半到 1 倍勉強、1 到 2 倍夠用、2 到 4 倍寬裕、4 到 10 倍富裕，10 倍以上才是富足（滿分）。${S.hl&&S.hl.length?`<br><b>房屋帳目</b>：${S.hl.join('；')}。`:rentAll?'<br><b>房屋帳目</b>：全程租屋，沒有買房，所以沒有房屋淨值。':''}${S.visNeed?`你在願景定的目標約 ${fmt(S.visNeed)}，只用來對照，不影響分數，也不影響「只改一個路口」的結果。`:''}</p>
  <div class="dt">${rrEnd}</div>${chH}
  </div>

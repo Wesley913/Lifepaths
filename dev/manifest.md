@@ -74,3 +74,24 @@
 | `img-src/sheet6-ui.png` | 第 6 張：介面與提醒 |
 
 `preview.webp`：全部 54 張的預覽，每格左邊是淺色底、右邊是深色底。
+
+## v0.88 預留的 18 張新圖
+
+提示詞在「人生路口 美術風格審核（v0.87）」Doc 的第 7、8 張九宮格。切好後各放一張到 `img/`（256px）和 `img/sm/`（112px），再把 `index.html` 裡 `NEWIMG` 對應的那一行刪掉，就會換上新圖；選項對應（`OIMG`、`EIMG`）已經寫好，不用改。
+
+| 檔名 | 九宮格 | 用在 | 現在暫代 |
+|---|---|---|---|
+| `opt-burnout` | 第 7 張 第 1 格 | 職涯：工作很累，先硬撐下去 | ui-reminder |
+| `opt-recharge` | 第 7 張 第 2 格 | 職涯：休息充電半年，再回職場 | ui-restart |
+| `opt-balance` | 第 7 張 第 3 格 | 職涯：換到步調比較適合的工作；升遷：也談好工作界線 | ui-compare |
+| `opt-late-night` | 第 7 張 第 4 格 | 生活：常熬夜加班，咖啡撐著 | 圖示 |
+| `opt-dinner` | 第 7 張 第 5 格 | 生活：菸酒應酬多 | 圖示 |
+| `opt-debt-payoff` | 第 7 張 第 6 格 | 錢和保障：先還清信貸和卡債 | stat-finance |
+| `opt-negotiate` | 第 7 張 第 7 格 | 被挖角：拿 offer 跟現在的公司談加薪 | ui-compare |
+| `event-scam` | 第 7 張 第 8 格 | 詐騙找上門（情境圖） | ui-reminder |
+| `event-grief` | 第 7 張 第 9 格 | 配偶過世（情境圖） | stat-eldercare |
+| `opt-invest-risky` | 第 8 張 第 1 格 | 錢和保障：重壓高風險投資 | ui-reminder |
+| `opt-invest-leverage` | 第 8 張 第 2 格 | 錢和保障：借錢投資 | care-subsidy |
+| `opt-invest-advisor` | 第 8 張 第 3 格 | 錢和保障：交給理專 | ui-advice |
+| `opt-elder-self` | 第 8 張 第 4 格 | 高齡生活：撐著自己來 | 圖示 |
+| `ending-s` ～ `ending-d` | 第 8 張 第 5～9 格 | 結局等級 S、A、B、C、D | stat-score（獎盃） |
