@@ -22,10 +22,30 @@
 | **頁尾聲明** | 頁尾的版權、僅供娛樂、不收集個人資料、數據來自政府網站這幾行**一字不能動** |
 | **原始九宮格** | Gemini 產出的原始九宮格大圖**不進 repo**，只放切好的 webp |
 
-圖示和插圖對應為什麼放在 `index.html`、數值修改為什麼要交給 Claude 這邊，見 [DESIGN_GUIDE.md 第 4 節「協作注意事項」](DESIGN_GUIDE.md#4-協作注意事項claude-和-antigravity-等工具共用)。
+### 1.1 協作注意事項（開工前一定要知道）
 
-只換掉現有檔名的圖（同檔名覆蓋）不用改程式，遊戲會直接用新圖。
-新增檔名的圖要等 Claude 那邊在 `index.html` 加上對應才會出現，請在 PR 或訊息裡寫清楚「這張要用在哪個選項或畫面」。
+**圖示和插圖對應都寫在 `index.html` 裡**
+
+- 67 個自繪粉彩圖示寫在 `index.html` 的 `PIC` 物件裡，**不是獨立的 SVG 檔**
+- 「哪張插圖用在哪個選項或畫面」也寫在 `index.html`：`SIMG`（路口情境大圖）、`EIMG`（隨機事件）、`OIMG`（選項，由上往下比對文字）、`NEWIMG`（新圖預留位）
+- 所以美術這邊**不改 `index.html`**：
+  - 新圖示或改圖示：存成 `dev/icons/名稱.svg`（格式見第 4 節），由 Claude 這邊搬進 `PIC`
+  - 新插圖：放進 `img/` 和 `img/sm/`、登記 `dev/manifest.md`，並寫清楚要用在哪個選項；對應由 Claude 這邊加進 `index.html`
+  - 同檔名覆蓋現有插圖：不用改程式，遊戲直接換上新圖
+
+**平衡模擬腳本不在 repo**
+
+- 腳本放在 Claude 專案的共享資料夾 `lifepaths-balance/`，**Antigravity 和其他工具讀不到**
+- 任何改到分數、扣分、機率、金額的修改，**交給 Claude 這邊做**，改前改後各跑一次模擬
+- 若不得已在其他工具改了數值，分支說明裡要寫明「**尚未跑平衡模擬**」，合併前由 Claude 這邊補跑
+
+**其他**
+
+- `index.html` 約 1,700 行、單一檔案，兩邊同時改一定衝突；同一時間只讓一個分支動它
+- 圖片清單在 `dev/manifest.md`，不在 `img/` 底下
+- Gemini 原始九宮格不進 repo；Claude 這邊的共享資料夾 `img-src/` 有第 1 到 8 張原圖，需要參考圖時跟 Wesley 或 Claude 這邊拿
+
+這一節和 [DESIGN_GUIDE.md 第 4 節](DESIGN_GUIDE.md#4-協作注意事項claude-和-antigravity-等工具共用)內容相同，之後遇到新的注意事項兩份一起補。
 
 ---
 
