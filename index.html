@@ -267,7 +267,7 @@ html[data-theme=dark] .opt .oi,html[data-theme=dark] .ph .oi,html[data-theme=dar
 <main id="app"><p class="mut">載入中…</p></main>
 <p id="live" class="sr" role="status" aria-live="polite"></p>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.90 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.91 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -324,8 +324,8 @@ const PAY=[[25,'未滿 25 歲',45.8],[30,'25 到 29 歲',55.3],[40,'30 到 39 �
 const KIDC=500,KID_CARE=150,kidCost=s=>s.hm?KIDC-KID_CARE:Math.round(KIDC*(s.sex?55.3:65.6)/(65.6+55.3));
 /* 一方全職在家（hm=1 玩家在家、hm=2 配偶在家）：只有一份薪水，養育費由這份薪水全付，但托育、課後照顧和外食家務可以省下約 150 萬（作者估計：托嬰每月約 1.5 到 2 萬約 3 年，加上課後照顧和家務外包） */
 const spInc=s=>Math.round(s.inc*(s.sex?65.6/55.3:55.3/65.6)*10)/10;
-/* 房產粗算：總價 HP（買房 1000 萬、小坪數或中古屋 600 萬），頭期 2 成，其餘房貸 30 年平均還本；不計利息和房價漲跌。結局資產加回「房價 − 剩餘房貸」；存款低於 DEBT_FLOOR 就賣房或債務協商，不再往下滾 */
-const HP={big:1000,small:600},DEBT_FLOOR=-200,HFLOOR=10,homeNet=s=>s.hp?Math.round(s.hp-s.hp*.8*(s.mY||0)/30):0,
+/* 房產粗算：總價 HP（買房 1000 萬、小坪數或中古屋 600 萬），頭期 2 成，其餘房貸 30 年平均還本；不計利息和房價漲跌。結局資產加回「房價 − 剩餘房貸」；存款低於 DEBT_FLOOR 時先賣房：賣掉的錢夠買一間小坪數就換小繼續住，不夠才改租屋；還是低於下限就債務協商，不再往下滾 */
+const HP={big:1000,small:600},RENT_SH=.3/1.3,DEBT_FLOOR=-200,HFLOOR=10,homeNet=s=>s.hp?Math.round(s.hp-s.hp*.8*(s.mY||0)/30):0,
  careCap=s=>s.mar?100:s.kid?92:s.sib?88:(s.fr||s.cb||s.inst||s.ptn)?85:65,
  jAdd=(s,k,d)=>{const b=s.j;s.j=Math.max(0,Math.min(100,s.j+d));(s.jl=s.jl||[]).push([k,Math.round((s.j-b)*10)/10])},
  hLog=(s,t)=>{(s.hl=s.hl||[]).push(`${s.age} 歲${t}`)},hBuy=s=>hLog(s,`買房，總價 ${s.hp} 萬、頭期款 ${s.hp*.2} 萬${s.dpGot?`（父母支援 ${s.dpGot} 萬）`:''}，其餘貸款 30 年攤還`),
@@ -397,9 +397,11 @@ function srcHTML(){return `${scene('start','book-open',['sparkles','資料來源
   <p><b>成家不一定如願：</b>適合的年齡抓女性 ${FAM_BEST({sex:1})} 歲前、男性 ${FAM_BEST({})} 歲前，在這之前是順風，幸福多 2 分，也不用額外花錢；之後是逆風，離得越遠越難。遇到對象：照交往經驗、年齡、體重、收入資產和外貌自評的分數取，條件普通約 ${Math.round(byAge(55,MEET)*100)}%、較好約 ${Math.round(byAge(65,MEET)*100)}%、較差約 ${Math.round(byAge(40,MEET)*100)}%。結婚的人越來越少，所以底抓得比較低；肥胖、經濟吃緊（月收入不到 3 萬或淨資產 0 以下）、外貌自評偏低，同時有兩項再打 7 折、三項打 5 折。過了適合的年齡，每晚一年少約 4.5%（最多打到 3.5 折）。有孩子：女性直接跟年齡掛鉤，${BABY[0].filter(x=>x[0]!=33&&x[0]!=48).map(x=>`${x[0]} 歲 ${Math.round(x[1]*100)}%`).join('、')}；男性看伴侶，${BABY[1].slice(0,4).map(x=>`${x[0]} 歲 ${Math.round(x[1]*100)}%`).join('、')}。檢查和療程的錢也越晚越多：女性 35 歲約 ${famCost({sex:1,age:35})} 萬、42 歲約 ${famCost({sex:1,age:42})} 萬，男性 42 歲約 ${famCost({age:42})} 萬；錢不夠時，有孩子的機會最多再打 6 折。這些是為了遊戲粗估的數字，沒有官方統計可以直接對應，不是醫學或統計預測。</p>
   <p class="mut" style="margin:0">窗口和機會都只是參考，不是保證，也不是判定：每個人的情況差很多，不結婚、不生孩子也是很常見的選擇。</p></div>
  <div class="card"><div class="ph"><span class="oi">${ic('wallet')}</span><div><p class="mut" style="margin:0">遊戲的假設</p><h2 style="margin:0;font-size:19px">儲蓄率和成長率怎麼設定</h2></div></div>
-  <p>2025 年每戶可支配所得平均 121 萬（中位數 101.8 萬），消費 92 萬，儲蓄 29 萬，儲蓄率 23.96%。遊戲的每月存錢比例預設取 ${Math.round(SAVE.base*100)}%，「錢和保障」路口的各個選擇以它為中心上下調整（例如月光族 5%、先存預備金 25%、儲蓄險 28%），多個選擇疊加後最高算 ${Math.round(SAVE.max*100)}%，不讓極端值把結果拉偏。</p>
+  <p>2025 年每戶可支配所得平均 121 萬（中位數 101.8 萬），消費 92 萬，儲蓄 29 萬，儲蓄率 23.96%。遊戲的每月存錢比例預設取 ${Math.round(SAVE.base*100)}%，「錢和保障」路口的各個選擇以它為中心上下調整（例如月光族 15%、先存預備金 25%、儲蓄險 28%），多個選擇疊加後最高算 ${Math.round(SAVE.max*100)}%，不讓極端值把結果拉偏。</p>
   <p><b>成長和報酬也公開在這裡：</b>收入每年成長 1.3 到 2.5%（穩定正職 1.5%、跳槽 2.5%）；存款報酬約 1 到 1.5%、基金和投資型保單約 3%、定期定額 ETF 約 5%、重壓高風險投資平均 3% 但波動很大。這些都當成扣掉物價之後的數字，遊戲不另算一般物價上漲。</p>
   <p><b>固定生活成本：</b>每月約 ${SAVE.fix} 萬的基本開銷不會跟著收入變少，所以存錢比例是以月收入 ${SAVE.ref} 萬為準；收入比這低，實際存下的比例會低一些（月收入 3 萬約存到設定的 ${Math.round((3-SAVE.fix)/3*SAVE.ref/(SAVE.ref-SAVE.fix)*100)}%），收入高則多一些。同樣的選擇，收入少的人存得慢，是因為收入和固定開銷，不是因為性別。</p>
+  <p><b>買房和房貸：</b>買房總價抓 ${HP.big} 萬、小坪數或中古屋 ${HP.small} 萬，頭期 2 成，其餘 30 年平均還本，不另算利息和房價漲跌。住進自己買的房子就不用再付房租：上班期間，房租約占生活開銷的 ${Math.round(RENT_SH*100)}%（和退休後租屋族生活費多 3 成是同一個假設），這部分從房貸裡抵掉。存款跌破 ${fmt(DEBT_FLOOR)} 時先賣房，賣掉的錢夠付清一間小坪數就換小繼續住，不夠才改租屋。存款變成負的就是借錢過日子，一般信貸年息算 5%，有房子可以增貸，算 3%。</p>
+  <p><b>存錢比例的下限是 0%：</b>玩樂的選擇會讓存錢變少，但不會疊到每年都在借錢；真正的借錢來自孩子、房貸、意外這些實際開銷。</p>
   <p class="mut" style="margin:0">家庭儲蓄率是兩人以上家庭的平均，個人的存錢比例差很多，這裡只拿來當預設的中心。</p></div>
  <div class="card"><div class="ph"><span class="oi">${ic('piggy-bank')}</span><div><p class="mut" style="margin:0">遊戲的假設</p><h2 style="margin:0;font-size:19px">退休金地板怎麼設定</h2></div></div>
   <p>勞保老年年金平均月領約 19,312 元（65 歲起全額）、新制勞退平均月領約 6,332 元（60 歲起），合計約 ${penMo.toFixed(2)} 萬。退休後的生活費先用它補，剩下的缺口才由個人資產提領，所以願景的「退休目標」，是扣掉勞保勞退後要自己準備的錢。遊戲裡退休後每年的生活缺口會逐年從存款扣掉，退休後的錢也改成保守配置（報酬每年最多 4%），所以結局看的是 80 歲時還剩多少：至少要留 300 萬醫療和長照準備，再加上之後幾年的生活缺口。</p>
@@ -709,6 +711,9 @@ function retOpts(s){const a=Math.round(s.age);
 /* 頭期款（房價 2 成）不夠時，差額要先借：在選項上標出來，風險升一級；借的錢算在存款的負數裡計息 */
 const dpBorrow=(s,o)=>{const hp=o.t.startsWith('買小')?HP.small:HP.big,gf=dpGift(s,hp),dp=hp*.2-gf,gap=Math.round(dp-Math.max(0,s.cash));
  if(gf){const o0=o;o={...o0,d:o0.d+`，父母支援 ${gf} 萬頭期款`,x:z=>[o0.x?o0.x(z):'',`父母答應出一半頭期款約 ${gf} 萬，你自己付 ${fmt(dp)}。這筆錢只在買房時才有；不買房也不影響你的資產。`].filter(Boolean).join('')}}
+ /* 房貸負擔：每年還的本金超過年收入三分之一，或 30 年房貸會繳到退休以後，標示升一級並寫出原因 */
+ {const o0=o,pay=Math.round(hp*.8/30),inc=s.inc*12,end=Math.round(s.age)+30,heavy=pay>inc/3,late=end>(s.ret||65);
+  if(heavy||late)o={...o0,lv:heavy?Math.min(2,o0.lv+1):o0.lv,x:z=>[o0.x?o0.x(z):'',heavy?`房貸每年要還約 ${fmt(pay)}，超過你年收入（約 ${fmt(Math.round(inc))}）的三分之一，存款很可能撐不住，最後只好賣房。`:'',late?`30 年房貸會繳到 ${end} 歲，比你預計 ${s.ret||65} 歲退休還晚，退休後還要用存款繼續繳。`:''].filter(Boolean).join('')}}
  if(gap<=0)return o;
  return {...o,d:`頭期款不夠，要先借約 ${fmt(gap)}`+(gf?`（父母已出 ${gf} 萬）`:''),lv:Math.min(2,o.lv+1),r:`手上的錢付不出${gf?'自己要付的':''} ${fmt(dp)} 頭期款，差的約 ${fmt(gap)} 要先向家人或銀行借，等於同時背房貸和另一筆借款。`+o.r,f:z=>{o.f(z);z.note=(z.note?z.note+' ':'')+`頭期款不夠，先借了約 ${fmt(gap)}，之後要和房貸一起還。`}}};
 /* 好習慣的潛藏風險：只提醒，不扣分，穩健的路線還是穩健 */
@@ -734,6 +739,7 @@ const MIS={'什麼都想試，課程和裝備買了一堆':{p:.2,t:'買來的課
  '常熬夜加班，咖啡撐著':{p:.18,t:'連續熬夜後開車打瞌睡，擦撞了別人的車，人沒大礙，但要賠修車費，也請了幾天假。',m:-4,h:-3,j:-2},
  '菸酒應酬多':{p:.18,t:'應酬喝多了，回家路上跌倒縫了幾針，休養了一陣子。',m:-2,h:-4,j:-2},
  '還沒想，先顧眼前':{p:.25,t:'牙齒和眼睛都要處理，臨時要花一筆錢，沒有準備，只能從生活費挪。',m:-6,j:-2},
+ '在家追劇、打電動、看書':{p:.2,t:'連續幾個週末追劇打電動，久坐到腰痠背痛，跑了好幾趟復健科。',m:-1,h:-4,j:-1},
  '在家休息，少出門':{p:.35,t:'很少出門，腿力變差，在家滑了一跤，休養好一陣子才恢復。',h:-6,j:-3}};
 const STAGES=[
 {k:'career',at:25,max:50,t:'職涯方向',q:s=>(s.age<30?'職涯剛起步，接下來的工作要往哪裡走？':s.age<45?'工作一段時間了，接下來要往哪裡走？':'中年的職涯路口：留在原地、轉換跑道，還是培養第二專長？')+(s.age>=28?'工作幾年，累的感覺也會累積：硬撐、休息充電、換到步調適合的工作，也都是選項。':''),o:[
@@ -758,14 +764,14 @@ const STAGES=[
  {t:'外派或出國工作',d:'薪水和經歷都加分',p:'薪資和職涯經歷往上跳，視野變廣。',r:'離家人朋友遠，父母有狀況時不在身邊，回國後人脈要重建。',tip:'出發前和家人談好父母照顧的安排，也先了解出國期間勞健保和勞退怎麼處理。',lv:1,fx:{m:10,j:-2},f:s=>{s.inc*=1.25;s.g=.022}}
 ]},
 {k:'money',at:27,max:55,t:'錢和保障',q:'每個月的收入怎麼分配？保險又怎麼安排？',o:[
- {t:'月光族，保險先不買',d:'賺多少花多少',x:s=>s.chr?'你有慢性病，之後想補保險可能被拒保、加費或把這項病列為除外。':'',p:'當下生活品質好，經驗和享受也是一種投資，每月也省下保費。',r:'沒有預備金也沒有保障，一次失業、重病或意外就要借錢，退休準備幾乎是零。',tip:'先從薪水入帳就自動轉 10% 到另一個帳戶，並補上實支實付和意外險，保費通常不高。',lv:2,fx:{j:8,m:6},f:s=>{s.rate=.05;s.r=.01;s.ef=0;s.ins=0}},
+ {t:'月光族，保險先不買',d:'錢大多花掉，只存一點點',x:s=>s.chr?'你有慢性病，之後想補保險可能被拒保、加費或把這項病列為除外。':'',p:'當下生活品質好，經驗和享受也是一種投資，每月也省下保費。',r:'沒有預備金也沒有保障，一次失業、重病或意外就要借錢，退休準備幾乎是零。',tip:'先從薪水入帳就自動轉 10% 到另一個帳戶，並補上實支實付和意外險，保費通常不高。',lv:2,fx:{j:8,m:6},f:s=>{s.rate=.15;s.r=.012;s.ef=0;s.ins=0}},
  {t:'先存預備金，買保障型保險',d:'存款放銀行＋實支實付、意外、定期壽險',x:s=>s.chr?'有慢性病投保時要誠實告知，可能加費或除外，但其他疾病和意外仍有保障。':'',p:'遇到失業或生病不用借錢，大額醫療風險用少少保費轉嫁出去，心理壓力小。',r:'錢放定存，長期追不上通膨；定期險到期沒領回，有人覺得「白繳」。',tip:'預備金存滿 6 個月後，多出來的錢再考慮長期投資。',lv:0,fx:{j:3,m:-3},f:s=>{s.rate=.25;s.r=.012;s.ef=1;s.ins=3}},
  {t:'預備金＋保障型保險＋定期定額 ETF',d:'保障顧好，再長期分散投資',x:s=>s.chr?'有慢性病投保時要誠實告知，可能加費或除外，但其他疾病和意外仍有保障。':'',p:'風險先轉嫁，剩下的錢用低成本 ETF 長期投資，時間夠長通常能贏過通膨。',r:'市場大跌時帳面可能虧 30% 以上，要能撐住不賣；保單條款的除外責任要看清楚。',tip:'選內扣費用低的市值型 ETF，扣款日固定、不看盤，保額每幾年檢視一次。',lv:0,fx:{j:2,m:-3},f:s=>{s.rate=.25;s.r=.05;s.vol=.04;s.ef=1;s.ins=3}},
  {t:'用儲蓄險存錢',d:'又保障又存錢',p:'強迫儲蓄，期滿有錢領回，適合存不住錢的人。',r:'保費高、保障低，資金綁很久，提早解約會虧本，報酬也不高。',tip:'保障和儲蓄最好分開處理，先確認實支實付和意外險的額度夠不夠。',lv:1,fx:{m:-15,j:1},f:s=>{s.rate=.28;s.r=.015;s.ef=0;s.ins=1}},
  {t:'重壓高風險投資，保險只靠公司團保',d:'追求快速翻倍',x:s=>s.chr?'團保通常不必體檢，對有慢性病的人是重要保障，但離職就斷掉。':'',p:'押對時報酬很高，可能提早財務自由；團保不用自己付錢。',r:'個股、加密貨幣或槓桿可能大幅虧損甚至歸零；團保離職就沒了，額度通常也不夠。',tip:'高風險部位控制在總資產 10% 內，絕不借錢投資，自己再補一份基本的實支實付。',lv:2,fx:{j:3,h:-3},f:s=>{s.rate=.2;s.r=.03;s.vol=.25;s.ef=0;s.ins=s.free?0:2}},
  {t:'借錢投資，放大報酬',d:'融資、槓桿 ETF 或信貸買股',p:'行情好時報酬加倍，資產累積很快，看起來比別人早財務自由。',r:'股市大跌時會被追繳保證金，補不出錢就被強制賣在低點（斷頭），本金可能賠光，還倒欠券商或銀行；融資利息也要年年付。',tip:'真的要用槓桿，倍數控制在 1.2 倍內，並留現金應付追繳；不要拿信貸或房貸去投資。',lv:2,fx:{j:4,h:-2},f:s=>{s.rate=.2;s.r=.05;s.vol=.2;s.lev=2;s.ef=0;s.ins=s.free?0:2}},
  {t:'勞退自提 6%＋保障型保險',d:'用制度幫你存退休金',p:'自提的金額可以從當年所得扣除，有節稅效果；保障型保險把大風險轉嫁出去。',r:'自提的錢要到 60 歲才能領，中間急用拿不出來。',tip:'自提之外，仍要留 6 個月預備金。',lv:0,fx:{j:2,m:-3},f:s=>{s.rate=.27;s.r=.035;s.vol=.02;s.ef=1;s.ins=3}},
- {t:'先還清信貸和卡債',d:'把高利率的洞先補起來',x:s=>s.debt==1?'你目前有信貸或卡債，先還清是最划算的一步。':s.dtyp&&s.dRate<.07?'你的負債利率不高，提前還不一定最划算，可以照常繳，先存預備金。':'',p:'卡債和信貸利率常在 10% 以上，先還清等於穩穩賺到這筆利息。',r:'還債期間幾乎存不到錢，也還沒有預備金，遇到意外仍要小心。',tip:'先還利率最高的那筆，還完後把原本的還款金額轉成每月存款。',lv:0,fx:{j:2},f:s=>{s.rate=.2;s.r=.012;s.ef=0;s.debt=0;if(s.dYrs>2&&s.dRate>=.07)s.dYrs=2}},
+ {t:'先還清信貸和卡債',d:'把高利率的洞先補起來',show:s=>s.debt==1||s.dYrs>0&&s.dRate>=.07,x:s=>'你目前有信貸或卡債，先還清是最划算的一步。還完之後，原本的還款金額會改成每月存款和定期定額。',p:'卡債和信貸利率常在 10% 以上，先還清等於穩穩賺到這筆利息。',r:'還債的頭一兩年幾乎存不到錢，也還沒有預備金，遇到意外仍要小心。',tip:'先還利率最高的那筆，還完後把原本的還款金額轉成每月存款。',lv:0,fx:{j:2},f:s=>{s.rate=.2;s.r=.012;s.ef=0;s.debt=0;if(s.dYrs>2&&s.dRate>=.07)s.dYrs=2;s.pof=Math.max(1,Math.min(2,s.dYrs||1))}},
  {t:'交給理專，買基金和投資型保單',d:'省時間，讓專人打理',p:'不用自己研究，有人定期提醒和調整。',r:'手續費和管理費高，推薦的商品不一定最適合你，長期報酬常被費用吃掉。',tip:'買之前問清楚所有費用，並和低成本 ETF 比較。',lv:1,fx:{m:-5},f:s=>{s.rate=.23;s.r=.03;s.vol=.08;s.ef=0;s.ins=1}}
 ]},
 {k:'family',at:30,max:75,need:s=>s.age<=55||!s.mar,t:'家庭安排',q:'家庭這一塊怎麼走？現在不少人覺得結婚生子沒什麼好處，單身也越來越普遍。每條路都有得有失，差別常常到老後才看得出來。',o:[
@@ -792,13 +798,13 @@ const STAGES=[
  {t:'搬回老家附近',d:'生活成本低，就近照顧父母',p:'房租和生活費比較低，父母有狀況時可以就近照顧。',r:'當地工作機會和薪水可能比較少，生活圈要重新適應。',tip:'先確認當地的工作機會或能不能遠距工作，再決定搬回去。',lv:0,fx:{m:10,j:3},f:s=>{s.rate+=.04;s.inc*=.9;s.care=1}}
 ]},
 {k:'habit',at:35,max:60,t:'生活和休閒',q:'下班和放假的時間，你多半怎麼過？休閒很重要，但錢花在哪裡，會決定你存不存得到錢。',o:[
- {t:'每年出國旅遊一兩次',d:'年假都拿來出國',x:s=>(s.kid?'有小孩後全家出國，花費常是一個人的三四倍。':'')+(s.rate<.1?'你現在存錢的比例已經很低，旅費很可能要靠刷卡分期。':''),p:'放鬆充電、開眼界，累積很多回憶，工作也比較有動力。',r:'一趟出國常要 5 到 10 萬，每年一兩趟就吃掉一到兩成收入，存款很難累積，二十年下來可能差掉好幾年的退休生活費。',tip:'開一個旅遊專戶，每月固定撥一筆，存到才出發；挑淡季，旅費不刷卡分期。',lv:2,fx:{m:-10,j:8,h:2},f:s=>{s.rate=Math.max(-.05,s.rate-.12);s.spend=2}},
- {t:'旅遊先存專款，國旅和淡季出國',d:'一樣去玩，但有預算',p:'一樣有假期可以期待，花費控制在收入的 5% 左右，存款不太受影響。',r:'行程和地點要配合預算，想去的地方可能要多等幾年。',tip:'每月把旅遊預算自動轉到另一個帳戶，玩回來記下花費，下次再調整。',lv:0,fx:{m:-3,j:6},f:s=>{s.rate=Math.max(-.05,s.rate-.04)}},
- {t:'花錢的嗜好',d:'攝影、露營、重機、模型收藏',p:'有熱情的興趣，生活有重心，也容易認識同好。',r:'裝備越換越高級，周邊和保養費不知不覺累積，有時一次就花掉好幾個月的存款。',tip:'每年給嗜好一個上限，買新裝備前先賣掉舊的，或先用租的試試。',lv:2,fx:{m:-15,j:8},f:s=>{s.rate=Math.max(-.05,s.rate-.08);s.spend=Math.max(s.spend||0,1)}},
- {t:'在家追劇、打電動、看書',d:'花費少，宅在家放鬆',x:s=>s.mar?'':'單身又常宅在家，老後最需要的朋友圈會比較薄。',p:'花費很低，存錢不受影響，也能好好休息。',r:'久坐、活動量少，社交圈會慢慢變小，老後容易孤單。',tip:'每週排一個要出門的活動，例如運動或和朋友吃飯。',lv:1,fx:{h:-4,j:3},f:s=>{s.rate+=.02;s.frug=1}},
- {t:'參加社團、球隊或讀書會',d:'固定和一群人相處',p:'有固定的朋友圈，花費不高，對心情和老後的社交都有幫助。',r:'要花時間經營，團體裡也可能有人際摩擦和聚餐開銷。',tip:'挑一個退休後也能繼續參加的團體，例如登山社或社區大學。',lv:0,fx:{m:-2,j:6,h:3},f:s=>{s.fr=1;s.rate=Math.max(-.05,s.rate-.01)}},
+ {t:'每年出國旅遊一兩次',d:'年假都拿來出國',x:s=>(s.kid?'有小孩後全家出國，花費常是一個人的三四倍。':'')+(s.rate<.1?'你現在存錢的比例已經很低，旅費很可能要靠刷卡分期。':''),p:'放鬆充電、開眼界，累積很多回憶，工作也比較有動力。',r:'一趟出國常要 5 到 10 萬，每年一兩趟就吃掉一到兩成收入，存款很難累積，二十年下來可能差掉好幾年的退休生活費。',tip:'開一個旅遊專戶，每月固定撥一筆，存到才出發；挑淡季，旅費不刷卡分期。',lv:2,fx:{m:-10,j:8,h:2},f:s=>{s.rate=Math.max(0,s.rate-.06);s.spend=2}},
+ {t:'旅遊先存專款，國旅和淡季出國',d:'一樣去玩，但有預算',p:'一樣有假期可以期待，花費控制在收入的 5% 左右，存款不太受影響。',r:'行程和地點要配合預算，想去的地方可能要多等幾年。',tip:'每月把旅遊預算自動轉到另一個帳戶，玩回來記下花費，下次再調整。',lv:0,fx:{m:-3,j:6},f:s=>{s.rate=Math.max(0,s.rate-.04)}},
+ {t:'花錢的嗜好',d:'攝影、露營、重機、模型收藏',p:'有熱情的興趣，生活有重心，也容易認識同好。',r:'裝備越換越高級，周邊和保養費不知不覺累積，有時一次就花掉好幾個月的存款。',tip:'每年給嗜好一個上限，買新裝備前先賣掉舊的，或先用租的試試。',lv:2,fx:{m:-15,j:8},f:s=>{s.rate=Math.max(0,s.rate-.08);s.spend=Math.max(s.spend||0,1)}},
+ {t:'在家追劇、打電動、看書',d:'花費少，宅在家放鬆',x:s=>s.mar?'':'單身又常宅在家，老後最需要的朋友圈會比較薄。',p:'花費很低，存錢不受影響，也能好好休息。',r:'久坐、活動量少，社交圈會慢慢變小，老後容易孤單。',tip:'每週排一個要出門的活動，例如運動或和朋友吃飯。',lv:1,fx:{h:-4,j:3},f:s=>{s.frug=1;if(!s.fit)s.sed=1}},
+ {t:'參加社團、球隊或讀書會',d:'固定和一群人相處',p:'有固定的朋友圈，花費不高，對心情和老後的社交都有幫助。',r:'要花時間經營，團體裡也可能有人際摩擦和聚餐開銷。',tip:'挑一個退休後也能繼續參加的團體，例如登山社或社區大學。',lv:0,fx:{m:-2,j:6,h:3},f:s=>{s.fr=1;s.rate=Math.max(0,s.rate-.01)}},
  {t:'常熬夜加班，咖啡撐著',d:'工作優先',x:s=>s.chr?'你有慢性病，熬夜對身體的傷害會更大。':'',p:'短期工作表現好，加班費或績效獎金多一些。',r:'睡眠不足會累積成心血管、腸胃和情緒問題，健康是之後最貴的帳單。',tip:'設定固定的關機時間，一週至少留兩天早睡。',lv:2,fx:{m:10,h:-22,j:-5}},
- {t:'運動當嗜好＋固定健檢',d:'爬山、跑步、游泳，健康優先',x:s=>s.chr?'有慢性病更需要規律運動，強度先和醫師討論。':'',p:'體力和精神好，生病機率和醫療支出都比較低。',r:'需要時間和自律，運動方式不對可能受傷。',tip:'40 歲以上可用國健署成人預防保健，每 3 年一次免費健檢。',lv:0,fx:{m:-2,h:15,j:5},f:s=>{if(s.bmiC>1)s.bmiC--}},
+ {t:'運動當嗜好＋固定健檢',d:'爬山、跑步、游泳，健康優先',x:s=>s.chr?'有慢性病更需要規律運動，強度先和醫師討論。':'',p:'體力和精神好，生病機率和醫療支出都比較低，年紀大了體力退化也比較慢。',r:'需要時間和自律，運動方式不對可能受傷。',tip:'40 歲以上可用國健署成人預防保健，每 3 年一次免費健檢。',lv:0,fx:{m:-2,h:15,j:6},f:s=>{if(s.bmiC>1)s.bmiC--;if(!s.fit){s.fit=1;s.hcap0+=8}}},
  {t:'菸酒應酬多',d:'人脈靠飯局',x:s=>s.chr?'你有慢性病，菸酒會讓病情更難控制。':'',p:'人際網絡廣，工作上的機會可能比較多。',r:'癌症、肝病和心血管疾病風險明顯上升，花費也高。',tip:'把應酬換成午餐或咖啡，菸可以找戒菸門診協助。',lv:2,fx:{m:-8,h:-25,j:4}}
 ]},
 {k:'event2',at:40,t:'人生插曲',q:''},
@@ -1242,7 +1248,7 @@ function pick(i){
   if(R&&R.lv==2){S.cash-=S.inc*1.5;S.j=cl(S.j-2);S.note=(S.note?S.note+' ':'')+'以你的條件，找到合適的對象花了比較久，多了一些交友的時間和開銷。'}
   else if(R&&R.lv==0)S.note=(S.note?S.note+' ':'')+'以你的條件，比較快找到合得來的對象。'}
  if(list[idx].k=='family'&&!b.mar&&S.mar&&!S.pnup&&rich(S)&&rnd()<.15){const v=Math.round(S.cash*.15);S.cash-=v;S.j=cl(S.j-3);S.note=(S.note?S.note+' ':'')+`婚後另一半想創業，你沒多想就拿出約 ${fmt(v)}，結果賠掉了。錢的界線沒先講清楚，事後也很難開口。`}
- S.rate=Math.min(SAVE.max,Math.max(-.05,S.rate));
+ S.rate=Math.min(SAVE.max,Math.max(0,S.rate));
  /* 之前得過且過的選擇，這段時間可能出一次小意外 */
  if(S.misQ)S.misQ=S.misQ.filter(q=>{if(rnd()>=q.p)return true;S.cash+=(q.m||0)*S.inc/4;S.h=cl(S.h+(q.h||0));jAdd(S,'小意外',q.j||0);
   (S.misLog=S.misLog||[]).push({age:Math.round(S.age),t:q.t,src:q.src,st:q.st});S.note=(S.note?S.note+' ':'')+`小意外：${q.t}（因為${q.st}選了「${q.src}」）`;return false});
@@ -1253,7 +1259,11 @@ function pick(i){
  if(!work&&S.fireAt&&S.age<60&&!S.fr){S.j=cl(S.j-.8*Math.min(Y,60-S.age));if(!S.fireN){S.fireN=1;S.note=(S.note?S.note+' ':'')+'不用上班的新鮮感過了，沒有工作也沒有固定的朋友圈，日子開始有點空。'}}
  /* 退休後：生活水準見 livMo（租屋多 3 成），勞退 60 歲、勞保 65 歲起補上，不夠的從存款扣 */
  if(!work){const pm=((S.age>=60?PEN.rp+(S.civ?PEN.civ:0):0)+(S.age>=65?PEN.lab:0))*(S.penK||1);S.cash-=Math.max(0,livMo(S)-pm)*12*Y}
- if(work){S.cash+=saveMo(S)*12*Y;S.spIn=(S.spIn||0)+S.inc*12*Y*(S.spR||0);S.spGr=(S.spGr||0)+(S.spR?S.inc*12*Y*(S.sex?65.6/55.3:55.3/65.6):0)}
+ /* 先還清卡債：還完的那一刻起，原本的還款改成每月存款和定期定額（存錢比例 +4%、報酬回到 ETF 的 5%） */
+ let yS=Y;
+ if(S.pof){const p=Math.min(Y,S.pof),r0=S.r;if(work)S.cash+=saveMo(S)*12*p;yS=Y-p;S.pof-=p;
+  if(S.pof<=0){S.pof=0;S.rate=Math.min(SAVE.max,S.rate+.04);S.r=.05;S.vol=Math.max(S.vol||0,.04);S.ef=1;if(yS>0)S.rBl=(r0*p+S.r*yS)/Y;S.note=(S.note?S.note+' ':'')+'高利率負債還清了，原本的還款金額改成每月存款和定期定額，也開始存預備金。'}}
+ if(work){S.cash+=saveMo(S)*12*yS;S.spIn=(S.spIn||0)+S.inc*12*Y*(S.spR||0);S.spGr=(S.spGr||0)+(S.spR?S.inc*12*Y*(S.sex?65.6/55.3:55.3/65.6):0)}
  /* 起點待業中：找工作的這段時間靠存款和失業給付（約薪水 6 成，最多 6 個月）；年紀越大越久、重回職場的薪水也越容易打折，學歷和專業能縮短 */
  if(S.jobless==1){S.jobless=2;const mo=Math.max(2,(S.age0<35?3:S.age0<45?6:9)-(S.edu==2?2:S.edu==1?1:0)),cut=S.age0<35?.97:S.age0<45?.92:.88;S.joblessMo=mo;S.joblessCut=cut;
   S.cash-=S.inc*mo*.45;S.inc=Math.round(S.inc*cut*10)/10;S.j=cl(S.j-3);if(S.jobT===3)S.jobT=0;
@@ -1262,26 +1272,30 @@ function pick(i){
  if(S.pSup&&S.age<S.pSupEnd){const n=Math.min(Y,S.pSupEnd-S.age),v=S.pSup*12*n;S.cash-=v;S.pSupPaid+=v}
  /* 過去的負債：照年限攤還，利息從存款付 */
  if(S.dYrs>0){const n=Math.min(Y,S.dYrs),it=S.dAmt*S.dRate*n*.55;S.cash-=it;S.dInt+=it;S.dAmt*=Math.max(0,1-n/S.dYrs);S.dYrs-=n}
- /* 房貸：本金 8 成，30 年平均還 */
- if(S.mY>0){const n=Math.min(Y,S.mY);S.cash-=S.hp*.8/30*n;S.mY-=n}
+ /* 房貸：本金 8 成，30 年平均還；住在自己買的房子就不用再付房租，房租約占生活開銷的 RENT_SH（和退休後租屋多 3 成同一個假設），上班期間這部分從房貸裡抵掉；退休後的生活費本來就只有租屋族多算房租，不再重複抵 */
+ if(S.mY>0){const n=Math.min(Y,S.mY),pay=S.hp*.8/30,rs=!work||S.rent||S.inst?0:Math.min(pay,Math.max(0,S.inc-saveMo(S))*12*RENT_SH);S.cash-=(pay-rs)*n;S.mY-=n}
  /* 孩子的養育費：總額 kidCost 分 20 年從存款扣 */
  if(S.kidY>0){const n=Math.min(Y,S.kidY);S.cash-=kidCost(S)/20*n;S.kidPaid=(S.kidPaid||0)+kidCost(S)/20*n;S.kidY-=n}
  /* 借出去的錢：第一個路口之後揭曉 */
  if(S.lend&&S.lGot==null){S.lGot=S.lRet;S.cash+=S.lRet;const nm=PAST_O('lend')[S.lend];
   S.note=(S.note?S.note+' ':'')+(S.lRes==2?`${nm}的 ${fmt(S.lAmt)} 收回來了${S.lend>1?`，連本帶利 ${fmt(S.lRet)}`:''}。`:S.lRes==1?`${nm}的 ${fmt(S.lAmt)} 只收回一半。`:`${nm}的 ${fmt(S.lAmt)} 沒能收回來。`)}
- const u=rnd(),rr=work?Math.min(S.vol>=.2?.15:.07,S.r+(S.vol?(u*2-1)*S.vol:0)):Math.min(.04,Math.min(S.r,.035)+(S.vol?(u*2-1)*S.vol*.5:0));
+ const u=rnd(),rr=work?Math.min(S.vol>=.2?.15:.07,(S.rBl||S.r)+(S.vol?(u*2-1)*S.vol:0)):Math.min(.04,Math.min(S.r,.035)+(S.vol?(u*2-1)*S.vol*.5:0));
  /* 槓桿 2 倍：報酬加倍再扣 3% 融資利息，每年最多 15%；每年約 12% 機率碰上大跌（約七、八年一次），被追繳斷頭、在低點賣出，可能倒欠，之後不再有槓桿 */
  if(S.lev&&work&&S.cash>0){
   if(rnd()<1-Math.pow(.88,Y)){const d=-(.3+rnd()*.3),v=Math.round(S.cash*(1+S.lev*d)-S.cash*.1);S.note=(S.note?S.note+' ':'')+`股市大跌約 ${Math.round(-d*100)}%，融資被追繳、強制斷頭，在低點被迫賣出，${v<0?`本金賠光，還倒欠約 ${fmt(-v)}`:`只剩下約 ${fmt(v)}`}。之後你不再借錢投資。`;S.cash=v;S.lev=0;S.j=cl(S.j-8)}
   else S.cash*=Math.pow(1+Math.min(.15,S.lev*rr-(S.lev-1)*.03),Y)}
- else S.cash=S.cash>0?S.cash*Math.pow(1+rr,Y):S.cash*Math.pow(1.05,Y);
+ /* 存款是負的＝借錢過日子：一般信貸年息算 5%；有房子可以用房子增貸，算 3% */
+ else S.cash=S.cash>0?S.cash*Math.pow(1+rr,Y):S.cash*Math.pow(S.own&&S.hp?1.03:1.05,Y);
+ delete S.rBl;
  /* 負債下限：先賣房，還是低於下限就走債務協商，欠款停在下限，不再往下滾 */
  if(S.cash<DEBT_FLOOR){let nt='';
-  if(S.own&&S.hp){const v=homeNet(S);S.cash+=v;S.hp=0;S.mY=0;S.own=0;S.rent=S.inst?0:1;hLog(S,`存款跌到 ${fmt(DEBT_FLOOR)} 以下，賣掉房子還債，房價扣掉剩餘房貸，約 ${fmt(v)} 回到存款`+(S.inst?'（人在老人住宅，不用另外租屋）':'，之後改租屋'));nt=`存款跌到 ${fmt(DEBT_FLOOR)} 以下，只好賣掉房子還債，拿回約 ${fmt(v)}（房價扣掉剩餘房貸），${S.inst?'你已住在老人住宅，不用另外租屋。':'之後改租屋。'}`}
+  /* 賣大換小：賣掉的錢買得起一間小坪數（不貸款）還不會再欠錢，就換小，繼續住自己的房子 */
+  if(S.own&&S.hp==HP.big&&!S.inst&&S.cash+homeNet(S)-HP.small>=0){const v=homeNet(S);S.cash+=v-HP.small;S.hp=HP.small;S.mY=0;S.dsz=1;hLog(S,`存款跌到 ${fmt(DEBT_FLOOR)} 以下，賣掉房子還債，拿回約 ${fmt(v)}，再用 ${fmt(HP.small)} 買一間小坪數，不用再貸款`);nt=`存款跌到 ${fmt(DEBT_FLOOR)} 以下，你把房子賣掉、換一間小坪數：拿回約 ${fmt(v)}，其中 ${fmt(HP.small)} 付清新房子，剩下的還債，之後不用再繳房貸，也不必租屋。`}
+  else if(S.own&&S.hp){const v=homeNet(S);S.cash+=v;S.hp=0;S.mY=0;S.own=0;S.rent=S.inst?0:1;hLog(S,`存款跌到 ${fmt(DEBT_FLOOR)} 以下，賣掉房子還債，房價扣掉剩餘房貸，約 ${fmt(v)} 回到存款`+(S.inst?'（人在老人住宅，不用另外租屋）':'，之後改租屋'));nt=`存款跌到 ${fmt(DEBT_FLOOR)} 以下，只好賣掉房子還債，拿回約 ${fmt(v)}（房價扣掉剩餘房貸），${S.inst?'你已住在老人住宅，不用另外租屋。':'之後改租屋。'}`}
   if(S.cash<DEBT_FLOOR){S.cash=DEBT_FLOOR;if(!S.neg){S.neg=1;S.j=cl(S.j-5);nt+=`欠款還是超過 ${fmt(-DEBT_FLOOR)}，只好向債權人協商分期還款，欠款先停在 ${fmt(-DEBT_FLOOR)}，信用和心情都受影響。`}}
   if(nt)S.note=(S.note?S.note+' ':'')+nt}
  if(work){S.inc*=Math.pow(1+S.g+(S.gAdj||0),Y);if(!S.fire)S.incPk=Math.max(S.incPk||0,S.inc)}
- S.h=cl(S.h-Y*(S.age<50?.12:S.age<70?.25:.4)*(S.chr?1.1:1)*(S.bmiC==3?1.25:S.bmiC==2?1.1:S.bmiC==0&&S.age>=60?1.15:1));S.age+=Y;
+ S.h=cl(S.h-Y*(S.age<50?.12:S.age<70?.25:.4)*(S.fit?.7:S.sed?1.25:1)*(S.chr?1.1:1)*(S.bmiC==3?1.25:S.bmiC==2?1.1:S.bmiC==0&&S.age>=60?1.15:1));S.age+=Y;
  S.hist.push({stage:cur.t,t:o.t,miss:o.miss,lv:o.lv,p:o.p,r:o.r,tip:o.tip,age:Math.round(S.age-Y),opts:cur.o.map(x=>x.t),olv:cur.o.map(x=>x.lv)});S.picks.push({t:o.t,i,k:list[idx].k});
  if(SIL){idx++;return stage()}
  const d=(v,n,u='')=>{const x=Math.round(v);return x?`<span class="${x>0?'up':'dn'}">${n} ${x>0?'+':''}${u?fmt(v):x}</span>`:''};
