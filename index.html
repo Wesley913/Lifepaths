@@ -169,6 +169,12 @@ details summary{cursor:pointer;padding:10px 0}
 html[lang=en] .logo{font-size:17px;line-height:1.1}
 /* 英文單字比較長：窄欄位允許斷字，避免撐出畫面 */
 html[lang=en] body{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+/* v0.95 英文版：台灣制度註解（虛線底線＋小氣泡）、約略美元、畫面底部的台灣小註解 */
+.gl{text-decoration:underline dotted;text-decoration-color:var(--md-primary);text-underline-offset:3px;cursor:help}
+.usd{font-size:.86em;color:var(--md-on-surface-variant);font-weight:400;white-space:nowrap}
+.glb{position:fixed;z-index:60;max-width:300px;background:var(--md-sc-highest);color:var(--md-on-surface);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;box-shadow:var(--md-elev2)}
+.glb.hide{display:none}.glb b{display:block;margin-bottom:2px}
+.gls{margin:14px 0 0;font-size:14px;color:var(--md-on-surface-variant)}.gls summary{cursor:pointer}.gls p{margin:6px 0 0}
 .rb{width:48px;height:48px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;color:var(--md-on-surface-variant);padding:0}
 .rb .ic{width:24px;height:24px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;margin:0;line-height:1}
@@ -297,7 +303,7 @@ html[data-theme=dark] .opt .oi,html[data-theme=dark] .ph .oi,html[data-theme=dar
 <main id="app"><p class="mut">載入中…</p></main>
 <p id="live" class="sr" role="status" aria-live="polite"></p>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.94 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.95 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -1641,7 +1647,7 @@ function result(){
   const order=['fin','health','joy','care','res','home'],AX=order.map(k=>ax.find(a=>a.id==k)).filter(Boolean);
   const low=[...AX].sort((a,b)=>a.s-b.s)[0];
   const TIP={fin:T('先存錢再花錢，用低成本 ETF 長期投入。'),health:T('每週運動 150 分鐘，固定健檢，少熬夜。'),joy:T('培養不太花錢、可以長期做的興趣。'),care:T('經營兩三段穩定的關係，提早安排老後照顧。'),res:T('先備好半年緊急預備金和基本保障。'),home:T('居住花費別超過收入三分之一，提早想好老後住哪裡。')};
-  const adv=low&&low.s<65?T`${score>=65?T('再加強'):T('先補')}${low.n}：${TIP[low.id]}`:T('六項都穩，每年回頭檢查一次就好。');
+  const EN=window.LANG=='en',adv=low&&low.s<65?(EN?`${score>=65?T('再加強'):T('先補')} ${low.n.toLowerCase()}: ${TIP[low.id]}`:T`${score>=65?T('再加強'):T('先補')}${low.n}：${TIP[low.id]}`):T('六項都穩，每年回頭檢查一次就好。');
   const sub=CR?T`挑戰「${CR.c.n}」・${CR.ok?T('達成'):T('未達成')}`:T('看清現在的位置，再選下一步');
   const VER=((($('.ft')||{}).textContent||'').match(/v(\d+\.\d+)/)||[])[1]||'',foot=T`人生路口${VER?' v'+VER:''} · 僅供娛樂，不是理財建議`,site='wesley913.github.io/Lifepaths/';
   try{await document.fonts.load('700 40px "Noto Sans TC"',T('人生路口')+G[1]+G[2]+sub+adv+AX.map(a=>a.n).join('')+T('給你的一句建議你會怎麼走？來玩一次分數')+foot+site+T('0123456789／'))}catch(e){}
@@ -1649,6 +1655,7 @@ function result(){
   const load=src=>new Promise(r=>{const g=new Image();g.onload=()=>r(g);g.onerror=()=>r(null);g.src=src});
   const icon=id=>{const p=PIC[SWI[id]];return p?load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="1 1 22 22" fill="none" stroke="#5b4636" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`)):Promise.resolve(null)};
   const wrap=(t,maxW)=>{const L=[];let s='';for(const ch of (window.LANG=='en'?t.split(/(?<= )/):t)){if(x.measureText(s+ch).width>maxW&&s){L.push(s.trimEnd());s=ch}else s+=ch}if(s)L.push(s.trimEnd());return L}; /* 英文以單字換行 */
+  const fit=(t,wt,sz,maxW,min)=>{for(;sz>min;sz--){x.font=wt+' '+sz+'px '+F;if(x.measureText(t).width<=maxW)break}x.font=wt+' '+sz+'px '+F;return sz}; /* v0.95 英文字長，放不下就縮字 */
   const bandC=v=>v>=65?'#7cc79a':v>=40?'#f2c46b':'#f19a8a';
   /* 底色：奶油底，上方淡橘漸層，角落兩顆柔和圓點 */
   let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#ffe4cf');g.addColorStop(.3,'#fff7e8');g.addColorStop(1,'#fff7e8');x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -1663,25 +1670,26 @@ function result(){
   const cx=im?700:W/2;
   x.fillStyle=gc;x.beginPath();x.arc(cx,318,86,0,7);x.globalAlpha=.14;x.fill();x.globalAlpha=1;
   x.font='700 132px '+F;x.fillText(G[0],cx,365);
-  x.fillStyle=INK;x.font='700 50px '+F;x.fillText(G[1],cx,460);
+  x.fillStyle=INK;fit(G[1],700,50,im?580:880,34);x.fillText(G[1],cx,460);
   x.fillStyle=MUT;x.font='400 30px '+F;x.fillText(T`人生規劃分數 ${score}／100`,cx,510);
-  x.fillStyle=INK;x.font='400 32px '+F;wrap(G[2],900).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,604+i*42));
+  x.fillStyle=INK;x.font='400 32px '+F;if(wrap(G[2],900).length<2)x.fillText(G[2],W/2,604);else if(fit(G[2],400,32,900,27)>27||x.measureText(G[2]).width<=900)x.fillText(G[2],W/2,604);else{x.font='400 28px '+F;wrap(G[2],900).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,592+i*36))} /* 英文一行放不下先縮字，再不行才兩行 */
   /* 六項評分 */
   const top=650,rows=Math.ceil(AX.length/2),ch=94;
   rr(70,top,940,rows*ch+40,40);x.fillStyle='#fffdf8';x.fill();x.strokeStyle='#f0dcc4';x.stroke();
   const ics=await Promise.all(AX.map(a=>icon(a.id)));
   AX.forEach((a,i)=>{const col=i%2,row=Math.floor(i/2),X=110+col*465,Y=top+20+row*ch;
    if(ics[i])x.drawImage(ics[i],X,Y+10,60,60);
-   x.textAlign='left';x.fillStyle=INK;x.font='700 32px '+F;x.fillText(a.n,X+76,Y+46);
+   x.textAlign='left';x.fillStyle=INK;x.font='700 38px '+F;const sw=x.measureText(String(a.s)).width;fit(a.n,700,32,324-sw-14,24);x.fillText(a.n,X+76,Y+46);
    x.textAlign='right';x.font='700 38px '+F;x.fillText(String(a.s),X+400,Y+48);
    rr(X+76,Y+62,324,14,7);x.fillStyle='#f3e8d8';x.fill();
    rr(X+76,Y+62,Math.max(14,324*a.s/100),14,7);x.fillStyle=bandC(a.s);x.fill()});
   x.textAlign='center';
   /* 一句建議 */
-  const aT=top+rows*ch+70;x.font='400 33px '+F;let AL=wrap(adv,880);if(AL.length==2){const B=wrap(adv,x.measureText(adv).width/2+34);if(B.length==2)AL=B}AL=AL.slice(0,2);const aH=74+AL.length*46;
+  const aT=top+rows*ch+70;let asz=33;x.font='400 33px '+F;if(EN)while(asz>26&&wrap(adv,880).length>2)x.font='400 '+(--asz)+'px '+F; /* 英文建議較長，縮字到兩行內 */
+  let AL=wrap(adv,880);if(AL.length==2){const B=wrap(adv,x.measureText(adv).width/2+34);if(B.length==2)AL=B}AL=AL.slice(0,2);const aH=74+AL.length*46;
   rr(70,aT,940,aH,40);x.fillStyle='#ffe9d6';x.fill();
   x.fillStyle=BR;x.font='700 28px '+F;x.fillText(T('給你的一句建議'),W/2,aT+48);
-  x.fillStyle=INK;x.font='400 33px '+F;AL.forEach((l,i)=>x.fillText(l,W/2,aT+96+i*46));
+  x.fillStyle=INK;x.font='400 '+asz+'px '+F;AL.forEach((l,i)=>x.fillText(l,W/2,aT+96+i*46));
   /* 邀請和網址 */
   x.fillStyle=BR;x.font='700 36px '+F;x.fillText(T('你會怎麼走？來玩一次'),W/2,1218);
   x.fillStyle=MUT;x.font='400 30px '+F;x.fillText(site,W/2,1262);
@@ -1703,7 +1711,7 @@ function result(){
 }
 
 {const fs=$('#ft-src'),sp=$('#srcp');let sy=0;
- if(fs&&sp)fs.onclick=()=>{if(!sp.classList.contains('hide'))return;sy=window.scrollY||0;sp.innerHTML=srcHTML();app.classList.add('hide');sp.classList.remove('hide');window.scrollTo(0,0);const b=$('#src-back');if(b)b.onclick=()=>{sp.classList.add('hide');app.classList.remove('hide');window.scrollTo(0,sy)}}}
+ if(fs&&sp)fs.onclick=()=>{if(!sp.classList.contains('hide'))return;sy=window.scrollY||0;sp.innerHTML=srcHTML();if(window.EN_SRC){const a=sp.querySelector('.acts');if(a)a.insertAdjacentHTML('beforebegin',window.EN_SRC())}app.classList.add('hide');sp.classList.remove('hide');window.scrollTo(0,0);const b=$('#src-back');if(b)b.onclick=()=>{sp.classList.add('hide');app.classList.remove('hide');window.scrollTo(0,sy)}}}
 /* v0.94 語言切換：換語言會重新載入（遊戲中途先確認），網址帶 ?lang= 方便分享 */
 {const b=$('#tb-lang');if(b){const en=window.LANG=='en';b.textContent=en?'中':'EN';b.setAttribute('aria-label',en?'切換成中文':'Switch to English');b.setAttribute('lang',en?'zh-Hant-TW':'en');
  b.onclick=()=>{if(S&&!confirm(T('切換語言會重新開始，這一輪的選擇不會保留。')))return;const n=en?'zh':'en';try{localStorage.setItem('lrk-lang',n)}catch(e){}try{const u=new URL(location.href);u.searchParams.set('lang',n);location.replace(u.href)}catch(e){location.reload()}}}}
@@ -1715,7 +1723,52 @@ if(window.LANG=='en'){
  {const x=$('.logo');if(x&&x.lastChild&&x.lastChild.nodeType==3)x.lastChild.nodeValue=T('人生路口')}
  {const x=$('#tb-tip');if(x)x.innerHTML=T('<b>怎麼玩</b>：先填現況，看看優勢和風險；定下未來願景；接著依年齡走過 5 到 10 個人生路口，每一步都看得到好處和風險，最後拿到分數、願景差距和建議。全程大約 10 到 15 分鐘。<br><span class="mut">簡化的模擬，數字只供參考，不是理財或投資建議。</span>')}
  const fix=n=>{if(n.nodeType==3){const v=n.nodeValue,w=v.replace(/([a-z0-9)%"”’])([.!?;])([A-Z])/g,'$1$2 $3').replace(/([a-z)])([,:])([A-Za-z])/g,'$1$2 $3');if(w!==v)n.nodeValue=w}else if(n.nodeType==1&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.nodeName)){for(const c of n.childNodes)fix(c)}};
- try{new MutationObserver(ms=>{for(const m of ms){if(m.type=='characterData')fix(m.target);else m.addedNodes.forEach(fix)}}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}
+ try{new MutationObserver(ms=>{for(const m of ms){if(m.type=='characterData')fix(m.target);else m.addedNodes.forEach(fix)}gq()}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}
+ /* v0.95 英文版限定：台灣制度小註解（每個畫面第一次出現時加虛線底線，點一下看一兩句說明）和約略美元。中文版不跑這段，所以這裡的英文不進字典 */
+ const FX={r:33.12,d:'December 17, 2026',src:'Taipei Foreign Exchange closing rate, reported by Focus Taiwan (CNA)',u:'https://focustaiwan.tw/business/202612170013'};
+ const usd=n=>{const a=Math.abs(n)/FX.r,s=a>=1e12?(+(a/1e12).toFixed(1))+' trillion':a>=1e9?(+(a/1e9).toFixed(1))+' billion':a>=1e6?(+(a/1e6).toFixed(a>=1e7?0:1))+'M':a>=1e4?Math.round(a/1e3)+'k':a>=1e3?(+(a/1e3).toFixed(1))+'k':a>=100?Math.round(a/10)*10:Math.round(a);return 'US$'+s};
+ const GL=[
+  {k:'Labor Insurance',re:/\bLabor Insurance\b/,x:"Taiwan's compulsory social insurance for workers. Your years of contributions decide a monthly old-age pension, normally claimed from age 65."},
+  {k:'Labor Pension',re:/\bLabor Pension\b/,x:"A personal retirement account. Employers must pay in 6% of your salary every month, and you can claim it from age 60."},
+  {k:'National Pension',re:/\bNational Pension\b/,x:"Social insurance for adults without Labor Insurance, such as homemakers. Its monthly pension is much smaller."},
+  {k:'National Health Insurance',re:/\b(?:National Health Insurance|[Hh]ealth insurance)\b/,x:"Taiwan's single-payer health insurance covers almost everyone. Employees share the premium with their employer; everyone else pays their own."},
+  {k:'employment insurance',re:/\b[Ee]mployment insurance\b/,x:"Comes with a job in Taiwan. If you are laid off, it pays unemployment benefits and job training."},
+  {k:'occupational union',re:/\boccupational unions?\b/,x:"Freelancers and the self-employed can join a union for their trade to get Labor Insurance and health insurance."},
+  {k:'reimbursement medical insurance',re:/\b[Rr]eimbursement medical\b/,x:"Private insurance that pays back the hospital bills National Health Insurance doesn't cover, such as a private room or newer treatments."},
+  {k:'long-term care',re:/\b[Ll]ong-term care\b/,x:"Taiwan's government Long-Term Care plan (now version 3.0) subsidizes home help, day care and care homes for people who need help with daily life."},
+  {k:'foreign caregiver',re:/\bforeign caregivers?\b/,x:"Many Taiwanese families hire a live-in caregiver from Indonesia, Vietnam or the Philippines, with a government permit, to look after a relative at home."},
+  {k:'social housing',re:/\b[Ss]ocial housing\b/,x:"Rental homes run by the government and offered below market rent to eligible households, with longer, steadier leases."},
+  {k:'rental deposit',re:/\b(?:new|rental|security) deposit\b/,x:"In Taiwan a rental deposit is usually two months' rent, returned when you move out."},
+  {k:'165',re:/(?<![\d.,$])\b165\b(?![\d.,%])/,x:"The National Police Agency's anti-fraud hotline. Call it to check any suspicious call or message about money. 110 is the police emergency number."}];
+ const NT=/(-?)NT\$\s?(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s?(k|M|million|billion|trillion)\b)?/g,MUL={k:1e3,M:1e6,million:1e6,billion:1e9,trillion:1e12};
+ const SKIP=/^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|TITLE|svg)$/i,isU=n=>n&&n.nodeType==1&&n.classList.contains('usd');
+ const pass=root=>{if(!root||root.classList.contains('hide'))return;
+  const seen=new Set([...root.querySelectorAll('.gl')].map(e=>e.dataset.k)),inBtn=new Set(),ns=[];
+  const tw=document.createTreeWalker(root,4,{acceptNode:n=>{for(let p=n.parentNode;p&&p!==root;p=p.parentNode){if(SKIP.test(p.nodeName)||p.classList&&(p.classList.contains('usd')||p.classList.contains('gl')||p.classList.contains('gls')||p.classList.contains('glc')))return 2}return 1}});
+  while(tw.nextNode())ns.push(tw.currentNode);
+  for(let node of ns){const btn=node.parentNode&&node.parentNode.closest&&node.parentNode.closest('button,a,label');
+   while(node){const t=node.nodeValue;let b=null,m;NT.lastIndex=0;
+    while((m=NT.exec(t))){if(m.index+m[0].length==t.length&&isU(node.nextSibling))continue;const pre=t.slice(0,m.index),op=(pre.match(/\(/g)||[]).length>(pre.match(/\)/g)||[]).length;b={i:m.index,l:m[0].length,v:parseFloat(m[2].replace(/,/g,''))*(MUL[m[3]]||1),neg:!!m[1],op};break}
+    for(const g of GL){if(seen.has(g.k))continue;const mm=g.re.exec(t);if(!mm)continue;if(btn){inBtn.add(g.k);continue}if(!b||mm.index<b.i)b={i:mm.index,l:mm[0].length,g}}
+    if(!b)break;const after=node.splitText(b.i+b.l);
+    if(b.g){const mid=node.splitText(b.i),a=document.createElement('span');a.className='gl';a.dataset.k=b.g.k;a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-label',mid.nodeValue+': what is this?');mid.replaceWith(a);a.appendChild(mid);seen.add(b.g.k)}
+    else{const u=document.createElement('span');u.className='usd';const v=(b.neg?'-':'')+usd(b.v);u.textContent=b.op?' ≈'+v:' (≈'+v+')';node.after(u)}
+    node=after}}
+  const rest=GL.filter(g=>inBtn.has(g.k)&&!seen.has(g.k));let d=root.querySelector(':scope>.gls');
+  if(!rest.length){if(d)d.remove();return}
+  const h='<summary>About Taiwan: '+rest.map(g=>g.k).join(', ')+'</summary>'+rest.map(g=>'<p><b>'+g.k+':</b> '+g.x+'</p>').join('');
+  if(!d){d=document.createElement('details');d.className='gls';root.appendChild(d)}if(d.dataset.h!=h){d.innerHTML=h;d.dataset.h=h}};
+ let gt=0;const gq=()=>{if(!gt)gt=setTimeout(()=>{gt=0;try{pass(app);pass($('#srcp'))}catch(e){}},30)};gq();
+ const bub=document.createElement('div');bub.className='glb hide';bub.setAttribute('role','tooltip');bub.id='glb';document.body.appendChild(bub);
+ const show=a=>{const g=GL.find(x=>x.k==a.dataset.k);if(!g)return;bub.innerHTML='<b>'+g.k+'</b>'+g.x;bub.classList.remove('hide');bub.dataset.k=g.k;a.setAttribute('aria-describedby','glb');
+  const r=a.getBoundingClientRect(),W=Math.min(300,innerWidth-24);bub.style.width=W+'px';const bh=bub.offsetHeight||80;bub.style.left=Math.max(12,Math.min(r.left,innerWidth-W-12))+'px';bub.style.top=(r.bottom+8+bh>innerHeight?Math.max(8,r.top-bh-8):r.bottom+8)+'px'};
+ const hide=()=>bub.classList.add('hide');
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.gl');if(a){e.preventDefault();if(bub.classList.contains('hide')||bub.dataset.k!=a.dataset.k)show(a);else hide()}else if(!e.target.closest||!e.target.closest('.glb'))hide()});
+ document.addEventListener('keydown',e=>{const a=e.target.closest&&e.target.closest('.gl');if(a&&(e.key=='Enter'||e.key==' ')){e.preventDefault();show(a)}else if(e.key=='Escape')hide()});
+ addEventListener('scroll',hide,{passive:true});
+ /* 資料來源頁（英文版）：匯率出處和台灣制度小辭典 */
+ window.EN_SRC=()=>'<div class="card"><div class="ph"><span class="oi">'+ic('hand-coins')+'</span><div><p class="mut" style="margin:0">English version only · Exchange rate</p><h2 style="margin:0;font-size:19px">About the US dollar amounts</h2></div></div><p>The game counts everything in New Taiwan dollars (NT$), the currency of its data. The US$ figures in brackets are only a rough guide, converted at US$1 = NT$'+FX.r+', the '+FX.src+' on '+FX.d+'.</p><p class="mut" style="margin:0"><a href="'+FX.u+'" target="_blank" rel="noopener">Read the rate report</a></p></div>'
+  +'<div class="card glc"><div class="ph"><span class="oi">'+ic('landmark')+'</span><div><p class="mut" style="margin:0">English version only · Glossary</p><h2 style="margin:0;font-size:19px">Taiwan terms used in the game</h2></div></div>'+GL.map(g=>'<p><b>'+g.k+':</b> '+g.x+'</p>').join('')+'<p class="mut" style="margin:0">Tap a term with a dotted underline anywhere in the game to see its note.</p></div>';
 }
 {const h=$('#tb-home'),q=$('#tb-help'),tip=$('#tb-tip'),lg=$('#tb-logo'),th=$('#tb-theme');
  if(h){h.innerHTML=ic('rotate-ccw');h.onclick=()=>{if(!S||confirm(T('回到起點？這一輪的選擇不會保留。'))){const sp=$('#srcp');if(sp){sp.classList.add('hide');app.classList.remove('hide')}start()}}}
