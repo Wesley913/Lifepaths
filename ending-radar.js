@@ -24,16 +24,18 @@
  */
 (function (root) {
 'use strict';
+  /* 多語：T() 由 index.html 開頭的 i18n 腳本提供；在 Node 裡沒有時直接回傳中文 */
+  const T = (root && root.T) || ((s, ...v) => Array.isArray(s) ? s.reduce((a, x, i) => a + v[i - 1] + x) : s), Z = (root && root.Z) || (s => s);
 const cl = (v, a = 0, b = 100) => Math.max(a, Math.min(b, v));
-const fmt = v => { const a = Math.abs(v); const t = a >= 10000 ? (a / 10000).toFixed(1) + ' 億' : Math.round(a).toLocaleString('zh-TW') + ' 萬'; return (v < 0 ? '-' : '') + t; };
+const fmt = v => { if (root.LANG === 'en' && root.T && root.T.w) return root.T.w(v); const a = Math.abs(v); const t = a >= 10000 ? (a / 10000).toFixed(1) + ' 億' : Math.round(a).toLocaleString('zh-TW') + ' 萬'; return (v < 0 ? '-' : '') + t; };
 const done = (S, t) => !!(S.hist && S.hist.some(h => h.stage === t));
 
 /* 分數等級 */
 const BANDS = [
-  { min: 80, k: 3, t: '很好', c: 'var(--ok)' },
-  { min: 65, k: 2, t: '穩定', c: 'var(--ok)' },
-  { min: 40, k: 1, t: '有缺口', c: 'var(--mid)' },
-  { min: 0,  k: 0, t: '要優先補', c: 'var(--bad)' }
+  { min: 80, k: 3, t: T('很好'), c: 'var(--ok)' },
+  { min: 65, k: 2, t: T('穩定'), c: 'var(--ok)' },
+  { min: 40, k: 1, t: T('有缺口'), c: 'var(--mid)' },
+  { min: 0,  k: 0, t: T('要優先補'), c: 'var(--bad)' }
 ];
 const band = s => BANDS.find(b => s >= b.min);
 /* 依等級挑文字：arr 依序為 [要優先補, 有缺口, 穩定, 很好] */
@@ -57,13 +59,13 @@ function homeType(S) {
   if (S.home2) return 'home2';
   if (S.own) return 'own';
   if (S.rent) return 'rent';
-  return done(S, '住在哪裡') ? 'fam' : 'none';
+  return done(S, T('住在哪裡')) ? 'fam' : 'none';
 }
 function homeOf(S) {
   const t = homeType(S);
   let s = { home2: 90, own: 75, fam: 55, rent: S.age >= 60 ? 25 : 40, none: 50 }[t];
   /* 還沒走到繼承那一關，未來可能繼承房子算加分；走過了就以實際結果為準 */
-  if ((t === 'rent' || t === 'none') && S.inh === 1 && !done(S, '遺產繼承')) s += S.sib ? 12 : 20;
+  if ((t === 'rent' || t === 'none') && S.inh === 1 && !done(S, T('遺產繼承'))) s += S.sib ? 12 : 20;
   if (S.coown) s -= 5;
   const cv = root.RiskResilience && root.RiskResilience.cover ? root.RiskResilience.cover(S) : 0;
   return Math.round(cl(s + (100 - s) * cv * .8));
@@ -73,132 +75,132 @@ function homeOf(S) {
 function finText(S, c) {
   const s = c.fin, gap = Math.max(0, c.need - S.cash), early = S.fireAt || S.ret <= S.age0 + 1;
   const pro = by(s, [
-    S.cash > 0 ? '手上還有一些存款，現在調整還有空間。' : '缺口攤開來看了，越早調整，時間和複利越幫得上忙。',
-    '已經存下一部分退休金，有基礎可以繼續累積。',
-    '退休資金大致足夠，一般生活開銷不用擔心。',
-    '退休資金達到目標，老後的生活選擇很多。'
+    S.cash > 0 ? T('手上還有一些存款，現在調整還有空間。') : T('缺口攤開來看了，越早調整，時間和複利越幫得上忙。'),
+    T('已經存下一部分退休金，有基礎可以繼續累積。'),
+    T('退休資金大致足夠，一般生活開銷不用擔心。'),
+    T('退休資金達到目標，老後的生活選擇很多。')
   ]);
   const con = by(s, [
-    S.cash < 0 ? '資產是負的：先還高利率的信貸和卡債，暫停高風險投資，再開始存預備金。'
-      : early ? `退休資金約差 ${fmt(gap)}：你很早就退休，沒有薪水可以補，先把生活費降一級、每年提領壓在資產的 3% 左右，再考慮做幾年兼職。`
-      : `退休資金約差 ${fmt(gap)}：先檢查每月固定支出，把儲蓄拉到收入的 2 成，並評估多工作幾年或退休後兼職。`,
-    early ? `退休資金約差 ${fmt(gap)}：沒有薪水可以存，就從花的那一端調：生活費抓簡單一點、提領壓在資產的 3% 左右，大額支出先等一天再決定。`
-      : `退休資金約差 ${fmt(gap)}：先留 6 個月預備金，再把收入的 15–20% 定期定額投入低成本指數型 ETF，並考慮勞退自提 6%。`,
-    `離目標還差約 ${fmt(gap)}，活得比預期久或醫療費用變多時會吃緊：維持定期定額，退休後每年提領控制在 4% 左右。`,
-    '錢夠的時候，最大的風險是一次賠大錢或被詐騙：大額投資或借錢給別人之前先等一天再決定，資產也要分散。'
+    S.cash < 0 ? T('資產是負的：先還高利率的信貸和卡債，暫停高風險投資，再開始存預備金。')
+      : early ? T`退休資金約差 ${fmt(gap)}：你很早就退休，沒有薪水可以補，先把生活費降一級、每年提領壓在資產的 3% 左右，再考慮做幾年兼職。`
+      : T`退休資金約差 ${fmt(gap)}：先檢查每月固定支出，把儲蓄拉到收入的 2 成，並評估多工作幾年或退休後兼職。`,
+    early ? T`退休資金約差 ${fmt(gap)}：沒有薪水可以存，就從花的那一端調：生活費抓簡單一點、提領壓在資產的 3% 左右，大額支出先等一天再決定。`
+      : T`退休資金約差 ${fmt(gap)}：先留 6 個月預備金，再把收入的 15–20% 定期定額投入低成本指數型 ETF，並考慮勞退自提 6%。`,
+    T`離目標還差約 ${fmt(gap)}，活得比預期久或醫療費用變多時會吃緊：維持定期定額，退休後每年提領控制在 4% 左右。`,
+    T('錢夠的時候，最大的風險是一次賠大錢或被詐騙：大額投資或借錢給別人之前先等一天再決定，資產也要分散。')
   ]);
-  return { pro, con, why: `最後資產 ${fmt(S.cash)}，扣掉勞保勞退後，個人資產目標約 ${fmt(c.need)}${S.rent && !S.home2 ? '（含終身房租）' : ''}。` };
+  return { pro, con, why: T`最後資產 ${fmt(S.cash)}，扣掉勞保勞退後，個人資產目標約 ${fmt(c.need)}${S.rent && !S.home2 ? T('（含終身房租）') : ''}。` };
 }
 
 function healthText(S) {
   const s = S.h;
   const pro = by(s, [
-    '把健康排到第一位，其他分數也會跟著回來。',
-    '還有不少改善空間，作息和運動的小調整就看得到效果。',
-    '健康維持得不錯，日常生活和工作都不受影響。',
-    '身體狀況很好，生病和醫療支出的機率低，也能工作得更久。'
+    T('把健康排到第一位，其他分數也會跟著回來。'),
+    T('還有不少改善空間，作息和運動的小調整就看得到效果。'),
+    T('健康維持得不錯，日常生活和工作都不受影響。'),
+    T('身體狀況很好，生病和醫療支出的機率低，也能工作得更久。')
   ]);
   let con = by(s, [
-    '健康偏弱會同時拉低收入、提高醫療支出：先到家醫科做完整檢查，和醫師一起訂改善計畫，並確認實支實付的額度夠用。',
-    '健康已經在扣分：每週累積 150 分鐘中等強度運動，固定睡眠時間，減少應酬和久坐。',
-    '年紀越大肌力流失越快：每週加兩次肌力訓練，定期追蹤血壓、血糖和血脂。',
-    '好狀態要靠維持：繼續運動和規律作息，40 到 64 歲每 3 年、65 歲後每年可以用國健署的免費成人健檢。'
+    T('健康偏弱會同時拉低收入、提高醫療支出：先到家醫科做完整檢查，和醫師一起訂改善計畫，並確認實支實付的額度夠用。'),
+    T('健康已經在扣分：每週累積 150 分鐘中等強度運動，固定睡眠時間，減少應酬和久坐。'),
+    T('年紀越大肌力流失越快：每週加兩次肌力訓練，定期追蹤血壓、血糖和血脂。'),
+    T('好狀態要靠維持：繼續運動和規律作息，40 到 64 歲每 3 年、65 歲後每年可以用國健署的免費成人健檢。')
   ]);
-  if (S.chr) con += '你有慢性病：固定回診、按時用藥，退休預算多留一筆醫療費。';
-  if (S.obSed) con += '體重偏重時，追劇和運動可以並存：國健署建議成人每週累積 150 分鐘中等強度運動，從每天快走 20 分鐘開始，心情和身體都會照顧到。';
-  return { pro, con, why: '作息、運動、應酬與意外的累積結果。' };
+  if (S.chr) con += T('你有慢性病：固定回診、按時用藥，退休預算多留一筆醫療費。');
+  if (S.obSed) con += T('體重偏重時，追劇和運動可以並存：國健署建議成人每週累積 150 分鐘中等強度運動，從每天快走 20 分鐘開始，心情和身體都會照顧到。');
+  return { pro, con, why: T('作息、運動、應酬與意外的累積結果。') };
 }
 
 function joyText(S) {
   const s = S.j;
   const net = S.fr || S.mar || S.kid || S.sib;
   let pro = by(s, [
-    '能看出自己過得不開心，就是調整的起點。',
-    '生活還算平穩，沒有長期的大衝突。',
-    '生活大致滿意，有可以依靠的人和喜歡的事。',
-    '生活有重心，人際和家庭關係穩定，心情狀態好。'
+    T('能看出自己過得不開心，就是調整的起點。'),
+    T('生活還算平穩，沒有長期的大衝突。'),
+    T('生活大致滿意，有可以依靠的人和喜歡的事。'),
+    T('生活有重心，人際和家庭關係穩定，心情狀態好。')
   ]);
   const con = by(s, [
-    '幸福感偏低：先找一件每週固定做、會期待的事，也可以找信任的人或心理諮商聊聊。',
-    '幸福感普通：維持兩三段穩定的人際關係，培養不太花錢、可以長期做的興趣。',
-    '把讓你開心的事變成固定安排，例如每月固定和朋友見面，會比偶爾犒賞自己更持久。',
-    '心情好的時候容易忽略身體和存款：兩邊都顧到，一次大病或財務壓力才不會打亂生活。'
+    T('幸福感偏低：先找一件每週固定做、會期待的事，也可以找信任的人或心理諮商聊聊。'),
+    T('幸福感普通：維持兩三段穩定的人際關係，培養不太花錢、可以長期做的興趣。'),
+    T('把讓你開心的事變成固定安排，例如每月固定和朋友見面，會比偶爾犒賞自己更持久。'),
+    T('心情好的時候容易忽略身體和存款：兩邊都顧到，一次大病或財務壓力才不會打亂生活。')
   ]);
-  if (!net && s >= 60) pro = '心情還不錯，但身邊支持你的人不多，要多經營人際。';
-  return { pro, con, why: '家庭、人際與生活重心。' };
+  if (!net && s >= 60) pro = T('心情還不錯，但身邊支持你的人不多，要多經營人際。');
+  return { pro, con, why: T('家庭、人際與生活重心。') };
 }
 
 function careText(S, c) {
   const s = c.care;
-  const who = [S.mar && '伴侶', S.kid && '子女', S.sib && '手足', S.fr && '朋友'].filter(Boolean);
+  const who = [S.mar && T('伴侶'), S.kid && T('子女'), S.sib && T('手足'), S.fr && T('朋友')].filter(Boolean);
   const pro = by(s, [
-    '現在開始安排還來得及，多數照顧安排花一點時間就能辦好。',
-    who.length ? `出事時可以找${who.join('、')}幫忙。` : '還有時間建立可以互相照應的關係。',
-    who.length ? `老後有一定的支援，${who.join('、')}都是你的後盾。` : '身邊可以靠的人不多，老後主要靠存款請人照顧。',
-    S.mar ? '老後有伴侶和家人支援，加上照顧安排，生病或意外時有人幫忙。' : who.length || S.cb ? (S.wid ? '配偶已過世，但你有' : '雖然單身，但你有') + '朋友、手足或照顧安排，老後有人照應。' : '身邊可以靠的人不多，但存款夠，可以請看護或住進好的機構，照顧靠錢安排。'
+    T('現在開始安排還來得及，多數照顧安排花一點時間就能辦好。'),
+    who.length ? T`出事時可以找${who.join(T('、'))}幫忙。` : T('還有時間建立可以互相照應的關係。'),
+    who.length ? T`老後有一定的支援，${who.join(T('、'))}都是你的後盾。` : T('身邊可以靠的人不多，老後主要靠存款請人照顧。'),
+    S.mar ? T('老後有伴侶和家人支援，加上照顧安排，生病或意外時有人幫忙。') : who.length || S.cb ? (S.wid ? T('配偶已過世，但你有') : T('雖然單身，但你有')) + T('朋友、手足或照顧安排，老後有人照應。') : T('身邊可以靠的人不多，但存款夠，可以請看護或住進好的機構，照顧靠錢安排。')
   ]);
   let con = by(s, [
-    (!S.sib && !S.mar ? (S.wid ? '你是獨生，配偶也已過世，' : '你是獨生又單身，') : '') + '老後可能沒人陪病或簽同意書：先辦意定監護和預立醫療決定，加入社區或興趣團體，並預留看護或安養費用。',
-    S.mar ? '結婚不等於老後一定有人照顧：配偶可能先走、孩子可能在外地，要預留照顧費用，並了解長照 2.0 的服務（長照專線 1966）。'
-      : (S.wid ? '配偶過世後，' : '單身') + '老後最大的風險是生病、跌倒或要做醫療決定時身邊沒人：提早辦意定監護和預立醫療決定，經營可以互相照應的朋友。',
-    S.mar ? '配偶可能比你先走、孩子可能在外地：還是要預留看護或安養費用，並了解長照 2.0 的服務。'
-      : '朋友也會一起變老：預留看護或安養費用，並趁健康時辦好意定監護。',
-    '有人照顧也要先說清楚：趁健康時寫下預立醫療決定和財產安排，家人才不用替你猜。'
+    (!S.sib && !S.mar ? (S.wid ? T('你是獨生，配偶也已過世，') : T('你是獨生又單身，')) : '') + T('老後可能沒人陪病或簽同意書：先辦意定監護和預立醫療決定，加入社區或興趣團體，並預留看護或安養費用。'),
+    S.mar ? T('結婚不等於老後一定有人照顧：配偶可能先走、孩子可能在外地，要預留照顧費用，並了解長照 2.0 的服務（長照專線 1966）。')
+      : (S.wid ? T('配偶過世後，') : T('單身')) + T('老後最大的風險是生病、跌倒或要做醫療決定時身邊沒人：提早辦意定監護和預立醫療決定，經營可以互相照應的朋友。'),
+    S.mar ? T('配偶可能比你先走、孩子可能在外地：還是要預留看護或安養費用，並了解長照 2.0 的服務。')
+      : T('朋友也會一起變老：預留看護或安養費用，並趁健康時辦好意定監護。'),
+    T('有人照顧也要先說清楚：趁健康時寫下預立醫療決定和財產安排，家人才不用替你猜。')
   ]);
-  if (!S.mar && S.sex === 1) con += '女性平均壽命比較長，獨居時間可能更久，照顧費用要多估幾年。';
-  return { pro, con, why: `伴侶、子女、手足、朋友與照顧安排${S.mar ? '' : `（${S.wid ? '配偶已過世' : '單身'}要靠自己提早準備）`}。` };
+  if (!S.mar && S.sex === 1) con += T('女性平均壽命比較長，獨居時間可能更久，照顧費用要多估幾年。');
+  return { pro, con, why: T`伴侶、子女、手足、朋友與照顧安排${S.mar ? '' : T`（${S.wid ? T('配偶已過世') : T('單身')}要靠自己提早準備）`}。` };
 }
 
 function resText(S, c) {
   const s = c.res, R = c.rr;
   const top = R && R.strengths && R.strengths[0], low = R && R.weakest;
-  const pro = (top ? `${top.n}是你的強項：${top.good}` : by(s, [
-    '至少知道缺口在哪，可以一項一項補。',
-    '一般的小意外還撐得過去。',
-    '一般的意外撐得過去，不必馬上改變生活。',
-    '大部分意外都撐得住，可以放心規劃下一步。'
+  const pro = (top ? T`${top.n}是你的強項：${top.good}` : by(s, [
+    T('至少知道缺口在哪，可以一項一項補。'),
+    T('一般的小意外還撐得過去。'),
+    T('一般的意外撐得過去，不必馬上改變生活。'),
+    T('大部分意外都撐得住，可以放心規劃下一步。')
   ]));
   let con;
-  if (low && low.s < 70) con = `最弱的一項是${low.n}（${low.s}）：${low.weak}`;
-  else if (low) con = '各方面都穩，每年檢查一次保單、預備金和投資比例就好。';
+  if (low && low.s < 70) con = T`最弱的一項是${low.n}（${low.s}）：${low.weak}`;
+  else if (low) con = T('各方面都穩，每年檢查一次保單、預備金和投資比例就好。');
   else con = by(s, [
-    '幾乎沒有緩衝：先存到 6 個月生活費的預備金，補上實支實付和意外險，不借錢投資。',
-    '緩衝偏薄：預備金拉到 6 個月，收入不穩的人拉到 12 個月，保險以保障型為主。',
-    '再補強預備金或保障型保險，遇到大病或失業會更從容。',
-    '每年檢查一次保單、預備金和投資比例，維持現在的安全網。'
+    T('幾乎沒有緩衝：先存到 6 個月生活費的預備金，補上實支實付和意外險，不借錢投資。'),
+    T('緩衝偏薄：預備金拉到 6 個月，收入不穩的人拉到 12 個月，保險以保障型為主。'),
+    T('再補強預備金或保障型保險，遇到大病或失業會更從容。'),
+    T('每年檢查一次保單、預備金和投資比例，維持現在的安全網。')
   ]);
-  return { pro, con, why: R ? `${R.lv.t}：${R.lv.d}` : '預備金、保險、投資波動和健康的綜合估算。' };
+  return { pro, con, why: R ? T`${R.lv.t}：${R.lv.d}` : T('預備金、保險、投資波動和健康的綜合估算。') };
 }
 
 function homeText(S, c) {
   const t = homeType(S), s = c.home;
   const pro = {
-    home2: '老後住繼承的房子，不用付房租，固定支出低很多。',
-    own: '有自己的房子，老後不怕被房東收回，也不用付房租。',
-    fam: '和家人同住，房租壓力小，存錢速度快。',
-    rent: '租屋保留了搬家和換工作的彈性，頭期款可以拿去投資。',
-    none: '還沒有被房貸綁住，之後怎麼住都還能選。'
-  }[t] + (S.inh === 1 && !done(S, '遺產繼承') && (t === 'rent' || t === 'none') ? '未來可能繼承房子，老後有退路。' : '');
+    home2: T('老後住繼承的房子，不用付房租，固定支出低很多。'),
+    own: T('有自己的房子，老後不怕被房東收回，也不用付房租。'),
+    fam: T('和家人同住，房租壓力小，存錢速度快。'),
+    rent: T('租屋保留了搬家和換工作的彈性，頭期款可以拿去投資。'),
+    none: T('還沒有被房貸綁住，之後怎麼住都還能選。')
+  }[t] + (S.inh === 1 && !done(S, T('遺產繼承')) && (t === 'rent' || t === 'none') ? T('未來可能繼承房子，老後有退路。') : '');
   let con = {
-    home2: '老房子要預留修繕和無障礙改裝的錢（扶手、防滑地板、浴室），也要想好之後房子留給誰。',
-    own: '房子是資產也是負擔：預留修繕費，老後可以考慮換小一點、有電梯的房子，或了解以房養老。',
-    fam: '要想好家人過世或房子分家後住哪裡，提早和家人談清楚，退休目標也要留一筆居住費用。',
-    rent: s < 40 ? '年紀大時比較難租到房子，房租也會漲：退休目標要算進終身房租，提早了解社會住宅和長租方案。'
-      : '房租會漲、房東可能收回：退休目標要算進終身房租，60 歲前先想好老後住哪裡。',
-    none: '先決定老後想住哪裡，再把房租或房貸算進退休目標。'
+    home2: T('老房子要預留修繕和無障礙改裝的錢（扶手、防滑地板、浴室），也要想好之後房子留給誰。'),
+    own: T('房子是資產也是負擔：預留修繕費，老後可以考慮換小一點、有電梯的房子，或了解以房養老。'),
+    fam: T('要想好家人過世或房子分家後住哪裡，提早和家人談清楚，退休目標也要留一筆居住費用。'),
+    rent: s < 40 ? T('年紀大時比較難租到房子，房租也會漲：退休目標要算進終身房租，提早了解社會住宅和長租方案。')
+      : T('房租會漲、房東可能收回：退休目標要算進終身房租，60 歲前先想好老後住哪裡。'),
+    none: T('先決定老後想住哪裡，再把房租或房貸算進退休目標。')
   }[t];
-  if (S.coown) con += '繼承的房子仍和手足共有：趁大家都還健在時談好分割或買賣，避免持分傳到下一代越分越細。';
-  return { pro, con, why: { home2: '住在繼承的房子。', own: '住在自己的房子。', fam: '和家人同住。', rent: '長期租屋。', none: '還沒決定居住方式。' }[t] };
+  if (S.coown) con += T('繼承的房子仍和手足共有：趁大家都還健在時談好分割或買賣，避免持分傳到下一代越分越細。');
+  return { pro, con, why: { home2: T('住在繼承的房子。'), own: T('住在自己的房子。'), fam: T('和家人同住。'), rent: T('長期租屋。'), none: T('還沒決定居住方式。') }[t] };
 }
 
 /* 六個面向，順序就是雷達圖由上方順時針的位置 */
 const AXES = [
-  { id: 'fin',    n: '財務',     tx: finText },
-  { id: 'res',    n: '安定度',   tx: resText },
-  { id: 'home',   n: '居住安全', tx: homeText },
-  { id: 'care',   n: '老後照顧', tx: careText },
-  { id: 'joy',    n: '幸福',     tx: joyText },
-  { id: 'health', n: '健康',     tx: healthText }
+  { id: 'fin',    n: T('財務'),     tx: finText },
+  { id: 'res',    n: T('安定度'),   tx: resText },
+  { id: 'home',   n: T('居住安全'), tx: homeText },
+  { id: 'care',   n: T('老後照顧'), tx: careText },
+  { id: 'joy',    n: T('幸福'),     tx: joyText },
+  { id: 'health', n: T('健康'),     tx: healthText }
 ];
 
 /* ---------- 主計算 ---------- */
@@ -229,13 +231,13 @@ function analyze(S, opt = {}) {
 /* 圖形總評：先看是否飽滿，再看偏向錢或生活，再看整體大小與最凹的一角 */
 function shape(avg, spread, money, life, sorted) {
   const hi = sorted[0], lo = sorted[sorted.length - 1], lo2 = sorted[sorted.length - 2];
-  const lows = lo2.s < 40 ? `${lo.n}和${lo2.n}` : lo.n;
-  if (avg >= 70 && spread <= 25) return { t: '六邊都飽滿', d: '各方面都顧到了，接下來維持就好，別讓一次大意外打破平衡。' };
-  if (money - life >= 20) return { t: '錢顧好了，生活這半邊要補', d: `右半邊的財務、安定度和居住平均 ${money} 分，左半邊的健康、幸福和老後照顧只有 ${life} 分。存款撐得住意外，但${lows}要多花點心思，錢才用得上。` };
-  if (life - money >= 20) return { t: '生活過得好，錢這半邊要補', d: `左半邊的健康、幸福和老後照顧平均 ${life} 分，右半邊的財務、安定度和居住只有 ${money} 分。現在過得開心，但${lows}要提早準備，老後才不會被錢綁住。` };
-  if (avg < 45) return { t: '整體偏小的六角形', d: `每一項都還有空間，不用同時處理，先從${lows}開始拉。` };
-  if (lo.s < 40) return { t: `${lo.n}這一角特別凹`, d: `${hi.n}做得很好，但${lows}偏低。人生像木桶，最短的那塊板子最容易出事，先把它補起來。` };
-  return { t: '大致均衡，有一兩個缺口', d: `強項是${hi.n}，最需要補的是${lo.n}。` };
+  const lows = lo2.s < 40 ? T`${lo.n}和${lo2.n}` : lo.n;
+  if (avg >= 70 && spread <= 25) return { t: T('六邊都飽滿'), d: T('各方面都顧到了，接下來維持就好，別讓一次大意外打破平衡。') };
+  if (money - life >= 20) return { t: T('錢顧好了，生活這半邊要補'), d: T`右半邊的財務、安定度和居住平均 ${money} 分，左半邊的健康、幸福和老後照顧只有 ${life} 分。存款撐得住意外，但${lows}要多花點心思，錢才用得上。` };
+  if (life - money >= 20) return { t: T('生活過得好，錢這半邊要補'), d: T`左半邊的健康、幸福和老後照顧平均 ${life} 分，右半邊的財務、安定度和居住只有 ${money} 分。現在過得開心，但${lows}要提早準備，老後才不會被錢綁住。` };
+  if (avg < 45) return { t: T('整體偏小的六角形'), d: T`每一項都還有空間，不用同時處理，先從${lows}開始拉。` };
+  if (lo.s < 40) return { t: T`${lo.n}這一角特別凹`, d: T`${hi.n}做得很好，但${lows}偏低。人生像木桶，最短的那塊板子最容易出事，先把它補起來。` };
+  return { t: T('大致均衡，有一兩個缺口'), d: T`強項是${hi.n}，最需要補的是${lo.n}。` };
 }
 
 /* ---------- 雷達圖 SVG ---------- */
@@ -254,8 +256,8 @@ function svg(axes, opt = {}) {
     const y0 = i === 0 ? y - 20 : i === 3 ? y + 6 : y - 6;
     return `<text x="${x.toFixed(1)}" y="${y0.toFixed(1)}" text-anchor="${anc}" class="er-lb"><tspan>${a.n}</tspan><tspan x="${x.toFixed(1)}" dy="18" class="er-sc" style="fill:${a.band.c}">${a.s}</tspan></text>`;
   }).join('');
-  const aria = axes.map(a => `${a.n} ${a.s} 分`).join('、');
-  return `<svg class="er-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="六角雷達圖：${aria}">
+  const aria = axes.map(a => T`${a.n} ${a.s} 分`).join(T('、'));
+  return T`<svg class="er-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="六角雷達圖：${aria}">
   ${rings}${spokes}${marks}
   ${cmp ? `<polygon points="${poly(cmp)}" class="er-cmp"/>` : ''}
   <g class="er-shape"><polygon points="${poly(vals)}" class="er-area"/>${dots}</g>
@@ -264,25 +266,25 @@ function svg(axes, opt = {}) {
 
 /* ---------- 畫面 ---------- */
 function rowHTML(a, open, icon) {
-  return `<details class="er-d"${open ? ' open' : ''}><summary><span class="er-n">${icon ? icon(a.id) || '' : ''}${a.n}</span><i class="bar"><i style="width:${a.s}%;background:${a.band.c}"></i></i><b>${a.s}</b><em style="color:${a.band.c};background:color-mix(in srgb,${a.band.c} 14%,transparent)">${a.band.t}</em></summary>
+  return T`<details class="er-d"${open ? ' open' : ''}><summary><span class="er-n">${icon ? icon(a.id) || '' : ''}${a.n}</span><i class="bar"><i style="width:${a.s}%;background:${a.band.c}"></i></i><b>${a.s}</b><em style="color:${a.band.c};background:color-mix(in srgb,${a.band.c} 14%,transparent)">${a.band.t}</em></summary>
   <p class="mut">${a.why}</p>
   <div class="two"><div class="pro"><b>做得好的地方</b>${a.pro}</div><div class="con"><b>要加強的地方</b>${a.con}</div></div></details>`;
 }
 
 function panelHTML(R, opt = {}) {
   const lowIds = R.low.filter(a => a.s < 65).map(a => a.id);
-  return `<div class="card er">
-  <p class="mut" style="margin:0">${opt.title || '人生六角圖'}</p>
+  return T`<div class="card er">
+  <p class="mut" style="margin:0">${opt.title || T('人生六角圖')}</p>
   <h2>${R.shape.t}</h2>
   ${svg(R.axes, opt)}
-  ${opt.compare ? `<p class="mut er-leg"><i class="er-k a"></i>結局<i class="er-k b"></i>${opt.compareLabel || '起點'}</p>` : ''}
+  ${opt.compare ? T`<p class="mut er-leg"><i class="er-k a"></i>結局<i class="er-k b"></i>${opt.compareLabel || T('起點')}</p>` : ''}
   <div class="tip">${R.shape.d}</div>
   <div class="dl"><span>六項平均 ${R.avg}</span><span>錢的三項 ${R.money}</span><span>生活三項 ${R.life}</span></div>
  </div>
  <div class="card er"><h2>六項評分與建議</h2>
   <p class="mut">分數越低的項目排越前面，點開可以看做得好與要加強的地方。</p>
   ${[...R.axes].sort((a, b) => a.s - b.s).map(a => rowHTML(a, lowIds.includes(a.id), opt.icon)).join('')}
-  ${R.low[0].s < 65 ? `<div class="er-first"><b>先從這裡開始</b>${R.low.filter(a => a.s < 65).map(a => a.n).join('和')}的分數最低，先補這${R.low.filter(a => a.s < 65).length > 1 ? '兩' : '一'}項，整個六角形會撐得最開。</div>` : '<div class="er-first ok"><b>維持就好</b>六項都在穩定以上，每年回頭檢查一次就好。</div>'}
+  ${R.low[0].s < 65 ? T`<div class="er-first"><b>先從這裡開始</b>${R.low.filter(a => a.s < 65).map(a => a.n).join(T('和'))}的分數最低，先補這${R.low.filter(a => a.s < 65).length > 1 ? T('兩') : T('一')}項，整個六角形會撐得最開。</div>` : T('<div class="er-first ok"><b>維持就好</b>六項都在穩定以上，每年回頭檢查一次就好。</div>')}
  </div>`;
 }
 
