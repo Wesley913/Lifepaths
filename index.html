@@ -267,7 +267,7 @@ html[data-theme=dark] .opt .oi,html[data-theme=dark] .ph .oi,html[data-theme=dar
 <main id="app"><p class="mut">載入中…</p></main>
 <p id="live" class="sr" role="status" aria-live="polite"></p>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.92 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.93 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -1591,9 +1591,9 @@ function result(){
  <div class="dt">${TB.map((t,i)=>`<div class="tp${i?' hide':''}" role="tabpanel" data-p="${i}">${t[2]}</div>`).join('')}</div>
  <p class="mut">這是簡化的模擬，報酬和意外有隨機成分，數字僅供參考，不是理財建議。</p>
  <p class="mut" style="text-align:center;margin:14px 0 0">謝謝你來玩我的遊戲。願你看清現在的位置，選好下一步。${KOFI?`<br><a class="kofi" href="${KOFI}" target="_blank" rel="noopener">請作者喝杯咖啡</a>`:''}</p>
- <div class="acts"><button class="act pri" id="shr">${ic('flag')}分享結局</button><button class="act" id="shr-sv">${ic('scroll-text')}存圖卡</button></div>
+ <div class="acts"><button class="act pri" id="shr">${ic('flag')}分享結局</button><button class="act" id="shr-sv">${ic('scroll-text')}存成分享圖</button></div>
  <p class="mut" id="shr-m" role="status" style="margin:6px 0 0;text-align:center"></p>
- <div id="shrp" class="card hide" style="margin-top:10px"><label for="shrt" class="mut">分享文字（可自行修改）</label><textarea id="shrt" rows="3" maxlength="140" style="width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:inherit;font:inherit"></textarea><img id="shr-img" alt="結局圖卡預覽" style="width:100%;max-width:300px;display:block;margin:6px auto;border-radius:12px;border:1px solid var(--ln)"><button class="act" id="shr-img-sv" style="width:100%;min-height:48px;margin-bottom:10px">存成圖片</button><div class="acts"><button class="act pri" id="shr-go">送出</button><button class="act" id="shr-cp">複製文字</button></div></div>
+ <div id="shrp" class="card hide" style="margin-top:10px"><label for="shrt" class="mut">分享文字（可自行修改）</label><textarea id="shrt" rows="3" maxlength="140" style="width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:inherit;font:inherit"></textarea><img id="shr-img" alt="結局分享圖預覽" style="width:100%;max-width:300px;display:block;margin:6px auto;border-radius:12px;border:1px solid var(--ln)"><button class="act" id="shr-img-sv" style="width:100%;min-height:48px;margin-bottom:10px">存成圖片</button><div class="acts"><button class="act pri" id="shr-go">送出</button><button class="act" id="shr-cp">複製文字</button></div></div>
  <div class="acts"><button class="act" id="again">${ic('rotate-ccw')}再玩一次</button><button class="act" id="home">${ic('sliders-horizontal')}調整起點</button></div></div>`;
  $('#more').onclick=()=>$('#endw').classList.add('all');
  app.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{app.querySelectorAll('.tab').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});app.querySelectorAll('.tp').forEach(p=>p.classList.toggle('hide',p.dataset.p!==b.dataset.t))});
@@ -1601,23 +1601,69 @@ function result(){
  $('#home').onclick=start;
  {const pn=$('#shrp'),ta=$('#shrt'),m=$('#shr-m'),im=$('#shr-img'),url=location.origin+location.pathname;let card=null;
  const TY='謝謝你來玩我的遊戲，願妳/你每天快樂，找到自己的幸福';
- const mkCard=async()=>{const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),F='"Noto Sans TC",sans-serif',col=G[0]<'C'?'#1f9d55':G[0]=='B'?'#c98500':'#e0443a';
-  try{await document.fonts.load('700 40px "Noto Sans TC"',G[1]+G[2]+'人生路口你會怎麼走挑戰達成未'+(CR?CR.c.n:'')+TY)}catch(e){}
-  x.fillStyle='#fff7e8';x.fillRect(0,0,W,H);x.fillStyle='#ff7a1a';x.fillRect(0,0,W,16);
-  x.textAlign='center';x.fillStyle='#2a2118';x.font='700 56px '+F;x.fillText('人生路口',W/2,120);
-  x.fillStyle='#7a6a55';x.font='400 30px '+F;x.fillText(CR?`挑戰：${CR.c.n}・${CR.ok?'達成':'未達成'}`:'看清現在的位置，再選下一步',W/2,172);
-  await new Promise(r=>{const g=new Image();g.onload=()=>{x.drawImage(g,W/2-190,230,380,380);r()};g.onerror=r;g.src='img/ending-retired-life.webp'});
-  x.fillStyle=col;x.font='700 230px '+F;x.fillText(G[0],W/2,880);
-  x.fillStyle='#2a2118';x.font='700 66px '+F;x.fillText(G[1],W/2,990);
-  x.fillStyle='#7a6a55';x.font='400 36px '+F;x.fillText(G[2],W/2,1070);
-  x.fillStyle='#ff7a1a';x.font='700 34px '+F;x.fillText('你會怎麼走？來玩一次',W/2,1190);
-  x.fillStyle='#7a6a55';x.font='400 28px '+F;x.fillText(url.replace(/^https?:\/\//,'').replace(/index\.html$/,''),W/2,1240);
-  x.font='400 26px '+F;x.fillText(TY,W/2,1306);
-  return new Promise(r=>{try{c.toBlob(b=>r(b?new File([b],'lifepaths.png',{type:'image/png'}):null),'image/png')}catch(e){r(null)}})};
+ /* v0.93 結局分享圖：1080×1350 直式，永遠用亮色粉彩版；只放等級、六項評分和一句建議，不放收入資產年齡等個人數字 */
+ const mkCard=async()=>{const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),F='"Noto Sans TC",sans-serif';
+  const INK='#3b2f25',MUT='#7a6a55',BR='#ff7a1a',gc={S:'#2f9e6a',A:'#3a9a72',B:'#c98500',C:'#d9734f',D:'#c9645a'}[G[0]];
+  const ax=RA?[...RA.axes]:[['fin','財務',fin],['health','健康',S.h],['joy','幸福',S.j],['care','老後照顧',care]].map(a=>({id:a[0],n:a[1],s:Math.round(a[2])}));
+  const order=['fin','health','joy','care','res','home'],AX=order.map(k=>ax.find(a=>a.id==k)).filter(Boolean);
+  const low=[...AX].sort((a,b)=>a.s-b.s)[0];
+  const TIP={fin:'先存錢再花錢，用低成本 ETF 長期投入。',health:'每週運動 150 分鐘，固定健檢，少熬夜。',joy:'培養不太花錢、可以長期做的興趣。',care:'經營兩三段穩定的關係，提早安排老後照顧。',res:'先備好半年緊急預備金和基本保障。',home:'居住花費別超過收入三分之一，提早想好老後住哪裡。'};
+  const adv=low&&low.s<65?`${score>=65?'再加強':'先補'}${low.n}：${TIP[low.id]}`:'六項都穩，每年回頭檢查一次就好。';
+  const sub=CR?`挑戰「${CR.c.n}」・${CR.ok?'達成':'未達成'}`:'看清現在的位置，再選下一步';
+  const VER=((($('.ft')||{}).textContent||'').match(/v(\d+\.\d+)/)||[])[1]||'',foot=`人生路口${VER?' v'+VER:''} · 僅供娛樂，不是理財建議`,site='wesley913.github.io/Lifepaths/';
+  try{await document.fonts.load('700 40px "Noto Sans TC"','人生路口'+G[1]+G[2]+sub+adv+AX.map(a=>a.n).join('')+'給你的一句建議你會怎麼走？來玩一次分數'+foot+site+'0123456789／')}catch(e){}
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()};
+  const load=src=>new Promise(r=>{const g=new Image();g.onload=()=>r(g);g.onerror=()=>r(null);g.src=src});
+  const icon=id=>{const p=PIC[SWI[id]];return p?load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="1 1 22 22" fill="none" stroke="#5b4636" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`)):Promise.resolve(null)};
+  const wrap=(t,maxW)=>{const L=[];let s='';for(const ch of t){if(x.measureText(s+ch).width>maxW&&s){L.push(s);s=ch}else s+=ch}if(s)L.push(s);return L};
+  const bandC=v=>v>=65?'#7cc79a':v>=40?'#f2c46b':'#f19a8a';
+  /* 底色：奶油底，上方淡橘漸層，角落兩顆柔和圓點 */
+  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#ffe4cf');g.addColorStop(.3,'#fff7e8');g.addColorStop(1,'#fff7e8');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(255,217,228,.55)';x.beginPath();x.arc(980,90,120,0,7);x.fill();x.fillStyle='rgba(214,242,224,.6)';x.beginPath();x.arc(70,1290,140,0,7);x.fill();
+  x.textAlign='center';x.textBaseline='alphabetic';
+  x.fillStyle=INK;x.font='700 60px '+F;x.fillText('人生路口',W/2,112);
+  x.fillStyle=MUT;x.font='400 30px '+F;x.fillText(sub,W/2,162);
+  /* 結局插圖 + 等級 */
+  rr(70,200,940,350,40);x.fillStyle='#fffdf8';x.fill();x.strokeStyle='#f0dcc4';x.lineWidth=3;x.stroke();
+  const im=await load('img/'+(IMG('ending-'+G[0].toLowerCase())||'stat-score')+'.webp');
+  if(im){x.save();rr(105,235,280,280,32);x.clip();x.drawImage(im,105,235,280,280);x.restore()}
+  const cx=im?700:W/2;
+  x.fillStyle=gc;x.beginPath();x.arc(cx,318,86,0,7);x.globalAlpha=.14;x.fill();x.globalAlpha=1;
+  x.font='700 132px '+F;x.fillText(G[0],cx,365);
+  x.fillStyle=INK;x.font='700 50px '+F;x.fillText(G[1],cx,460);
+  x.fillStyle=MUT;x.font='400 30px '+F;x.fillText(`人生規劃分數 ${score}／100`,cx,510);
+  x.fillStyle=INK;x.font='400 32px '+F;wrap(G[2],900).slice(0,2).forEach((l,i)=>x.fillText(l,W/2,604+i*42));
+  /* 六項評分 */
+  const top=650,rows=Math.ceil(AX.length/2),ch=94;
+  rr(70,top,940,rows*ch+40,40);x.fillStyle='#fffdf8';x.fill();x.strokeStyle='#f0dcc4';x.stroke();
+  const ics=await Promise.all(AX.map(a=>icon(a.id)));
+  AX.forEach((a,i)=>{const col=i%2,row=Math.floor(i/2),X=110+col*465,Y=top+20+row*ch;
+   if(ics[i])x.drawImage(ics[i],X,Y+10,60,60);
+   x.textAlign='left';x.fillStyle=INK;x.font='700 32px '+F;x.fillText(a.n,X+76,Y+46);
+   x.textAlign='right';x.font='700 38px '+F;x.fillText(String(a.s),X+400,Y+48);
+   rr(X+76,Y+62,324,14,7);x.fillStyle='#f3e8d8';x.fill();
+   rr(X+76,Y+62,Math.max(14,324*a.s/100),14,7);x.fillStyle=bandC(a.s);x.fill()});
+  x.textAlign='center';
+  /* 一句建議 */
+  const aT=top+rows*ch+70;x.font='400 33px '+F;let AL=wrap(adv,880);if(AL.length==2){const B=wrap(adv,x.measureText(adv).width/2+34);if(B.length==2)AL=B}AL=AL.slice(0,2);const aH=74+AL.length*46;
+  rr(70,aT,940,aH,40);x.fillStyle='#ffe9d6';x.fill();
+  x.fillStyle=BR;x.font='700 28px '+F;x.fillText('給你的一句建議',W/2,aT+48);
+  x.fillStyle=INK;x.font='400 33px '+F;AL.forEach((l,i)=>x.fillText(l,W/2,aT+96+i*46));
+  /* 邀請和網址 */
+  x.fillStyle=BR;x.font='700 36px '+F;x.fillText('你會怎麼走？來玩一次',W/2,1218);
+  x.fillStyle=MUT;x.font='400 30px '+F;x.fillText(site,W/2,1262);
+  x.font='400 24px '+F;x.fillText(foot,W/2,1314);
+  return new Promise(r=>{try{c.toBlob(b=>r(b?new File([b],`lifepaths-${G[0]}.png`,{type:'image/png'}):null),'image/png')}catch(e){r(null)}})};
  $('#shr').onclick=async()=>{ta.value=`${CR?`我挑戰人生路口的「${CR.c.n}」，${CR.ok?'達成了！':'還沒達成。'}`:''}我的人生路口結局：${G[1]}。你會怎麼走？ ${url}`;pn.classList.toggle('hide');m.textContent='';if(pn.classList.contains('hide'))return;ta.focus();if(!card){card=await mkCard();if(card)im.src=URL.createObjectURL(card)}im.hidden=!card};
  const cp=(ok)=>{(navigator.clipboard?navigator.clipboard.writeText(ta.value):Promise.reject()).then(()=>m.textContent=ok,()=>{ta.select();m.textContent='請手動複製上面的文字'})};
  $('#shr-cp').onclick=()=>cp('已複製');
- $('#shr-sv').onclick=$('#shr-img-sv').onclick=async()=>{if(!card){card=await mkCard();if(card)im.src=URL.createObjectURL(card)}if(!card){m.textContent='這個瀏覽器無法產生圖卡';pn.classList.remove('hide');return}const a=document.createElement('a');a.href=URL.createObjectURL(card);a.download='lifepaths.png';a.click();m.textContent='已存成 lifepaths.png，請到下載資料夾查看'};
+ const getCard=async()=>{if(!card){card=await mkCard();if(card)im.src=URL.createObjectURL(card)}return card};
+ const dl=f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();m.textContent=`已存成 ${f.name}，請到下載資料夾查看`};
+ /* 手機支援分享檔案就直接開分享選單，不支援就下載 */
+ $('#shr-sv').onclick=async()=>{m.textContent='分享圖產生中…';const f=await getCard();if(!f){m.textContent='這個瀏覽器無法產生分享圖';return}
+  if(navigator.canShare&&navigator.share){let ok=false;try{ok=navigator.canShare({files:[f]})}catch(e){}if(ok){m.textContent='';try{await navigator.share({files:[f],title:'人生路口',text:`我的人生路口結局：${G[1]}。你會怎麼走？ ${url}`});m.textContent='已開啟分享'}catch(e){if(e&&e.name=='AbortError')m.textContent='';else dl(f)}return}}
+  dl(f)};
+ $('#shr-img-sv').onclick=async()=>{const f=await getCard();if(!f){m.textContent='這個瀏覽器無法產生分享圖';return}dl(f)};
  $('#shr-go').onclick=()=>{const d={text:ta.value};if(card&&navigator.canShare&&navigator.canShare({files:[card]}))d.files=[card];if(navigator.share)navigator.share(d).catch(()=>{});else cp('已複製連結')}}
  wiUI();
  window.scrollTo(0,0);
