@@ -189,4 +189,4 @@ repo 裡有些東西不在直覺會找的地方，或只有 Claude 這邊拿得�
 ### 7.2 上 itch.io
 
 - 英文版做好後再上 itch
-- 目前 **還沒有** 人生路口的 itch 頁面；等 Wesley 自己設定好 itch 頁、並明確說要推，才推上去
+- 英文名稱統一為 **Life Paths**（v0.96，Wesley 2026-12-22 決定，與網址 Lifepaths 一致）；itch 頁面由 Wesley 建立中，建好後才推上去
