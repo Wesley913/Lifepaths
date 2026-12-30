@@ -23,7 +23,6 @@
 | `stat-eldercare.webp` | 第 2 張 第 5 格（第 2 列第 2 欄） | 數值與結局：老後照顧 |
 | `stat-resilience.webp` | 第 2 張 第 6 格（第 2 列第 3 欄） | 數值與結局：安定度 |
 | `stat-time.webp` | 第 2 張 第 7 格（第 3 列第 1 欄） | 數值與結局：時間與年齡 |
-| `stat-score.webp` | 第 2 張 第 8 格（第 3 列第 2 欄） | 數值與結局：總分 |
 | `ending-retired-life.webp` | 第 2 張 第 9 格（第 3 列第 3 欄） | 數值與結局：退休後的日子 |
 | `opt-single.webp` | 第 3 張 第 1 格（第 1 列第 1 欄） | 家庭與工作選項：維持單身 |
 | `opt-married.webp` | 第 3 張 第 2 格（第 1 列第 2 欄） | 家庭與工作選項：結婚 |
@@ -45,7 +44,6 @@
 | `opt-travel-fund.webp` | 第 4 張 第 9 格（第 3 列第 3 欄） | 居住與生活選項：存旅遊專款 |
 | `care-checkup.webp` | 第 5 張 第 1 格（第 1 列第 1 欄） | 健康與長照：定期健檢 |
 | `care-doctor.webp` | 第 5 張 第 2 格（第 1 列第 2 欄） | 健康與長照：看醫生 |
-| `care-hospital.webp` | 第 5 張 第 3 格（第 1 列第 3 欄） | 健康與長照：生病住院 |
 | `care-medicine.webp` | 第 5 張 第 4 格（第 2 列第 1 欄） | 健康與長照：吃藥 |
 | `care-family.webp` | 第 5 張 第 5 格（第 2 列第 2 欄） | 健康與長照：家人照顧 |
 | `care-hired-helper.webp` | 第 5 張 第 6 格（第 2 列第 3 欄） | 健康與長照：外籍看護 |
@@ -114,3 +112,34 @@ Wesley 用 Gemini 依「人生路口 美術風格審核（v0.87）」Doc 的第 
 | `reward-health.webp` | 健康長壽 |
 | `reward-family.webp` | 家人和朋友 |
 | `reward-joy.webp` | 生活享受 |
+
+## v0.98 第二批（Muse，2026-12-30）
+
+- **結局：** `ending-s`～`ending-d` 改成單張場景，**640×640**，和 `reward-` 同等精緻。
+- **重畫成台灣場景，檔名不變：** `stage-family`、`stage-housing`、`stage-elder`、`opt-own-home`、`opt-hometown`、`opt-rent`、`care-facility`、`care-doctor`、`stat-resilience`、`opt-startup`、`opt-small-joys`、`opt-travel`、`opt-study`、`opt-friends`。
+- **移除：** `care-hospital`（改用 `event-sick`）、`stat-score`（沒有地方用）。
+
+| 新檔名 | 用在 |
+|---|---|
+| `event-layoff` | 突然失業 |
+| `event-sick` | 生病住院 |
+| `event-parent` | 父母需要長期照顧 |
+| `event-promo` | 升遷機會 |
+| `event-poach` | 被挖角 |
+| `event-windfall` | 意外之財 |
+| `event-crash` | 車禍受傷 |
+| `event-evict` | 房東收回房子 |
+| `event-explore` | 想試試新東西 |
+| `event-nudge` | 別人的進度 |
+| `event-reset40` | 中年失業 |
+| `opt-part-time` | 兼職、短期工作 |
+| `opt-side-job` | 正職＋下班經營副業 |
+| `opt-roommates` | 和朋友合租、搭伴互助 |
+| `opt-volunteer` | 當志工 |
+| `opt-cohabit` | 同居不結婚 |
+| `opt-inherit` | 直接繼承 |
+| `opt-disclaim` | 拋棄繼承 |
+| `opt-family-plan` | 訂家庭財務計畫、先跟家人商量 |
+| `care-home-help` | 居家照服員 |
+| `opt-working-holiday` | 打工度假或遊學 |
+| `opt-dividend` | 買高配息商品 |
