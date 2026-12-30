@@ -101,3 +101,16 @@ Wesley 用 Gemini 依「人生路口 美術風格審核（v0.87）」Doc 的第 
 | `ending-b.webp` | 第 8 張 第 7 格（第 3 列第 1 欄） | 結局等級 B |
 | `ending-c.webp` | 第 8 張 第 8 格（第 3 列第 2 欄） | 結局等級 C |
 | `ending-d.webp` | 第 8 張 第 9 格（第 3 列第 3 欄） | 結局等級 D |
+
+## v0.97 重畫（Muse，2026-12-30）
+
+第 7、8 張九宮格的 18 張（`opt-burnout`～`event-grief`、`opt-invest-risky`～`ending-d`）全部重畫，檔名和用途不變。`ending-s`～`ending-d` 改成 **512×512**，因為結局頁放大顯示。
+
+新增 4 張結局獎勵圖（**640×640**，沒有 `sm`）：願景「人生最重視」的那一項達成（65 分以上）才出現，沒達成或沒填就用 `ending-` 等級圖。
+
+| 檔名 | 用在 |
+|---|---|
+| `reward-wealth.webp` | 財務自由 |
+| `reward-health.webp` | 健康長壽 |
+| `reward-family.webp` | 家人和朋友 |
+| `reward-joy.webp` | 生活享受 |

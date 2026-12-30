@@ -137,7 +137,7 @@ input:focus,select:focus{outline:none;border-bottom-color:var(--md-primary);box-
 .wi-r{margin-top:12px;padding:12px;border-radius:12px;background:var(--md-sc-low)}
 .grade .g{font-size:72px;font-weight:700;line-height:1;color:var(--md-brand)}
 .grade .g{flex:none}.grade>div:nth-child(2){flex:1}.grade h2{text-wrap:balance}
-@media (max-width:440px){.grade{gap:12px}.grade h2{font-size:21px}.grade .gimg{width:64px;height:64px}}
+@media (max-width:440px){.grade{gap:12px}.grade h2{font-size:21px}}
 .meter{margin:10px 0}
 .meter div{display:flex;justify-content:space-between;font-size:14px}
 .meter .bar{height:10px}
@@ -191,8 +191,7 @@ html[lang=en] body{overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
 .scene .art.pic{width:136px;height:136px;margin:34px auto 6px;background:#fff8ec;padding:8px}
 .scene .art.pic img{width:120px;height:120px;object-fit:contain;display:block}
 .oi.pic img{width:50px;height:50px;object-fit:contain;display:block}
-.gimg{width:84px;height:84px;margin-left:auto;flex:none;border-radius:20px;background:var(--md-sc-low);padding:4px}
-@media (max-width:360px){.gimg{display:none}}
+.scene.endpic .art.pic{width:min(300px,100%);height:auto;margin-top:30px;padding:0;background:none;box-shadow:none}.scene.endpic .art.pic img{width:100%;height:auto}
 @media (max-width:440px){.scene.q{display:grid;grid-template-columns:96px 1fr;column-gap:12px;align-items:center;text-align:left;padding-top:56px;min-height:0}.scene.q .art,.scene.q .art.pic{grid-row:span 2;margin:0;width:96px;height:96px;padding:6px}.scene.q .art.pic img{width:84px;height:84px}.scene.q h2{margin:0}.scene.q .bubble{margin:6px 0 0;max-width:100%}.scene.q .bubble:before{display:none}.scene.q .d2{display:none}}
 .scene .deco{position:absolute;z-index:0;color:#fff;opacity:.85}
 .scene .deco .ic{width:26px;height:26px}
@@ -291,7 +290,7 @@ details summary{border-radius:8px}
 /* 起點表單：主要按鈕固定在畫面下方，填到一半也按得到 */
 #go{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;box-shadow:var(--md-elev3)}
 html[data-theme=dark] .scene .pill{background:color-mix(in srgb,var(--sc) 18%,#2a1e17);color:var(--md-on-surface);--icl:color-mix(in srgb,var(--s1) 70%,#fff);--icfo:.3}
-html[data-theme=dark] .opt .oi,html[data-theme=dark] .ph .oi,html[data-theme=dark] .gimg{background:#fff3ea}
+html[data-theme=dark] .opt .oi,html[data-theme=dark] .ph .oi{background:#fff3ea}
 @media (prefers-reduced-motion:reduce){#app>*,.rpl{animation:none!important}.rpl{display:none}}
 .story p{line-height:1.9;margin:0 0 14px}.story .epi{margin:22px 0 4px;padding:18px 8px 4px;border-top:1px solid var(--ln);text-align:center;font-size:20px;font-weight:700;line-height:1.6;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -303,7 +302,7 @@ html[data-theme=dark] .opt .oi,html[data-theme=dark] .ph .oi,html[data-theme=dar
 <main id="app"><p class="mut">載入中…</p></main>
 <p id="live" class="sr" role="status" aria-live="polite"></p>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.96 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.97 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -473,7 +472,7 @@ let EVK='';
 const NEWIMG={};
 const IMG=n=>n&&n in NEWIMG?NEWIMG[n]:n||'';
 /* 選項配圖：由上往下比對，先對到的算數；同一個畫面不重複用圖，也不和上方情境圖重複。對到 '' 就用粉彩圖示 */
-const OIMG=[[/通報/,'ui-reminder'],[/月光/,'opt-small-joys'],[/住家裡|搬回家裡/,'stage-family'],[/外派/,'opt-travel'],
+const OIMG=[[/通報/,'ui-reminder'],[/月光族，但先買/,'care-accident'],[/月光/,'opt-small-joys'],[/住家裡|搬回家裡/,'stage-family'],[/外派/,'opt-travel'],
 [/硬撐/,'opt-burnout'],[/休息充電/,'opt-recharge'],[/步調比較適合|工作界線/,'opt-balance'],[/熬夜/,'opt-late-night'],[/菸酒|應酬/,'opt-dinner'],[/還清/,'opt-debt-payoff'],[/談加薪/,'opt-negotiate'],[/重壓/,'opt-invest-risky'],[/借錢投資/,'opt-invest-leverage'],[/理專/,'opt-invest-advisor'],[/撐著自己/,'opt-elder-self'],
 [/現在就退休/,'ui-start'],[/提早退休/,'ending-retired-life'],[/^60 歲退休/,'stage-leisure'],[/^65 歲退休/,'stage-elder'],[/延後到|再做兩年/,'opt-stable-job'],[/原地退休/,'stage-housing'],
 [/照醫囑/,'care-doctor'],[/偏方|保健品/,'care-medicine'],[/休養|復健/,'stage-health'],[/回到原本工作|還沒好就回去上班|用工作把自己填滿/,'opt-stable-job'],[/補齊保險|和解|掛掉電話/,'stat-resilience'],
@@ -1619,9 +1618,13 @@ function result(){
  <div class="card"><h2>你走過的路口</h2><ul class="tl">${S.hist.map(h=>T`<li><em>${h.age} 歲</em>${lvDot(h.lv)}<div><b>${h.stage}</b>：${h.t}<br><span class="mut">${LV[h.lv]}</span></div></li>`).join('')}</ul></div>`;
  const TB=[['sparkles',T('總覽'),P1],['target',T('願景差距'),P2],['git-compare',T('只改一個路口'),P3],['map-pin',T('回顧'),P4]].filter(t=>t[2].trim());
  const ST=ES.tell(S,{score,fin,care});
+ /* 結局大圖：願景「人生最重視」那一項達成（65 分以上，和願景差距同一個標準）就給專屬獎勵圖，沒達成或沒填就用等級圖 */
+ const pv=S.vis&&S.vis.pri!=null&&S.vis.pri!==''?+S.vis.pri:-1,won=pv>=0&&[fin,S.h,care,S.j][pv]>=65;
+ const endPic=scene('old','flag',phase(S.age),won?T`你最重視的「${visTxt(S.vis,'pri')}」，做到了`:'','','',won?'reward-'+['wealth','health','family','joy'][pv]:'ending-'+G[0].toLowerCase()).replace('class="scene"','class="scene endpic"');
  app.innerHTML=T`<div id="endw"><div class="card story"><h2>你的一生</h2>${ST.ps.map(p=>`<p>${p}</p>`).join('')}<p class="epi">${ST.epi}</p></div>
+ ${endPic}
  <div class="card"><p class="mut">${Math.round(S.age)} 歲回顧・從 ${S.age0} 歲出發・${S.ret} 歲退休</p>
- <div class="grade"><div class="g">${G[0]}</div><div><p class="mut dt" style="margin:0">人生規劃分數</p><div class="big dt">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2><p class="sm" style="margin:6px 0 0">${G[2]}</p>${priH}${rec}</div>${pic(IMG('ending-'+G[0].toLowerCase())||'stat-score').replace('<img ','<img class="gimg" ').replace(/width="120" height="120"/,'width="84" height="84"')}</div>${scoreNote?T`<details class="mut dt" style="margin:8px 2px 0"><summary>總分和等級怎麼算</summary>${scoreNote}</details>`:''}
+ <div class="grade"><div class="g">${G[0]}</div><div><p class="mut dt" style="margin:0">人生規劃分數</p><div class="big dt">${score}<span class="mut" style="font-size:18px;font-weight:700">／100</span></div><h2 style="margin:4px 0 0">${G[1]}</h2><p class="sm" style="margin:6px 0 0">${G[2]}</p>${priH}${rec}</div></div>${scoreNote?T`<details class="mut dt" style="margin:8px 2px 0"><summary>總分和等級怎麼算</summary>${scoreNote}</details>`:''}
  <p class="mut dt" style="margin:10px 0 0">最後資產 ${fmt(S.cash)}${S._hv?T`（含房屋淨值約 ${fmt(S._hv)}，房價扣掉剩餘房貸）`:''}，財務等級「${finTier(S.cash,need)}」。退休後每月生活費照「${LIVN[livLv(S)]}」的水準抓約 ${livMo(S).toFixed(1)} 萬（起薪和最高月薪平均的 ${Math.round(LIVR[livLv(S)][0]*100)}%，上限是國人平均每人消費約 ${LIVP} 萬的 ${LIVR[livLv(S)][2]} 倍${rentAll?T('，租屋多 3 成'):''}${S.vis&&S.vis.life!=null&&S.vis.life!==''?'':T('；沒填願景就看你的休閒選擇：花費少的宅在家算簡單過日子，每年出國算常出國，其他算和現在差不多')}），勞退 60 歲、勞保年金 65 歲起補上（合計約 ${penMo.toFixed(2)} 萬／月）${S.penK<1?T`，你在家顧家的那幾年勞保勞退中斷，這裡只算 ${Math.round(S.penK*100)}%`:''}，不夠的部分已經逐年從存款扣掉；退休後的錢改成保守配置，報酬每年最多 4%。80 歲時要留的錢約 ${fmt(need)}：${HZ(S)>END?T`到 ${HZ(S)} 歲的生活缺口，`:''}加上 300 萬醫療和長照準備。財務分依最後資產是這個目標的幾倍分級：不到一半是不足、一半到 1 倍勉強、1 到 2 倍夠用、2 到 4 倍寬裕、4 到 10 倍富裕，10 倍以上才是富足（滿分）。${S.hl&&S.hl.length?T`<br><b>房屋帳目</b>：${S.hl.join(T('；'))}。`:rentAll?T('<br><b>房屋帳目</b>：全程租屋，沒有買房，所以沒有房屋淨值。'):''}${S.visNeed?T`你在願景定的目標約 ${fmt(S.visNeed)}，只用來對照，不影響分數，也不影響「只改一個路口」的結果。`:''}</p>
  <div class="dt">${rrEnd}</div>${chH}
  </div>

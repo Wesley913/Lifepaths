@@ -68,14 +68,15 @@
 
 ### 2.1 風格
 
-全部 72 張插圖是同一套：**柔和霧面黏土 3D**，像手捏的軟陶小物。新圖要接得上這套，不要畫成扁平向量或寫實。
+全部 76 張插圖是同一套：**柔和霧面黏土 3D**，像手捏的軟陶小物。新圖要接得上這套，不要畫成扁平向量或寫實。
 
 | 項目 | 規則 |
 |---|---|
 | 質感 | 柔和霧面立體，圓潤厚實、沒有尖角；輕微漸層陰影，**光從左上來** |
 | 輪廓 | **不描邊**。必要時只用同色系稍深一點的邊，不用黑線或深棕線 |
 | 底色 | 產圖時用奶油底 **#FFF8EE**（切圖時會去背成透明） |
-| 構圖 | 主物件置中、佔格子約 70%；底下一塊淡色地面陰影；背後可以有一個淡色圓形色塊 |
+| 背景色塊 | 淡色、**不規則**的柔和色塊，不要正圓盤；邊緣不能有灰白邊（v0.97 起） |
+| 構圖 | 主物件置中、佔格子約 70%；底下一塊淡色地面陰影 |
 | 人物 | 圓潤簡化，不畫五官或只畫兩個小點眼睛；長輩要看得出白髮或拐杖 |
 | 情緒 | 平靜、友善、帶希望 |
 | 分辨度 | 同一個路口裡每個選項的圖要一眼分得出來；意思相近的（例如穩健投資和借錢投資）要特別畫出差別 |
@@ -120,7 +121,8 @@
 | `care-` | 健康與長照 | `care-doctor`、`care-facility` |
 | `event-` | 隨機事件情境圖 | `event-scam`、`event-grief` |
 | `ui-` | 介面與提醒 | `ui-sources`、`ui-restart` |
-| `ending-` | 結局 | `ending-s` 到 `ending-d`、`ending-retired-life` |
+| `ending-` | 結局 | `ending-s` 到 `ending-d`（512×512）、`ending-retired-life` |
+| `reward-` | 結局獎勵圖（640×640，沒有 `sm`） | `reward-wealth`、`reward-health`、`reward-family`、`reward-joy` |
 
 插圖在畫面上的樣子：情境大卡裡放在奶油色圓盤上（深色模式圓盤也維持奶油色），選項卡放在淡色圓角方塊裡。所以圖本身在奶油底上好看就好，**不用另做深色版**。
 
@@ -138,7 +140,7 @@
 ### 3.1 共用風格（每次都貼）
 
 ```text
-A 3x3 grid of 9 separate illustrations on one square 1:1 image, 2048x2048. Each illustration sits centered in its own equal square cell with generous even spacing. No grid lines, no borders, no text, no letters, no numbers anywhere. Style: soft matte 3D clay-like illustration, like small handmade polymer clay objects, rounded chunky shapes, no sharp corners, subtle soft gradient shading, gentle light from the top-left, a soft pale ground shadow under each object, optionally one faint pastel circle behind it. No outlines, at most a slightly darker edge of the same color. Pastel low-saturation palette: peach (#F6C485), butter yellow (#FDDA8B), sage green (#B2C9AB), dusty teal blue (#9FC4C6), light lavender and warm light wood brown. Coins and suns are soft butter yellow, never shiny gold. Never use navy, black, pure red or neon colors. Plain warm cream background (#FFF8EE). Each subject fills about 70% of its cell, with the same scale and visual weight in every cell. People are simple rounded figures with no facial features or only two tiny dot eyes; older people have white hair. Calm, friendly, hopeful mood. Show risk only with gentle metaphors such as an umbrella, a small cloud, a bandage or a curved road sign. No exclamation marks, fire, sirens, weapons, skulls, crying faces or cigarettes. If a reference image is attached, match its art style exactly.
+A 3x3 grid of 9 separate illustrations on one square 1:1 image, 2048x2048. Each illustration sits centered in its own equal square cell with generous even spacing. No grid lines, no borders, no text, no letters, no numbers anywhere. Style: soft matte 3D clay-like illustration, like small handmade polymer clay objects, rounded chunky shapes, no sharp corners, subtle soft gradient shading, gentle light from the top-left, a soft pale ground shadow under each object, one soft irregular pastel blob behind it, never a perfect circle, no gray or white rim. No outlines, at most a slightly darker edge of the same color. Pastel low-saturation palette: peach (#F6C485), butter yellow (#FDDA8B), sage green (#B2C9AB), dusty teal blue (#9FC4C6), light lavender and warm light wood brown. Coins and suns are soft butter yellow, never shiny gold. Never use navy, black, pure red or neon colors. Plain warm cream background (#FFF8EE). Each subject fills about 70% of its cell, with the same scale and visual weight in every cell. People are simple rounded figures with no facial features or only two tiny dot eyes; older people have white hair. Calm, friendly, hopeful mood. Show risk only with gentle metaphors such as an umbrella, a small cloud, a bandage or a curved road sign. No exclamation marks, fire, sirens, weapons, skulls, crying faces or cigarettes. If a reference image is attached, match its art style exactly.
 ```
 
 ### 3.2 九格內容（換成這次的內容）
