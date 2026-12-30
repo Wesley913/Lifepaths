@@ -110,6 +110,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 fieldset{border:0;padding:0;margin:14px 0 0}legend{font-weight:700;font-size:15px;padding:0}
 .dl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .dl span{font-size:13px;background:var(--md-sc-low);border:1px solid var(--md-outline-variant);border-radius:8px;padding:3px 8px;font-variant-numeric:tabular-nums}
+.dl span span{background:none;border:0;padding:0}
 .up{color:var(--ok)}.dn{color:var(--bad)}
 label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
 input,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--md-sc-highest);border:0;border-bottom:1px solid var(--md-on-surface-variant);border-radius:4px 4px 0 0;padding:12px 14px;min-height:52px;transition:border-color .15s var(--md-ease),box-shadow .15s var(--md-ease)}
@@ -302,7 +303,7 @@ html[data-theme=dark] .opt .oi,html[data-theme=dark] .ph .oi{background:#fff3ea}
 <main id="app"><p class="mut">載入中…</p></main>
 <p id="live" class="sr" role="status" aria-live="polite"></p>
 <main id="srcp" class="hide"></main>
-<footer class="ft">人生路口 v0.98 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
+<footer class="ft">人生路口 v0.99 · 作者 Wesley · <button class="lnk" id="ft-src" style="margin:0;padding:4px 2px;font-size:13px">資料來源</button><span id="ft-kofi-w" hidden><br><a id="ft-kofi" class="kofi" target="_blank" rel="noopener">請作者喝杯咖啡</a></span><br>© 2026 Wesley，保留所有權利；未經書面同意，禁止轉載、改作與商業使用 · 插圖為作者自行生成<br>作者不保證持續更新或維護，內容可能不再變動。<br>本遊戲僅供娛樂，結果與建議不構成任何理財、保險或投資建議。<br>本站不收集、不上傳任何個人資料或遊玩紀錄，填寫內容僅暫存於你自己的瀏覽器；文中統計數據皆來自政府公開網站。</footer>
 <script src="advice-now.js"></script>
 <script src="risk-resilience.js"></script>
 <script src="ending-radar.js"></script>
@@ -1292,6 +1293,8 @@ function pick(i){
   else if(R&&R.lv==0)S.note=(S.note?S.note+' ':'')+T('以你的條件，比較快找到合得來的對象。')}
  if(list[idx].k=='family'&&!b.mar&&S.mar&&!S.pnup&&rich(S)&&rnd()<.15){const v=Math.round(S.cash*.15);S.cash-=v;S.j=cl(S.j-3);S.note=(S.note?S.note+' ':'')+T`婚後另一半想創業，你沒多想就拿出約 ${fmt(v)}，結果賠掉了。錢的界線沒先講清楚，事後也很難開口。`}
  S.rate=Math.min(SAVE.max,Math.max(0,S.rate));
+ /* 選擇當下的資產變化：和之後幾年的收支分開顯示，賠掉的錢才不會被存款蓋掉 */
+ const c1=S.cash-b.cash;
  /* 之前得過且過的選擇，這段時間可能出一次小意外 */
  if(S.misQ)S.misQ=S.misQ.filter(q=>{if(rnd()>=q.p)return true;S.cash+=(q.m||0)*S.inc/4;S.h=cl(S.h+(q.h||0));jAdd(S,T('小意外'),q.j||0);
   (S.misLog=S.misLog||[]).push({age:Math.round(S.age),t:q.t,src:q.src,st:q.st});S.note=(S.note?S.note+' ':'')+T`小意外：${q.t}（因為${q.st}選了「${q.src}」）`;return false});
@@ -1350,10 +1353,10 @@ function pick(i){
  ${HZN[Z(o.t)]?T`<div class="ctx dt"><b>就算選得好，也要留意</b>　${HZN[Z(o.t)]}</div>`:''}
  ${o.miss?'':T`<div class="tip"><b>${ic('sparkles')}建議</b>　${o.tip}</div>`}
  <p class="mut" style="margin:12px 0 0">接下來約 ${Math.round(Y)} 年的變化</p>
- <div class="dl">${d(S.cash-b.cash,T('資產'),1)}${d(S.h-b.h,T('健康'))}${d(S.j-b.j,T('幸福'))}</div>
+ <div class="dl">${Math.round(c1)?d(c1,T('這個選擇'),1)+d(S.cash-b.cash-c1,T`這 ${Math.round(Y)} 年收支與投資`,1):d(S.cash-b.cash,T('資產'),1)}${d(S.h-b.h,T('健康'))}${d(S.j-b.j,T('幸福'))}</div>
  <div class="dt">${RR?RR.deltaHTML(r0,RR.assess(S)):''}</div>
  <button class="btn" id="nx">${idx+1<list.length?T('下一個路口'):T('看結果')}</button></div>`;
- {const t=v=>{const x=Math.round(v);return x?(x>0?'+':'')+x:T('不變')};$('#live').textContent=T`你選了「${o.t}」。${S.note?S.note.replace(/[。.]$/,'')+T('。'):''}接下來約 ${Math.round(Y)} 年：資產 ${(S.cash-b.cash)?(S.cash>b.cash?T('增加 '):T('減少 '))+fmt(Math.abs(S.cash-b.cash)):T('不變')}，健康 ${t(S.h-b.h)}，幸福 ${t(S.j-b.j)}。`}
+ {const t=v=>{const x=Math.round(v);return x?(x>0?'+':'')+x:T('不變')},m=v=>Math.round(v)?(v>0?T('增加 '):T('減少 '))+fmt(Math.abs(v)):T('不變');$('#live').textContent=T`你選了「${o.t}」。${S.note?S.note.replace(/[。.]$/,'')+T('。'):''}接下來約 ${Math.round(Y)} 年：資產 ${Math.round(c1)?T`${m(c1)}（這個選擇）、${m(S.cash-b.cash-c1)}（這 ${Math.round(Y)} 年收支與投資）`:m(S.cash-b.cash)}，健康 ${t(S.h-b.h)}，幸福 ${t(S.j-b.j)}。`}
  $('#nx').onclick=()=>{idx++;stage()};
  window.scrollTo(0,0);
 }
